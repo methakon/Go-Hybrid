@@ -23,8 +23,10 @@ DB_USER = os.getenv("MYSQL_USER", "llmbrain")
 DB_PASS = os.getenv("MYSQL_PASS", "LlmBrain_2026_Secure#99")
 DB_NAME = os.getenv("MYSQL_DB", "llm_brain")
 
-LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PROJECT_LOG.md")
-ACTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "HUMAN_ACTION_REQUIRED.md")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LOG_FILE = os.path.join(BASE_DIR, "PROJECT_LOG.md")
+ACTION_FILE = os.path.join(BASE_DIR, "HUMAN_ACTION_REQUIRED.md")
+TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 
 CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main`.
 Your mission: Autonomously research, reason through, develop, execute, and document legitimate legal pathways to generate income for your owner (Swarna Sekhar Dhar).
@@ -45,6 +47,20 @@ MANDATORY RULES:
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>"""
+
+def get_current_task():
+    if os.path.exists(TASK_FILE):
+        try:
+            with open(TASK_FILE, "r", encoding="utf-8") as f:
+                content = f.read().strip()
+                if content:
+                    return content
+        except Exception as e:
+            print("[Warning reading TASK.md]:", e)
+    return """Target: Identify high-probability, 100% legal income streams.
+Priority 1: Check active Kaggle competitions using `kaggle competitions list` via bash_exec and find competitions with cash rewards.
+Priority 2: Investigate technical bounties and software automation opportunities.
+Plan the first experiment, execute baseline data inspection, and document in PROJECT_LOG.md."""
 
 def get_db():
     try:
@@ -88,7 +104,6 @@ def append_to_log(text):
 def sync_git(message):
     try:
         subprocess.run(["git", "add", "-A"], check=True)
-        # Check if anything to commit
         status = subprocess.run(["git", "status", "--porcelain"], stdout=subprocess.PIPE, text=True)
         if status.stdout.strip():
             subprocess.run(["git", "commit", "-m", message], check=True)
@@ -97,7 +112,7 @@ def sync_git(message):
     except Exception as e:
         print("[Git Sync Warning]:", e)
 
-def call_llm(messages, max_tokens=1024):
+def call_llm(messages, max_tokens=600):
     payload = {
         "session_id": "autonomous-conductor",
         "max_tokens": max_tokens,
@@ -110,7 +125,7 @@ def call_llm(messages, max_tokens=1024):
     )
     for attempt in range(15):
         try:
-            with urllib.request.urlopen(req, timeout=300) as resp:
+            with urllib.request.urlopen(req, timeout=600) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = data["choices"][0]["message"]
                 reasoning = msg.get("reasoning_content", "") or ""
@@ -128,7 +143,6 @@ def run_agentic_cycle(messages, max_steps=8):
         reply = call_llm(messages)
         print(f"\n[Agent Thought/Response]:\n{reply}\n")
         
-        # Check for tool calls
         match = re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", reply, re.DOTALL)
         if match and agent_tools:
             try:
@@ -147,7 +161,6 @@ def run_agentic_cycle(messages, max_steps=8):
             except Exception as e:
                 print("[Tool Call Error]:", e)
 
-        # Check for human action requirement
         human_match = re.search(r"<human_action>(.*?)</human_action>", reply, re.DOTALL)
         if human_match:
             action_desc = human_match.group(1).strip()
@@ -169,20 +182,17 @@ def main():
         with open(LOG_FILE, "w", encoding="utf-8") as f:
             f.write("# Autonomous Income & Research Log\n\nProject: `earnmoney`\nOwner: Swarna Sekhar Dhar\nRepository: https://github.com/methakon/earnmoney\n\n---\n")
 
-    initial_goal = """You are now initiating your autonomous mission.
-Target: Identify high-probability, 100% legal income streams.
-Priority 1: Check active Kaggle competitions using `kaggle competitions list` via bash_exec and find competitions with cash rewards.
-Priority 2: Investigate technical bounties and software automation opportunities.
-Plan the first experiment, execute the baseline data inspection, document your findings in PROJECT_LOG.md, and record lessons learned."""
-
-    messages = [
-        {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
-        {"role": "user", "content": initial_goal}
-    ]
-
     cycle = 1
     while True:
+        task_instruction = get_current_task()
         print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {time.ctime()} <<<")
+        print(f"[Active Objective from TASK.md]:\n{task_instruction}\n")
+
+        messages = [
+            {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
+            {"role": "user", "content": f"Active Objective:\n{task_instruction}\n\nExecute Cycle #{cycle}: Progress this objective, use tools as needed, delegate subtasks or verification to Qwen (ask_qwen), and document findings in PROJECT_LOG.md."}
+        ]
+
         result = run_agentic_cycle(messages)
 
         if result == "PAUSED_HUMAN_ACTION":
@@ -190,14 +200,12 @@ Plan the first experiment, execute the baseline data inspection, document your f
             time.sleep(300)
             continue
 
-        # Log cycle progress
         append_to_log(f"\n## Cycle #{cycle} - {time.ctime()}\n\n{result}\n\n---\n")
         sync_git(f"Autonomous cycle #{cycle} update")
 
-        # Record self-reflection
         record_self_improvement(
             cycle_num=cycle,
-            hypothesis=f"Cycle {cycle} execution",
+            hypothesis=f"Cycle {cycle} objective: {task_instruction[:100]}",
             outcome=result[:500],
             critique="Self-evaluated cycle output",
             lesson=f"Cycle {cycle} complete. Adapting next iteration based on findings."
@@ -206,12 +214,6 @@ Plan the first experiment, execute the baseline data inspection, document your f
         cycle += 1
         print(f"Cycle #{cycle-1} complete. Sleeping 60s before next iteration...")
         time.sleep(60)
-
-        # Feed back continuous loop
-        messages = [
-            {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
-            {"role": "user", "content": f"Cycle #{cycle-1} is documented. Now proceed to Cycle #{cycle}: Analyze previous results, refine the implementation or explore the next high-value opportunity. Keep all files organized and well-documented."}
-        ]
 
 if __name__ == "__main__":
     main()
