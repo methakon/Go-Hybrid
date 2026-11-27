@@ -11,8 +11,9 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
 fi
 
 echo "🚀 Starting Autonomous Agent in background tmux session '$SESSION'..."
-tmux new-session -d -s "$SESSION" "python3 autonomous_conductor.py 2>&1 | tee -a agent.log"
-sleep 1
+export PYTHONUNBUFFERED=1
+tmux new-session -d -s "$SESSION" "cd $DIR && export PYTHONUNBUFFERED=1 && python3 -u autonomous_conductor.py 2>&1 | tee -a agent.log"
+sleep 2
 
 if tmux has-session -t "$SESSION" 2>/dev/null; then
     echo "✓ Agent successfully launched 24/7 in background!"
