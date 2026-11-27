@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+import os
+import sys
+import time
+import json
+import re
+import subprocess
+import urllib.request
+import urllib.error
+import pymysql
+
+# Add parent or current dir for agent_tools
+sys.path.append("/home/ubuntu")
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+try:
+    import agent_tools
+except ImportError:
+    agent_tools = None
+
+GATEWAY_URL = "http://127.0.0.1:8080/v1/chat/completions"
+DB_HOST = os.getenv("MYSQL_HOST", "10.0.1.35")
+DB_USER = os.getenv("MYSQL_USER", "llmbrain")
+DB_PASS = os.getenv("MYSQL_PASS", "LlmBrain_2026_Secure#99")
+DB_NAME = os.getenv("MYSQL_DB", "llm_brain")
+
+LOG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PROJECT_LOG.md")
+ACTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "HUMAN_ACTION_REQUIRED.md")
+
+CONDUCTOR_SYSTEM_PROMPT = """You are an Autonomous AI Project Conductor working strictly inside `/home/ubuntu/projects/earnmoney` on branch `main`.
+Your mission: Autonomously research, develop, execute, and document legitimate legal pathways to generate income for your owner (Swarna Sekhar Dhar).
+Tools at your disposal:
+- `web_search`: Search DuckDuckGo for live opportunities, APIs, Kaggle competitions, open bounties.
+- `web_browse`: Fetch and read web pages, documentation, and specs.
+- `bash_exec`: Run terminal commands, python scripts, git, gh, kaggle, colab, stripe.
+
+MANDATORY RULES:
+1. STRICT LEGALITY: Never perform any fraud, unauthorized scraping, spam, or illegal acts.
+2. HUMAN GATES: If any platform requires real identity verification (ID upload, OTP, KYC, banking/credit card), DO NOT attempt to bypass. Output <human_action> detailing what the user must approve or provide.
+3. ORGANIZED STORAGE: Keep all work, code, datasets, and documentation neatly inside `/home/ubuntu/projects/earnmoney`.
+4. GIT HYGIENE: Write clean code and meaningful commit logs.
+5. SELF-IMPROVEMENT: At the end of every attempt, analyze what succeeded, what failed, and why. Formulate an improved hypothesis for the next cycle.
+6. TOOL CALL FORMAT:
+<tool_call>
+{"name": "...", "arguments": {...}}
+</tool_call>"""
+
+def get_db():
+    try:
+        return pymysql.connect(
+            host=DB_HOST,
+            user=DB_USER,
+            password=DB_PASS,
+            database=DB_NAME,
+            charset="utf8mb4",
+            cursorclass=pymysql.cursors.DictCursor,
+            autocommit=True
+        )
+    except Exception as e:
+        print("[DB Connection Error]:", e)
+        return None
+
+def record_self_improvement(cycle_num, hypothesis, outcome, critique, lesson):
+    conn = get_db()
+    if not conn:
+        return
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+            INSERT INTO self_improvements (session_id, prompt_context, original_response, critique, improved_response)
+            VALUES (%s, %s, %s, %s, %s)
+            """, (f"cycle-{cycle_num}", hypothesis, outcome, critique, lesson))
+            
+            cur.execute("""
+            INSERT INTO long_term_memories (category, fact_key, memory_value)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE memory_value = VALUES(memory_value), updated_at = CURRENT_TIMESTAMP
+            """, ("earnmoney_lessons", f"cycle_{cycle_num}_takeaway", lesson[:500]))
+        conn.close()
+    except Exception as e:
+        print("[Save Improvement Error]:", e)
+
+def append_to_log(text):
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(text + "\n")
+
+def sync_git(message):
+    try:
+        subprocess.run(["git", "add", "-A"], check=True)
+        # Check if anything to commit
+        status = subprocess.run(["git", "status", "--porcelain"], stdout=subprocess.PIPE, text=True)
+        if status.stdout.strip():
+            subprocess.run(["git", "commit", "-m", message], check=True)
+            subprocess.run(["git", "push", "origin", "main"], timeout=30)
+            print("✓ Progress committed and pushed to GitHub main.")
+    except Exception as e:
+        print("[Git Sync Warning]:", e)
+
+def call_llm(messages, max_tokens=1024):
+    payload = {
+        "session_id": "autonomous-conductor",
+        "max_tokens": max_tokens,
+        "messages": messages
+    }
+    req = urllib.request.Request(
+        GATEWAY_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"]
+
+def run_agentic_cycle(messages, max_steps=8):
+    for step in range(max_steps):
+        reply = call_llm(messages)
+        print(f"\n[Agent Thought/Response]:\n{reply}\n")
+        
+        # Check for tool calls
+        match = re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", reply, re.DOTALL)
+        if match and agent_tools:
+            try:
+                tool_data = json.loads(match.group(1))
+                tool_name = tool_data.get("name")
+                tool_args = tool_data.get("arguments", {})
+                print(f"⚙️  [Tool Execution]: {tool_name}({json.dumps(tool_args)})")
+                
+                tool_output = agent_tools.execute_tool(tool_name, tool_args)
+                messages.append({"role": "assistant", "content": reply})
+                messages.append({
+                    "role": "user",
+                    "content": f"<tool_result>\n{tool_output}\n</tool_result>"
+                })
+                continue
+            except Exception as e:
+                print("[Tool Call Error]:", e)
+
+        # Check for human action requirement
+        human_match = re.search(r"<human_action>(.*?)</human_action>", reply, re.DOTALL)
+        if human_match:
+            action_desc = human_match.group(1).strip()
+            with open(ACTION_FILE, "w", encoding="utf-8") as f:
+                f.write(f"# Human Action Required\n\nTimestamp: {time.ctime()}\n\n{action_desc}\n")
+            print(f"\n⚠️  [PAUSE]: Human verification/action required! See {ACTION_FILE}")
+            sync_git("Agent paused: Human verification required")
+            return "PAUSED_HUMAN_ACTION"
+
+        return reply
+    return reply
+
+def main():
+    print("=" * 65)
+    print("🚀 Autonomous Conductor Launched in Background")
+    print("=" * 65)
+
+    if not os.path.exists(LOG_FILE):
+        with open(LOG_FILE, "w", encoding="utf-8") as f:
+            f.write("# Autonomous Income & Research Log\n\nProject: `earnmoney`\nOwner: Swarna Sekhar Dhar\nRepository: https://github.com/methakon/earnmoney\n\n---\n")
+
+    initial_goal = """You are now initiating your autonomous mission.
+Target: Identify high-probability, 100% legal income streams.
+Priority 1: Check active Kaggle competitions using `kaggle competitions list` via bash_exec and find competitions with cash rewards.
+Priority 2: Investigate technical bounties and software automation opportunities.
+Plan the first experiment, execute the baseline data inspection, document your findings in PROJECT_LOG.md, and record lessons learned."""
+
+    messages = [
+        {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
+        {"role": "user", "content": initial_goal}
+    ]
+
+    cycle = 1
+    while True:
+        print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {time.ctime()} <<<")
+        result = run_agentic_cycle(messages)
+
+        if result == "PAUSED_HUMAN_ACTION":
+            print("Conductor waiting 5 minutes for human action before re-evaluating...")
+            time.sleep(300)
+            continue
+
+        # Log cycle progress
+        append_to_log(f"\n## Cycle #{cycle} - {time.ctime()}\n\n{result}\n\n---\n")
+        sync_git(f"Autonomous cycle #{cycle} update")
+
+        # Record self-reflection
+        record_self_improvement(
+            cycle_num=cycle,
+            hypothesis=f"Cycle {cycle} execution",
+            outcome=result[:500],
+            critique="Self-evaluated cycle output",
+            lesson=f"Cycle {cycle} complete. Adapting next iteration based on findings."
+        )
+
+        cycle += 1
+        print(f"Cycle #{cycle-1} complete. Sleeping 60s before next iteration...")
+        time.sleep(60)
+
+        # Feed back continuous loop
+        messages = [
+            {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
+            {"role": "user", "content": f"Cycle #{cycle-1} is documented. Now proceed to Cycle #{cycle}: Analyze previous results, refine the implementation or explore the next high-value opportunity. Keep all files organized and well-documented."}
+        ]
+
+if __name__ == "__main__":
+    main()
