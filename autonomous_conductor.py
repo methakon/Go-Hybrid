@@ -133,7 +133,7 @@ def call_llm(messages, max_tokens=600):
                 if reasoning and content:
                     return f"<think>\n{reasoning}\n</think>\n\n{content}"
                 return content or reasoning
-        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        except Exception as e:
             print(f"[LLM Server warming up / retrying attempt {attempt+1}/15]: {e}")
             time.sleep(10)
     raise RuntimeError("LLM Service did not respond after 15 attempts")
