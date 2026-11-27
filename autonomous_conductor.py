@@ -108,9 +108,20 @@ def call_llm(messages, max_tokens=1024):
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return data["choices"][0]["message"]["content"]
+    for attempt in range(15):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                msg = data["choices"][0]["message"]
+                reasoning = msg.get("reasoning_content", "") or ""
+                content = msg.get("content", "") or ""
+                if reasoning and content:
+                    return f"<think>\n{reasoning}\n</think>\n\n{content}"
+                return content or reasoning
+        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+            print(f"[LLM Server warming up / retrying attempt {attempt+1}/15]: {e}")
+            time.sleep(10)
+    raise RuntimeError("LLM Service did not respond after 15 attempts")
 
 def run_agentic_cycle(messages, max_steps=8):
     for step in range(max_steps):
