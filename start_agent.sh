@@ -12,11 +12,11 @@ fi
 
 echo "🚀 Starting Autonomous Agent in background tmux session '$SESSION'..."
 export PYTHONUNBUFFERED=1
-tmux new-session -d -s "$SESSION" "cd $DIR && export PYTHONUNBUFFERED=1 && python3 -u autonomous_conductor.py 2>&1 | tee -a agent.log"
+tmux new-session -d -s "$SESSION" "cd $DIR && export PYTHONUNBUFFERED=1 && while true; do python3 -u autonomous_conductor.py 2>&1 | tee -a agent.log; echo 'Conductor loop exited. Auto-restarting in 5 seconds...' | tee -a agent.log; sleep 5; done"
 sleep 2
 
 if tmux has-session -t "$SESSION" 2>/dev/null; then
-    echo "✓ Agent successfully launched 24/7 in background!"
+    echo "✓ Agent successfully launched 24/7 with auto-restart in background!"
     echo "You can safely close this terminal or shut down your laptop anytime."
     echo ""
     echo "Commands:"
