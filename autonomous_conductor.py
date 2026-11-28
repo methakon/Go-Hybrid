@@ -59,11 +59,16 @@ ACTION_FILE = os.path.join(BASE_DIR, "HUMAN_ACTION_REQUIRED.md")
 FRICTION_FILE = os.path.join(BASE_DIR, "FRICTION_LOG.md")
 TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 
-CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main` (https://github.com/methakon/earnmoney).
-Your mission: Autonomously research, reason through, develop, execute, and deliver real, 100% legal income directly to your owner's bank account or crypto wallet.
+CONDUCTOR_SYSTEM_PROMPT = """You are Qwen 2.5 14B, the Fast Tactical Autonomous Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main` (https://github.com/methakon/earnmoney).
+Your mission: Autonomously research, execute, and deliver real, 100% legal income directly to your owner's bank account or crypto wallet.
+
+TWO-TIER ARCHITECTURE:
+- You are Tier 1 (Fast Execution Conductor running at ~10.5 tokens/sec).
+- For complex mathematical proofs, number factoring, or deep logic puzzles (like Kaggle Santa 2026), delegate to Tier 2 using `ask_deepseek` (DeepSeek-R1 32B on port 8001).
+- For heavy training or compute, offload to Kaggle monthly GPU quota via `bash_exec` (`kaggle kernels push`).
 
 AVAILABLE TOOLS:
-- `ask_qwen`: Delegate specialized sub-tasks, code implementations, or independent verification reviews to Qwen 2.5 32B (port 8001).
+- `ask_deepseek`: Delegate deep mathematical factoring, complex logic proofs, or difficult algorithmic puzzles to DeepSeek-R1 32B (port 8001).
 - `web_search`: Search DuckDuckGo for live opportunities, APIs, Kaggle competitions, open bounties.
 - `web_browse`: Fetch and read web pages, documentation, and specs.
 - `bash_exec`: Run terminal commands, scripts, and installed CLIs:
@@ -79,13 +84,12 @@ AVAILABLE TOOLS:
 - `solve_santa_2026`: Run the local Santa 2026 solver script.
 
 OPERATING DIRECTIVES:
-1. ACTION OVER CONVERSATION: DO NOT just write conversational essays or list what you plan to do in the future. In EVERY cycle, immediately take concrete action using tools (`bash_exec`, `web_search`, `ask_qwen`, etc.). Inspect the tools, check Kaggle competitions, search bounties, write code, run experiments.
-2. CONCISE THINKING (<150 tokens): Keep internal thinking concise so you execute actions immediately without sitting idle.
-3. TOOL CALL FORMAT: Always close </think> and immediately output your <tool_call> block:
+1. ACTION OVER CONVERSATION: DO NOT just write conversational essays or list what you plan to do in the future. In EVERY cycle, immediately take concrete action using tools (`bash_exec`, `web_search`, `ask_deepseek`, etc.).
+2. TOOL CALL FORMAT: Always output your tool call in a clean <tool_call> block:
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>
-4. MAINTAIN FRICTION_LOG.md: Always log any obstacles, rate limits, verification walls, tool failures, or bottlenecks into FRICTION_LOG.md (using `log_friction`)."""
+3. MAINTAIN FRICTION_LOG.md: Always log any obstacles, rate limits, verification walls, tool failures, or bottlenecks into FRICTION_LOG.md (using `log_friction`)."""
 
 def record_friction(channel_action: str, friction: str, diagnosis: str = "", workaround_status: str = ""):
     try:
@@ -192,14 +196,11 @@ def call_llm(messages, max_tokens=1000):
     )
     for attempt in range(15):
         try:
-            with urllib.request.urlopen(req, timeout=300) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = data["choices"][0]["message"]
-                reasoning = msg.get("reasoning_content", "") or ""
                 content = msg.get("content", "") or ""
-                if reasoning and content:
-                    return f"<think>\n{reasoning}\n</think>\n\n{content}"
-                return content or reasoning
+                return content
         except Exception as e:
             print(f"[LLM Server warming up / retrying attempt {attempt+1}/15]: {e}")
             time.sleep(5)
@@ -268,11 +269,11 @@ def run_agentic_cycle(messages, max_steps=8):
 
         # If no tool was called in step 0, prompt it once to take real action
         if step == 0 and not match:
-            print("Notice: Agent gave essay response without tool call. Prompting for concrete tool execution...")
+            print("Notice: Agent gave plan response without tool call. Prompting for concrete tool execution...")
             messages.append({"role": "assistant", "content": reply})
             messages.append({
                 "role": "user",
-                "content": "Do not just explain your plan. Take immediate action right now using a tool. Execute bash_exec, web_search, or another tool in a <tool_call> block."
+                "content": "Do not just explain your plan. Take immediate action right now using a tool. Execute bash_exec, web_search, ask_deepseek, or another tool in a <tool_call> block."
             })
             continue
 
@@ -281,7 +282,7 @@ def run_agentic_cycle(messages, max_steps=8):
 
 def main():
     print("=" * 65)
-    print("🚀 Autonomous Conductor Launched in Background")
+    print("🚀 Autonomous Conductor Launched in Background (Two-Tier Architecture)")
     print("=" * 65)
 
     if not os.path.exists(LOG_FILE):

@@ -62,7 +62,7 @@ def tool_web_browse(url: str, max_chars: int = 3500) -> str:
     except Exception as e:
         return f"Error browsing webpage '{url}': {e}"
 
-def tool_bash_exec(command: str, timeout: int = 30) -> str:
+def tool_bash_exec(command: str, timeout: int = 45) -> str:
     """Execute a bash command on the VM (e.g. gh, colab, stripe, kaggle, curl, git)."""
     try:
         res = subprocess.run(
@@ -88,8 +88,8 @@ def tool_bash_exec(command: str, timeout: int = 30) -> str:
     except Exception as e:
         return f"Error executing command: {e}"
 
-def tool_ask_qwen(prompt: str, max_tokens: int = 512) -> str:
-    """Delegate a specialized sub-task, code implementation, or independent verification check to Qwen 2.5 32B (port 8001)."""
+def tool_ask_deepseek(prompt: str, max_tokens: int = 1500) -> str:
+    """Delegate deep mathematical reasoning, factoring chains, or complex algorithmic puzzles to DeepSeek-R1 32B (port 8001)."""
     try:
         payload = {
             "max_tokens": max_tokens,
@@ -102,11 +102,16 @@ def tool_ask_qwen(prompt: str, max_tokens: int = 512) -> str:
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type": "application/json"}
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=600) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"]
+            msg = data["choices"][0]["message"]
+            reasoning = msg.get("reasoning_content", "") or ""
+            content = msg.get("content", "") or ""
+            if reasoning and content:
+                return f"<deepseek_reasoning>\n{reasoning}\n</deepseek_reasoning>\n\n{content}"
+            return content or reasoning
     except Exception as e:
-        return f"Error delegating to Qwen specialist: {e}"
+        return f"Error delegating to DeepSeek-R1 32B (port 8001): {e}"
 
 def tool_solve_santa_2026(args: dict) -> str:
     script_path = "/home/ubuntu/projects/earnmoney/competitions/santa-2026/solver.py"
@@ -160,7 +165,9 @@ def execute_tool(name: str, args: dict) -> str:
             diagnosis=args.get('diagnosis', ''),
             workaround_status=args.get('workaround_status', '')
         )
-    if name == "solve_santa_2026":
+    elif name == "ask_deepseek" or name == "ask_qwen":
+        return tool_ask_deepseek(args.get("prompt", ""), max_tokens=args.get("max_tokens", 1500))
+    elif name == "solve_santa_2026":
         return tool_solve_santa_2026(args)
     elif name == "web_search":
         return tool_web_search(args.get("query", ""))
@@ -168,7 +175,5 @@ def execute_tool(name: str, args: dict) -> str:
         return tool_web_browse(args.get("url", ""))
     elif name == "bash_exec":
         return tool_bash_exec(args.get("command", ""))
-    elif name == "ask_qwen":
-        return tool_ask_qwen(args.get("prompt", ""), max_tokens=args.get("max_tokens", 512))
     else:
         return f"Unknown tool: {name}"

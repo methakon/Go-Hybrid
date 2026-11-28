@@ -16367,3 +16367,27 @@ To https://github.com/methakon/earnmoney.git
 [29-11-2026 02:29:23 IST] =================================================================
 
 [29-11-2026 02:29:23 IST] >>> Starting Autonomous Research & Execution Cycle #1 at 29-11-2026 02:29:23 IST <<<
+[main 89243f8] [29-11-2026 02:29:23 IST] Pre-attempt: Commencing autonomous cycle #1
+ 2 files changed, 33 insertions(+), 9 deletions(-)
+To https://github.com/methakon/earnmoney.git
+   12f51d0..89243f8  main -> main
+[29-11-2026 02:29:26 IST] ✅ Git synced: [29-11-2026 02:29:23 IST] Pre-attempt: Commencing autonomous cycle #1
+[29-11-2026 02:30:13 IST] [LLM Server warming up / retrying attempt 1/15]: Remote end closed connection without response
+[29-11-2026 02:30:18 IST] [LLM Server warming up / retrying attempt 2/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:24 IST] [LLM Server warming up / retrying attempt 3/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:29 IST] [LLM Server warming up / retrying attempt 4/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:34 IST] [LLM Server warming up / retrying attempt 5/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:39 IST] [LLM Server warming up / retrying attempt 6/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:44 IST] [LLM Server warming up / retrying attempt 7/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:49 IST] [LLM Server warming up / retrying attempt 8/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:54 IST] [LLM Server warming up / retrying attempt 9/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:30:59 IST] [LLM Server warming up / retrying attempt 10/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:31:04 IST] [LLM Server warming up / retrying attempt 11/15]: HTTP Error 503: Service Unavailable
+[29-11-2026 02:36:09 IST] [LLM Server warming up / retrying attempt 12/15]: timed out
+[29-11-2026 02:41:14 IST] [LLM Server warming up / retrying attempt 13/15]: timed out
+[29-11-2026 02:46:19 IST] [LLM Server warming up / retrying attempt 14/15]: timed out
+[29-11-2026 02:53:09 IST] =================================================================
+[29-11-2026 02:53:09 IST] 🚀 Autonomous Conductor Launched in Background (Two-Tier Architecture)
+[29-11-2026 02:53:09 IST] =================================================================
+
+[29-11-2026 02:53:09 IST] >>> Starting Autonomous Research & Execution Cycle #1 at 29-11-2026 02:53:09 IST <<<
