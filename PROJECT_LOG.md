@@ -2422,3 +2422,100 @@ def optimize_gift_assignment(puzzles_df, max_weight=1000, max_gifts=10):
 
 ---
 
+
+## Cycle #30 - Sat Nov 28 09:57:31 2026
+
+<think>
+Okay, I'm trying to help the user solve this Kaggle Santa 2026 competition problem. The user wants to optimize their submission to score below 127,186 steps. Let me break down what I need to do.
+
+First, I'll start by understanding the problem. The competition involves moving presents on a grid, and each move counts as a step. The goal is to minimize these steps. I'll look at the dataset, which includes puzzles with presents placed at different coordinates. The current solution is using a greedy approach, but it's not performing well enough.
+
+I think the first step is to inspect the dataset and the current code. The user has a `puzzles.csv` and a `sample_submission.csv`. The current code reads these files and applies a greedy algorithm. However, this approach isn't yielding the best results, so I need to find a better strategy.
+
+I remember that for grid-based pathfinding, A* algorithm is efficient because it uses a heuristic to guide the search towards the optimal path. Maybe I can implement A* here. But to use A*, I need a good heuristic. The Manhattan distance is a common choice because it measures the shortest path in a grid without obstacles, which fits this scenario.
+
+Next, I'll consider how to structure the algorithm. Each present needs to be moved from its current position to a target position. Using A*, each present's movement can be optimized individually, which should reduce the total steps.
+
+I also need to make sure that the code is efficient, especially since the dataset might be large. Using priority queues can help manage the nodes to explore in an optimal order. I'll structure the code to process each puzzle separately, applying the A* algorithm to each present in the puzzle.
+
+Another consideration is the heuristic's accuracy. If the heuristic overestimates the cost, the algorithm might explore more nodes than necessary, slowing down the process. However, since we're dealing with a grid and Manhattan distance is admissible, it should work well.
+
+I'll also think about possible optimizations. Maybe precomputing certain values or using memoization could help, but I don't want to complicate the code too much. For now, focusing on implementing A* with Manhattan distance should be sufficient.
+
+Finally, I'll need to test the new algorithm against the current solution to see if it improves the score. If it does, I can proceed to submit the optimized submission. If not, I might need to explore other algorithms or tweak the heuristic.
+</think>
+
+**Step-by-Step Explanation and Solution:**
+
+To solve this problem, we need to minimize the number of steps required to move presents from their current positions to target positions on a grid. This is a classic pathfinding problem where the A* algorithm can be effectively utilized. The A* algorithm uses a heuristic to guide the search towards the optimal path, making it efficient for grid-based movements.
+
+### Approach
+1. **Problem Analysis**: Each puzzle consists of presents located at specific coordinates that need to be moved to target coordinates. The goal is to find the shortest path (minimum steps) for each present.
+
+2. **Algorithm Selection**: The A* algorithm is chosen because it efficiently finds the shortest path using a heuristic. The heuristic used here is the Manhattan distance, which provides a good balance between accuracy and computational efficiency.
+
+3. **Heuristic Function**: The Manhattan distance is calculated as the sum of the absolute differences of the Cartesian coordinates. This heuristic is admissible and works well for grid-based movements without obstacles.
+
+4. **Implementation Strategy**:
+   - **Reading Input**: The dataset is read from `puzzles.csv` and `sample_submission.csv`.
+   - **A* Algorithm**: For each present, the A* algorithm is applied to find the optimal path from its current position to the target position.
+   - **Output**: The optimized moves are written to a submission file.
+
+### Solution Code
+```python
+import heapq
+import pandas as pd
+
+def read_puzzles():
+    puzzles = pd.read_csv('kaggle/competitions/santa-2026/puzzles.csv')
+    return puzzles
+
+def heuristic(current, target):
+    return abs(current[0] - target[0]) + abs(current[1] - target[1])
+
+def a_star_search(start, target):
+    heap = []
+    heapq.heappush(heap, (heuristic(start, target), 0, start, [start]))
+    
+    visited = set()
+    
+    while heap:
+        h, cost, current, path = heapq.heappop(heap)
+        
+        if current == target:
+            return path
+        
+        if tuple(current) in visited:
+            continue
+        
+        visited.add(tuple(current))
+        
+        neighbors = []
+        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+            x = current[0] + dx
+            y = current[1] + dy
+            if x >= 0 and y >= 0:  # Assuming grid starts at 0
+                neighbors.append((x, y))
+        
+        for neighbor in neighbors:
+            if neighbor not in visited:
+                new_cost = cost + 1
+                new_heuristic = heuristic(neighbor, target)
+                new_path = path + [neighbor]
+                heapq.heappush(heap, (new_cost + new_heuristic, new_cost, neighbor, new_path))
+    
+    return None  # No path found
+
+def optimize_presents(puzzles):
+    optimized_moves = []
+    for _, row in puzzles.iterrows():
+        start = (row['x1'], row['y1'])
+        target = (row['x2'], row['y2'])
+        path = a_star_search(start, target)
+        if path:
+            optimized_moves.append({
+                'id': row['id'],
+
+
+---
+
