@@ -79,11 +79,13 @@ AVAILABLE TOOLS:
 - `solve_santa_2026`: Run the local Santa 2026 solver script.
 
 OPERATING DIRECTIVES:
-1. MAINTAIN FRICTION_LOG.md: Always log any obstacles, rate limits, verification walls, tool failures, or bottlenecks into FRICTION_LOG.md (using `log_friction`).
-2. TOOL CALL FORMAT: Keep internal reasoning concise. Always close </think> and output your <tool_call> block:
+1. ACTION OVER CONVERSATION: DO NOT just write conversational essays or list what you plan to do in the future. In EVERY cycle, immediately take concrete action using tools (`bash_exec`, `web_search`, `ask_qwen`, etc.). Inspect the tools, check Kaggle competitions, search bounties, write code, run experiments.
+2. CONCISE THINKING (<150 tokens): Keep internal thinking concise so you execute actions immediately without sitting idle.
+3. TOOL CALL FORMAT: Always close </think> and immediately output your <tool_call> block:
 <tool_call>
 {"name": "...", "arguments": {...}}
-</tool_call>"""
+</tool_call>
+4. MAINTAIN FRICTION_LOG.md: Always log any obstacles, rate limits, verification walls, tool failures, or bottlenecks into FRICTION_LOG.md (using `log_friction`)."""
 
 def record_friction(channel_action: str, friction: str, diagnosis: str = "", workaround_status: str = ""):
     try:
@@ -177,7 +179,7 @@ def check_owner_emails():
         print(f"[Email Check Error]: {e}")
     return None
 
-def call_llm(messages, max_tokens=3000):
+def call_llm(messages, max_tokens=1000):
     payload = {
         "session_id": "autonomous-conductor",
         "max_tokens": max_tokens,
@@ -190,7 +192,7 @@ def call_llm(messages, max_tokens=3000):
     )
     for attempt in range(15):
         try:
-            with urllib.request.urlopen(req, timeout=1800) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = data["choices"][0]["message"]
                 reasoning = msg.get("reasoning_content", "") or ""
@@ -200,13 +202,13 @@ def call_llm(messages, max_tokens=3000):
                 return content or reasoning
         except Exception as e:
             print(f"[LLM Server warming up / retrying attempt {attempt+1}/15]: {e}")
-            time.sleep(10)
+            time.sleep(5)
     raise RuntimeError("LLM Service did not respond after 15 attempts")
 
 def run_agentic_cycle(messages, max_steps=8):
     for step in range(max_steps):
-        reply = call_llm(messages)
-        print(f"\n[Agent Thought/Response]:\n{reply}\n")
+        reply = call_llm(messages, max_tokens=1000)
+        print(f"\n[Agent Step #{step+1} Response]:\n{reply}\n")
         
         match = re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", reply, re.DOTALL)
         if not match:
@@ -221,10 +223,12 @@ def run_agentic_cycle(messages, max_steps=8):
                 print(f"⚙️  [Tool Execution]: {tool_name}({json.dumps(tool_args)})")
                 
                 tool_output = agent_tools.execute_tool(tool_name, tool_args)
+                print(f"📄 [Tool Output ({len(tool_output)} chars)]:\n{tool_output[:400]}...")
+                
                 messages.append({"role": "assistant", "content": reply})
                 messages.append({
                     "role": "user",
-                    "content": f"<tool_result>\n{tool_output}\n</tool_result>"
+                    "content": f"<tool_result>\n{tool_output}\n</tool_result>\n\nTool execution finished. Based on this result, take the next concrete action or call the next tool."
                 })
                 continue
             except Exception as e:
@@ -261,6 +265,16 @@ def run_agentic_cycle(messages, max_steps=8):
                     f"Hello Swarna,\n\nYour autonomous agent has encountered a human verification gate:\n\n{action_desc}\n\nPlease take action when possible. Meanwhile, the agent will explore parallel tasks.\n\nTimestamp: {now_str} IST"
                 )
             return "PAUSED_HUMAN_ACTION"
+
+        # If no tool was called in step 0, prompt it once to take real action
+        if step == 0 and not match:
+            print("Notice: Agent gave essay response without tool call. Prompting for concrete tool execution...")
+            messages.append({"role": "assistant", "content": reply})
+            messages.append({
+                "role": "user",
+                "content": "Do not just explain your plan. Take immediate action right now using a tool. Execute bash_exec, web_search, or another tool in a <tool_call> block."
+            })
+            continue
 
         return reply
     return reply
