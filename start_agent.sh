@@ -12,7 +12,8 @@ fi
 
 echo "🚀 Starting Autonomous Agent in background tmux session '$SESSION'..."
 export PYTHONUNBUFFERED=1
-tmux new-session -d -s "$SESSION" "cd $DIR && export PYTHONUNBUFFERED=1 && while true; do python3 -u autonomous_conductor.py 2>&1 | tee -a agent.log; echo 'Conductor loop exited. Auto-restarting in 5 seconds...' | tee -a agent.log; sleep 5; done"
+export TZ="Asia/Kolkata"
+tmux new-session -d -s "$SESSION" "cd $DIR && export PYTHONUNBUFFERED=1 && export TZ=Asia/Kolkata && while true; do python3 -u autonomous_conductor.py 2>&1 | tee -a agent.log; echo \"[\$(date '+%d-%m-%Y %H:%M:%S IST')] Conductor loop exited. Auto-restarting in 5 seconds...\" | tee -a agent.log; sleep 5; done"
 sleep 2
 
 if tmux has-session -t "$SESSION" 2>/dev/null; then

@@ -7,6 +7,7 @@ cd "$DIR" || exit 1
 
 echo "=========================================="
 echo "🤖 Autonomous Agent Status"
+echo "Time (IST): $(date '+%d-%m-%Y %H:%M:%S IST')"
 echo "=========================================="
 
 if [ -f "$ACTION_FILE" ]; then

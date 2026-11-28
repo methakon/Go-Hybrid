@@ -2,12 +2,37 @@
 import os
 import sys
 import time
+import datetime
+import zoneinfo
+import builtins
 import json
 import re
 import subprocess
 import urllib.request
 import urllib.error
 import pymysql
+
+# Explicit IST (Indian Standard Time) timezone definition
+IST = zoneinfo.ZoneInfo("Asia/Kolkata")
+
+def get_now_str():
+    return datetime.datetime.now(IST).strftime("%d-%m-%Y %H:%M:%S")
+
+# Global timestamped logging in dd-mm-yyyy hh:mm:ss IST format
+_orig_print = builtins.print
+def ts_print(*args, **kwargs):
+    now_str = get_now_str()
+    prefix = f"[{now_str} IST]"
+    if args:
+        s = str(args[0])
+        if s.startswith("\n"):
+            first = f"\n{prefix} {s.lstrip(chr(10))}"
+        else:
+            first = f"{prefix} {s}"
+        _orig_print(first, *args[1:], **kwargs)
+    else:
+        _orig_print(prefix, **kwargs)
+builtins.print = ts_print
 
 # Add parent or current dir for agent_tools and mail_client
 sys.path.append("/home/ubuntu")
@@ -65,7 +90,7 @@ def get_current_task():
                 if content:
                     return content
         except Exception as e:
-            print("[Warning reading TASK.md]:", e)
+            print(f"[Warning reading TASK.md]: {e}")
     return "Autonomously explore legal income streams and execute highest probability opportunities."
 
 def get_db():
@@ -80,7 +105,7 @@ def get_db():
             autocommit=True
         )
     except Exception as e:
-        print("[DB Connection Error]:", e)
+        print(f"[DB Connection Error]: {e}")
         return None
 
 def record_self_improvement(cycle_num, hypothesis, outcome, critique, lesson):
@@ -101,7 +126,7 @@ def record_self_improvement(cycle_num, hypothesis, outcome, critique, lesson):
             """, ("earnmoney_lessons", f"cycle_{cycle_num}_takeaway", lesson[:500]))
         conn.close()
     except Exception as e:
-        print("[Save Improvement Error]:", e)
+        print(f"[Save Improvement Error]: {e}")
 
 def append_to_log(text):
     with open(LOG_FILE, "a", encoding="utf-8") as f:
@@ -109,12 +134,14 @@ def append_to_log(text):
 
 def sync_git(message):
     try:
+        now_str = get_now_str()
+        full_msg = f"[{now_str} IST] {message}"
         subprocess.run(["git", "add", "."], cwd=BASE_DIR, check=False)
-        subprocess.run(["git", "commit", "-m", message], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "commit", "-m", full_msg], cwd=BASE_DIR, check=False)
         subprocess.run(["git", "push", "origin", "main"], cwd=BASE_DIR, check=False, timeout=30)
-        print(f"✅ Git synced: {message}")
+        print(f"✅ Git synced: {full_msg}")
     except Exception as e:
-        print("[Git Sync Warning]:", e)
+        print(f"[Git Sync Warning]: {e}")
 
 def check_owner_emails():
     if not mail_client:
@@ -130,7 +157,7 @@ def check_owner_emails():
             if owner_msgs:
                 return "\n".join(owner_msgs)
     except Exception as e:
-        print("[Email Check Error]:", e)
+        print(f"[Email Check Error]: {e}")
     return None
 
 def call_llm(messages, max_tokens=3000):
@@ -184,13 +211,14 @@ def run_agentic_cycle(messages, max_steps=8):
                 })
                 continue
             except Exception as e:
-                print("[Tool Call Error]:", e)
+                print(f"[Tool Call Error]: {e}")
 
         human_match = re.search(r"<human_action>(.*?)</human_action>", reply, re.DOTALL)
         if human_match:
             action_desc = human_match.group(1).strip()
+            now_str = get_now_str()
             with open(ACTION_FILE, "w", encoding="utf-8") as f:
-                f.write(f"# Human Action Required\n\nTimestamp: {time.ctime()}\n\n{action_desc}\n")
+                f.write(f"# Human Action Required\n\nTimestamp: {now_str} IST\n\n{action_desc}\n")
             print(f"\n⚠️  [PAUSE]: Human verification/action required! See {ACTION_FILE}")
             sync_git("Agent paused: Human verification required")
             
@@ -199,7 +227,7 @@ def run_agentic_cycle(messages, max_steps=8):
                 mail_client.send_email(
                     "swarna.s.jobs@gmail.com",
                     "ACTION REQUIRED: Autonomous Agent Needs Verification",
-                    f"Hello Swarna,\n\nYour autonomous agent has encountered a human verification gate:\n\n{action_desc}\n\nPlease take action when possible. Meanwhile, the agent will explore parallel tasks.\n\nTime: {time.ctime()}"
+                    f"Hello Swarna,\n\nYour autonomous agent has encountered a human verification gate:\n\n{action_desc}\n\nPlease take action when possible. Meanwhile, the agent will explore parallel tasks.\n\nTimestamp: {now_str} IST"
                 )
             return "PAUSED_HUMAN_ACTION"
 
@@ -218,7 +246,8 @@ def main():
     cycle = 1
     while True:
         task_instruction = get_current_task()
-        print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {time.ctime()} <<<")
+        now_str = get_now_str()
+        print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {now_str} IST <<<")
         
         # Check for owner instructions via email
         owner_instructions = check_owner_emails()
@@ -246,7 +275,7 @@ def main():
             time.sleep(300)
             continue
 
-        append_to_log(f"\n## Cycle #{cycle} - {time.ctime()}\n\n{result}\n\n---\n")
+        append_to_log(f"\n## Cycle #{cycle} - {now_str} IST\n\n{result}\n\n---\n")
         
         # Post-attempt Git commit & push
         sync_git(f"Post-attempt: Completed autonomous cycle #{cycle}")
