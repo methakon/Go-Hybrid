@@ -4,7 +4,7 @@ import json
 import urllib.request
 import urllib.error
 
-API_URL = "http://129.159.237.108:8080/v1/chat/completions"
+API_URL = "http://127.0.0.1:8080/v1/chat/completions"
 
 def chat():
     print("=" * 60)
@@ -45,7 +45,7 @@ def chat():
         )
 
         try:
-            with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 reply = data["choices"][0]["message"]["content"]
                 print(f"\rQwen: {reply}\n")
