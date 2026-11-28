@@ -56,6 +56,7 @@ DB_NAME = os.getenv("MYSQL_DB", "llm_brain")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(BASE_DIR, "PROJECT_LOG.md")
 ACTION_FILE = os.path.join(BASE_DIR, "HUMAN_ACTION_REQUIRED.md")
+FRICTION_FILE = os.path.join(BASE_DIR, "FRICTION_LOG.md")
 TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 
 CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main` (https://github.com/methakon/earnmoney).
@@ -74,13 +75,29 @@ AVAILABLE TOOLS:
   * `agy`: Google Antigravity multi-agent CLI.
 - `send_email`: Send transactional updates or alerts to swarna.s.jobs@gmail.com from swarna@berhampore.in.
 - `check_email`: Read incoming messages and instructions from swarna.s.jobs@gmail.com.
+- `log_friction`: Record any blocker, API limit, auth hurdle, or technical error into FRICTION_LOG.md.
 - `solve_santa_2026`: Run the local Santa 2026 solver script.
 
-TOOL CALL FORMAT:
-Keep internal reasoning concise. Always close </think> and output your <tool_call> block:
+OPERATING DIRECTIVES:
+1. MAINTAIN FRICTION_LOG.md: Always log any obstacles, rate limits, verification walls, tool failures, or bottlenecks into FRICTION_LOG.md (using `log_friction`).
+2. TOOL CALL FORMAT: Keep internal reasoning concise. Always close </think> and output your <tool_call> block:
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>"""
+
+def record_friction(channel_action: str, friction: str, diagnosis: str = "", workaround_status: str = ""):
+    try:
+        now_str = get_now_str()
+        clean_action = str(channel_action).replace("|", "/").strip()
+        clean_friction = str(friction).replace("|", "/").replace("\n", " ").strip()
+        clean_diag = str(diagnosis).replace("|", "/").replace("\n", " ").strip()
+        clean_stat = str(workaround_status).replace("|", "/").replace("\n", " ").strip()
+        line = f"| {now_str} IST | {clean_action} | {clean_friction} | {clean_diag} | {clean_stat} |\n"
+        with open(FRICTION_FILE, "a", encoding="utf-8") as f:
+            f.write(line)
+        print(f"⚠️  [Friction Logged]: {clean_friction}")
+    except Exception as e:
+        print(f"[Warning recording friction]: {e}")
 
 def get_current_task():
     if os.path.exists(TASK_FILE):
@@ -173,7 +190,7 @@ def call_llm(messages, max_tokens=3000):
     )
     for attempt in range(15):
         try:
-            with urllib.request.urlopen(req, timeout=600) as resp:
+            with urllib.request.urlopen(req, timeout=1800) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = data["choices"][0]["message"]
                 reasoning = msg.get("reasoning_content", "") or ""
@@ -212,6 +229,12 @@ def run_agentic_cycle(messages, max_steps=8):
                 continue
             except Exception as e:
                 print(f"[Tool Call Error]: {e}")
+                record_friction(
+                    channel_action=tool_name if 'tool_name' in locals() else "Tool Execution",
+                    friction=f"Tool call failed: {e}",
+                    diagnosis="Exception during tool execution",
+                    workaround_status="Reported tool error back to agent"
+                )
 
         human_match = re.search(r"<human_action>(.*?)</human_action>", reply, re.DOTALL)
         if human_match:
@@ -220,6 +243,14 @@ def run_agentic_cycle(messages, max_steps=8):
             with open(ACTION_FILE, "w", encoding="utf-8") as f:
                 f.write(f"# Human Action Required\n\nTimestamp: {now_str} IST\n\n{action_desc}\n")
             print(f"\n⚠️  [PAUSE]: Human verification/action required! See {ACTION_FILE}")
+            
+            record_friction(
+                channel_action="Human Verification Gate",
+                friction=action_desc[:120],
+                diagnosis="Platform requires KYC / OTP / Human approval",
+                workaround_status="Alerted owner via email; switching to parallel task"
+            )
+
             sync_git("Agent paused: Human verification required")
             
             # Send notification email to owner
@@ -295,6 +326,12 @@ def main():
 
         except Exception as e:
             print(f"[Warning] Exception in cycle #{cycle}: {e}. Retrying in 15 seconds...")
+            record_friction(
+                channel_action=f"Cycle #{cycle}",
+                friction=f"Exception: {e}",
+                diagnosis="Unhandled error in cycle execution loop",
+                workaround_status="Backed off 15 seconds; resumed next cycle"
+            )
             time.sleep(15)
 
 if __name__ == "__main__":

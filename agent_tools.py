@@ -1,10 +1,16 @@
 import os
+import sys
+import json
 import re
+import datetime
+import zoneinfo
 import subprocess
 import urllib.request
 import urllib.parse
 from bs4 import BeautifulSoup
 import markdownify
+
+IST = zoneinfo.ZoneInfo("Asia/Kolkata")
 
 def tool_web_search(query: str, max_results: int = 5) -> str:
     """Search the web using DuckDuckGo."""
@@ -85,7 +91,6 @@ def tool_bash_exec(command: str, timeout: int = 30) -> str:
 def tool_ask_qwen(prompt: str, max_tokens: int = 512) -> str:
     """Delegate a specialized sub-task, code implementation, or independent verification check to Qwen 2.5 32B (port 8001)."""
     try:
-        import json
         payload = {
             "max_tokens": max_tokens,
             "messages": [
@@ -103,8 +108,61 @@ def tool_ask_qwen(prompt: str, max_tokens: int = 512) -> str:
     except Exception as e:
         return f"Error delegating to Qwen specialist: {e}"
 
+def tool_solve_santa_2026(args: dict) -> str:
+    script_path = "/home/ubuntu/projects/earnmoney/competitions/santa-2026/solver.py"
+    if not os.path.exists(script_path):
+        return "Santa solver script " + script_path + " does not exist yet. Please write your solver script using bash_exec."
+    return tool_bash_exec("python3 " + script_path, timeout=300)
+
+def tool_send_email(to_email: str, subject: str, body: str) -> str:
+    try:
+        sys.path.append('/home/ubuntu/projects/earnmoney')
+        import mail_client
+        res = mail_client.send_email(to_email, subject, body)
+        return json.dumps(res)
+    except Exception as e:
+        return f'Error sending email: {e}'
+
+def tool_check_email(limit: int = 5, unread_only: bool = True) -> str:
+    try:
+        sys.path.append('/home/ubuntu/projects/earnmoney')
+        import mail_client
+        res = mail_client.check_inbox(limit=limit, unread_only=unread_only)
+        return json.dumps(res)
+    except Exception as e:
+        return f'Error checking email: {e}'
+
+def tool_log_friction(channel_action: str, friction: str, diagnosis: str = "", workaround_status: str = "") -> str:
+    """Log an obstacle, rate limit, authentication blocker, or tool failure into FRICTION_LOG.md."""
+    try:
+        now_str = datetime.datetime.now(IST).strftime("%d-%m-%Y %H:%M:%S")
+        log_path = "/home/ubuntu/projects/earnmoney/FRICTION_LOG.md"
+        clean_action = str(channel_action).replace("|", "/").strip()
+        clean_friction = str(friction).replace("|", "/").replace("\n", " ").strip()
+        clean_diag = str(diagnosis).replace("|", "/").replace("\n", " ").strip()
+        clean_stat = str(workaround_status).replace("|", "/").replace("\n", " ").strip()
+        line = f"| {now_str} IST | {clean_action} | {clean_friction} | {clean_diag} | {clean_stat} |\n"
+        with open(log_path, "a", encoding="utf-8") as f:
+            f.write(line)
+        return f"Successfully logged friction entry to FRICTION_LOG.md at {now_str} IST."
+    except Exception as e:
+        return f"Error logging friction: {e}"
+
 def execute_tool(name: str, args: dict) -> str:
-    if name == "web_search":
+    if name == 'send_email':
+        return tool_send_email(args.get('to_email', ''), args.get('subject', ''), args.get('body', ''))
+    elif name == 'check_email':
+        return tool_check_email(limit=args.get('limit', 5), unread_only=args.get('unread_only', True))
+    elif name == 'log_friction':
+        return tool_log_friction(
+            channel_action=args.get('channel_action', ''),
+            friction=args.get('friction', ''),
+            diagnosis=args.get('diagnosis', ''),
+            workaround_status=args.get('workaround_status', '')
+        )
+    if name == "solve_santa_2026":
+        return tool_solve_santa_2026(args)
+    elif name == "web_search":
         return tool_web_search(args.get("query", ""))
     elif name == "web_browse":
         return tool_web_browse(args.get("url", ""))
