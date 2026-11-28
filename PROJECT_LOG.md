@@ -991,3 +991,95 @@ By following this structured approach, we aim to enhance the submission's perfor
 
 ---
 
+
+## Cycle #12 - Sat Nov 28 07:12:33 2026
+
+<think>
+Okay, so I need to figure out how to optimize the Kaggle Santa 2026 competition submission. The current score is 127,186 steps, and I need to get it below that. The dataset includes puzzles.csv and sample_submission.csv. 
+
+First, I should understand the problem better. The goal is to find the optimal path for Santa to deliver presents with the least number of steps. Each puzzle has specific constraints, like move limits and gift requirements. 
+
+I remember that the current solution uses an algorithm called apex_v10_harvest_merge, but it's not performing well enough. Maybe I need to try a different approach. The user mentioned some algorithms like integer programming, beam search, simulated annealing, and triwalk merge. 
+
+Let me think about each algorithm. Integer programming is good for optimization but might be too slow for large datasets. Beam search could help explore the best paths efficiently, but setting the beam width correctly is crucial. Simulated annealing is a probabilistic technique that might escape local optima but could take a lot of iterations. Triwalk merge is something I'm not familiar with, so I should look into that.
+
+I also need to consider the computational resources. Using Colab could help with processing power, but I have to be mindful of runtime limits. Maybe I can implement a hybrid approach combining beam search with simulated annealing to balance speed and accuracy.
+
+Next, I should inspect the puzzles.csv to understand the constraints better. For example, if some puzzles have tight move limits, the algorithm needs to prioritize those. Perhaps I can categorize the puzzles based on difficulty and apply different strategies accordingly.
+
+I'll start by implementing a beam search algorithm. I'll define a function to generate possible next moves, evaluate each path's cost, and keep only the top candidates. To avoid getting stuck in local optima, I'll incorporate some randomness, similar to simulated annealing, where occasionally worse paths are considered.
+
+Testing each component is important. I'll run the algorithm on smaller puzzles first to see if it improves the step count. If it works well, I'll scale it up to the full dataset. 
+
+I also need to make sure the submission format is correct. The sample_submission.csv has a specific structure, so I'll ensure the output matches that format exactly to avoid any submission issues.
+
+Finally, I'll use Colab to run the algorithm, leveraging its GPU resources for faster processing. Once the optimized submission file is generated, I'll submit it to Kaggle and monitor the results. If the score improves, I'll document the success; if not, I'll analyze what went wrong and adjust the algorithm accordingly.
+</think>
+
+To optimize the Kaggle Santa 2026 competition submission, I will implement a beam search algorithm combined with simulated annealing to find the optimal path for Santa. Here's the step-by-step approach:
+
+1. **Understand the Problem Constraints**: Analyze puzzles.csv to identify specific constraints like move limits and gift requirements for each puzzle.
+
+2. **Implement Beam Search Algorithm**:
+   - **Generate Next Moves**: For each position, generate possible next moves based on valid directions.
+   - **Evaluate Paths**: Calculate the cost (steps) for each path and keep only the top candidates (beam width).
+   - **Incorporate Simulated Annealing**: Introduce randomness to occasionally consider worse paths to avoid local optima.
+
+3. **Hybrid Approach**: Combine beam search with simulated annealing to balance exploration and exploitation.
+
+4. **Test on Smaller Puzzles**: Validate the algorithm on smaller, simpler puzzles to ensure it reduces the step count effectively.
+
+5. **Scale to Full Dataset**: Apply the optimized algorithm to the full dataset, ensuring it handles larger puzzles efficiently.
+
+6. **Ensure Correct Submission Format**: Verify that the generated submission.csv matches the required format to avoid submission errors.
+
+7. **Run on Colab**: Use Google Colab for computational resources, leveraging GPU acceleration for faster processing.
+
+8. **Submit and Monitor**: Submit the optimized solution to Kaggle and monitor the results. If successful, document the approach; if not, analyze and adjust the algorithm.
+
+```python
+import pandas as pd
+import numpy as np
+import random
+from itertools import permutations
+
+# Read puzzles data
+puzzles = pd.read_csv('competitions/santa-2026/puzzles.csv')
+
+# Define beam search parameters
+BEAM_WIDTH = 100
+TEMPERATURE = 0.1
+
+def generate_next_moves(current_pos, grid_size):
+    moves = []
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]  # Up, Down, Left, Right
+    for dx, dy in directions:
+        new_x = current_pos[0] + dx
+        new_y = current_pos[1] + dy
+        if 0 <= new_x < grid_size and 0 <= new_y < grid_size:
+            moves.append((new_x, new_y))
+    return moves
+
+def evaluate_path(path, gifts):
+    # Calculate steps and check gift collection
+    steps = len(path) - 1
+    collected_gifts = 0
+    for pos in path:
+        if gifts[pos[0]][pos[1]] == 1:
+            collected_gifts +=1
+    return steps, collected_gifts
+
+def beam_search(grid_size, gifts, max_moves):
+    initial_pos = (0, 0)
+    beam = [([initial_pos], 0, 0)]  # (path, steps, gifts)
+    
+    for _ in range(max_moves):
+        next_beam = []
+        for path, steps, gifts_collected in beam:
+            current_pos = path[-1]
+            next_moves = generate_next_moves(current_pos, grid_size)
+            
+            for
+
+---
+
