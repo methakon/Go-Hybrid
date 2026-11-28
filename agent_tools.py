@@ -62,7 +62,7 @@ def tool_web_browse(url: str, max_chars: int = 3500) -> str:
     except Exception as e:
         return f"Error browsing webpage '{url}': {e}"
 
-def tool_bash_exec(command: str, timeout: int = 45) -> str:
+def tool_bash_exec(command: str, timeout: int = 45, max_chars: int = 3500) -> str:
     """Execute a bash command on the VM (e.g. gh, colab, stripe, kaggle, curl, git)."""
     try:
         res = subprocess.run(
@@ -77,8 +77,12 @@ def tool_bash_exec(command: str, timeout: int = 45) -> str:
         err = res.stderr.strip()
         result = []
         if out:
+            if len(out) > max_chars:
+                out = out[:max_chars] + f"\n\n... [Output truncated to {max_chars} chars to prevent context overflow]"
             result.append(f"STDOUT:\n{out}")
         if err:
+            if len(err) > max_chars:
+                err = err[:max_chars] + f"\n\n... [Stderr truncated to {max_chars} chars]"
             result.append(f"STDERR:\n{err}")
         if not result:
             result.append(f"(Command exited with code {res.returncode})")

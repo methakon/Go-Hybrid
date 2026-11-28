@@ -183,11 +183,25 @@ def check_owner_emails():
         print(f"[Email Check Error]: {e}")
     return None
 
+def compact_messages(messages, max_total_chars=18000):
+    """Prune intermediate turns if context grows too large, keeping system, initial task, and last 4 turns."""
+    total_chars = sum(len(m.get("content", "")) for m in messages)
+    if total_chars <= max_total_chars or len(messages) <= 4:
+        return messages
+    trimmed = [messages[0], messages[1]]
+    trimmed.append({
+        "role": "user",
+        "content": "[... Earlier intermediate tool execution turns compressed to preserve context window ...]"
+    })
+    trimmed.extend(messages[-4:])
+    return trimmed
+
 def call_llm(messages, max_tokens=1000):
+    active_messages = compact_messages(messages)
     payload = {
         "session_id": "autonomous-conductor",
         "max_tokens": max_tokens,
-        "messages": messages
+        "messages": active_messages
     }
     req = urllib.request.Request(
         GATEWAY_URL,
@@ -196,7 +210,7 @@ def call_llm(messages, max_tokens=1000):
     )
     for attempt in range(15):
         try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 msg = data["choices"][0]["message"]
                 content = msg.get("content", "") or ""
@@ -224,6 +238,8 @@ def run_agentic_cycle(messages, max_steps=8):
                 print(f"⚙️  [Tool Execution]: {tool_name}({json.dumps(tool_args)})")
                 
                 tool_output = agent_tools.execute_tool(tool_name, tool_args)
+                if len(tool_output) > 3500:
+                    tool_output = tool_output[:3500] + "\n\n... [Output truncated to 3500 chars to protect context window]"
                 print(f"📄 [Tool Output ({len(tool_output)} chars)]:\n{tool_output[:400]}...")
                 
                 messages.append({"role": "assistant", "content": reply})
