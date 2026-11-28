@@ -157,6 +157,159 @@ def tool_log_friction(channel_action: str, friction: str, diagnosis: str = "", w
     except Exception as e:
         return f"Error logging friction: {e}"
 
+
+
+# ============================================================
+# KAGGLE MODEL PROXY TOOL
+# ============================================================
+def tool_ask_kaggle_ai(prompt: str, model: str = "openai/gpt-5.4-nano-2026-03-17",
+                       max_tokens: int = 8000, system: str = None) -> str:
+    """Call Kaggle Model Proxy AI (free $10/day). Endpoint: mp-staging.kaggle.net/models/openapi.
+    Models: google/gemini-3-flash-preview (fastest), openai/gpt-5.4-nano-2026-03-17,
+    anthropic/claude-sonnet-5@default (best), deepseek-ai/deepseek-r1-0528 (best reasoning),
+    qwen/qwen3-next-80b-a3b-instruct. Max 65536 output tokens."""
+    import os, datetime
+
+    env_file = "/home/ubuntu/kaggle_model_proxy.env"
+
+    def _load_env():
+        vals = {}
+        if os.path.exists(env_file):
+            with open(env_file) as f:
+                for line in f:
+                    line = line.strip()
+                    if "=" in line and not line.startswith("#"):
+                        k, v = line.split("=", 1)
+                        vals[k.strip()] = v.strip()
+        return vals
+
+    def _refresh():
+        try:
+            subprocess.run(
+                ["kaggle", "benchmarks", "auth", "-y", "--env-file", env_file],
+                check=True, capture_output=True, timeout=60
+            )
+        except Exception as e:
+            raise RuntimeError(f"Token refresh failed: {e}")
+
+    env = _load_env()
+    expiry_str = env.get("MODEL_PROXY_EXPIRY_TIME", "")
+    if expiry_str:
+        try:
+            expiry = datetime.datetime.fromisoformat(
+                expiry_str.replace("Z", "+00:00")
+            )
+            remaining = (expiry - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+            if remaining < 600:  # < 10 mins left → refresh
+                _refresh()
+                env = _load_env()
+        except Exception:
+            _refresh()
+            env = _load_env()
+    else:
+        _refresh()
+        env = _load_env()
+
+    proxy_url = env.get("MODEL_PROXY_URL", "https://mp-staging.kaggle.net/models")
+    api_key = env.get("MODEL_PROXY_API_KEY", "")
+    # Strip trailing /openapi or /genai if present
+    base = proxy_url.rstrip("/")
+    for suffix in ("/openapi", "/genai"):
+        if base.endswith(suffix):
+            base = base[:-len(suffix)]
+    endpoint = base + "/openapi/chat/completions"
+
+    messages = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": str(prompt)})
+
+    payload = json.dumps({"model": model, "messages": messages, "max_tokens": max_tokens}).encode()
+    req = urllib.request.Request(
+        endpoint,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        },
+        method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            data = json.loads(resp.read())
+            choices = data.get("choices") or []
+            message = choices[0].get("message") if choices else None
+            content = message.get("content") if isinstance(message, dict) else None
+            if not content:
+                return "Kaggle AI returned no visible content; retry with a larger token budget or a non-reasoning model."
+            return content
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="replace")[:500]
+        return f"Kaggle AI HTTP {e.code}: {body}"
+    except Exception as ex:
+        return f"Kaggle AI error: {ex}"
+
+
+# ============================================================
+# KAGGLE KERNEL (GPU/TPU) PUSH TOOL
+# ============================================================
+def tool_push_kaggle_kernel(kernel_slug: str, script_content: str,
+                             accelerator: str = "nvidiateslaT4",
+                             timeout_hours: int = 9) -> str:
+    """Push a Python script to Kaggle Kernels for free GPU (T4) or TPU (V5E8) execution.
+    accelerator options: nvidiateslaT4, tpuV5E8. Returns push output + URL."""
+    import tempfile, shutil
+    tmpdir = tempfile.mkdtemp()
+    try:
+        script_path = os.path.join(tmpdir, "run.py")
+        with open(script_path, "w") as f:
+            f.write(script_content)
+        enable_gpu = "nvidia" in accelerator.lower()
+        enable_tpu = "tpu" in accelerator.lower()
+        meta = {
+            "id": f"swarnasekhardhar/{kernel_slug}",
+            "title": kernel_slug,
+            "code_file": "run.py",
+            "language": "python",
+            "kernel_type": "script",
+            "is_private": True,
+            "enable_gpu": enable_gpu,
+            "enable_tpu": enable_tpu,
+            "enable_internet": True,
+            "dataset_sources": [],
+            "competition_sources": [],
+            "kernel_sources": []
+        }
+        with open(os.path.join(tmpdir, "kernel-metadata.json"), "w") as f:
+            json.dump(meta, f)
+        result = subprocess.run(
+            ["kaggle", "kernels", "push", "-p", tmpdir],
+            capture_output=True, text=True, timeout=120
+        )
+        url = f"https://www.kaggle.com/code/swarnasekhardhar/{kernel_slug}"
+        return (result.stdout + result.stderr).strip() + f"\nKernel URL: {url}"
+    except Exception as e:
+        return f"Kernel push error: {e}"
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def tool_telegram_log(message: str) -> str:
+    """Send a concise status update if Telegram credentials are configured."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+    if not token or not chat_id:
+        return "Telegram not configured; update retained in agent.log."
+    try:
+        payload = urllib.parse.urlencode({"chat_id": chat_id, "text": str(message)[:3900]}).encode()
+        request = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=payload)
+        with urllib.urlopen(request, timeout=20) as response:
+            if response.status != 200:
+                return f"Telegram HTTP {response.status}"
+        return "Telegram log sent."
+    except Exception as exc:
+        return f"Telegram logging failed: {exc}"
+
 def execute_tool(name: str, args: dict) -> str:
     if name == 'send_email':
         return tool_send_email(args.get('to_email', ''), args.get('subject', ''), args.get('body', ''))
@@ -179,5 +332,20 @@ def execute_tool(name: str, args: dict) -> str:
         return tool_web_browse(args.get("url", ""))
     elif name == "bash_exec":
         return tool_bash_exec(args.get("command", ""))
+    elif name == "ask_kaggle_ai":
+        return tool_ask_kaggle_ai(
+            prompt=args.get("prompt", ""),
+            model=args.get("model", "openai/gpt-5.4-nano-2026-03-17"),
+            max_tokens=args.get("max_tokens", 8000),
+            system=args.get("system", None)
+        )
+    elif name == "telegram_log":
+        return tool_telegram_log(args.get("message", ""))
+    elif name == "push_kaggle_kernel":
+        return tool_push_kaggle_kernel(
+            kernel_slug=args.get("kernel_slug", "earnmoney-task"),
+            script_content=args.get("script_content", "print('hello')"),
+            accelerator=args.get("accelerator", "nvidiateslaT4")
+        )
     else:
         return f"Unknown tool: {name}"

@@ -9,3 +9,6 @@ This log records every friction point, obstacle, rate limit, authentication barr
 | 29-11-2026 01:27:00 IST | DeepSeek-R1 Token Budget | Complex code generation cutoff mid-output | `max_tokens` was capped at 1,200 | Resolved: Expanded max_tokens to 3,000 |
 | 29-11-2026 03:01:09 IST | Cycle #1 | Exception: LLM Service did not respond after 15 attempts | Unhandled error in cycle execution loop | Backed off 15 seconds; resumed next cycle |
 | 29-11-2026 03:02:48 IST | Context Window & Tool Output | HTTP 400 Bad Request (request 9699 tokens exceeded 8192 context limit) | unconstrained stdout from kaggle submissions produced 9751 chars | Resolved: Upgraded llama-qwen14b context to 16,384 tokens, added 3,500-char truncation, and enabled dynamic message compaction |
+| 29-11-2026 04:08:23 IST |  |  |  |  |
+| 29-11-2026 04:28:18 IST | conductor tool | Extra data: line 3 column 1 (char 94) | tool execution exception | continue safely |
+| 29-11-2026 04:41:38 IST | Translation & Model Proxy Routing | Qwen slot blockage caused 60s translation timeouts | Delegated non-English translation and complex reasoning to Kaggle Model Proxy (Gemini 3 Flash / Claude 5) | RESOLVED: Fast <2s response without locking local llama.cpp single-thread slot |

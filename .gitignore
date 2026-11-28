@@ -1,11 +1,6 @@
-# Python
+# Private runtime configuration and sensitive instructions
+TASK.private.md
+.runtime/
+*.pyc
 __pycache__/
-*.py[cod]
-*.class
-.env
-venv/
-.venv/
-# Node
-node_modules/
-# OS
-.DS_Store
+agent.log
