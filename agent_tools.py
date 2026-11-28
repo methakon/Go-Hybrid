@@ -310,6 +310,37 @@ def tool_telegram_log(message: str) -> str:
     except Exception as exc:
         return f"Telegram logging failed: {exc}"
 
+
+# ============================================================
+# MYSQL SHARED MEMORY & SKILL LIBRARY TOOLS
+# ============================================================
+def tool_save_memory(category: str, key: str, value: str) -> str:
+    """Save a critical learning, credential status, or verified fact to the shared MySQL long-term memory."""
+    try:
+        data = json.dumps({"category": str(category), "key": str(key), "value": str(value)}).encode("utf-8")
+        req = urllib.request.Request("http://127.0.0.1:8080/v1/memories", data=data, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return f"Successfully saved memory [{category}] {key} to shared MySQL long-term memory."
+    except Exception as e:
+        return f"Error saving memory to MySQL: {e}"
+
+def tool_search_skills(query: str) -> str:
+    """Search the shared MySQL library containing 615+ operational skills and procedures."""
+    try:
+        url = f"http://127.0.0.1:8080/v1/skills?q={urllib.parse.quote(str(query))}"
+        req = urllib.request.Request(url, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            skills = res.get("skills", [])
+            if not skills:
+                return f"No skills found matching '{query}' in MySQL shared library."
+            out = [f"Found {len(skills)} skill(s) in shared MySQL library:"]
+            for s in skills[:5]:
+                out.append(f"- **{s['name']}** ({s.get('source', '')}): {s.get('description', '')}")
+            return "\n".join(out)
+    except Exception as e:
+        return f"Error searching skills in MySQL: {e}"
+
 def execute_tool(name: str, args: dict) -> str:
     if name == 'send_email':
         return tool_send_email(args.get('to_email', ''), args.get('subject', ''), args.get('body', ''))

@@ -17,7 +17,7 @@ sys.path.insert(0, BASE_DIR)  # project module wins over unrelated home-director
 import agent_tools
 
 IST = zoneinfo.ZoneInfo("Asia/Kolkata")
-QWEN_URL = os.getenv("QWEN_URL", "http://127.0.0.1:8000/v1/chat/completions")
+QWEN_URL = os.getenv("QWEN_URL", "http://127.0.0.1:8080/v1/chat/completions")
 TASK_FILE = os.path.join(BASE_DIR, "TASK.private.md")
 PUBLIC_TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 LOG_FILE = os.path.join(BASE_DIR, "PROJECT_LOG.md")
