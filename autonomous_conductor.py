@@ -245,52 +245,57 @@ def main():
 
     cycle = 1
     while True:
-        task_instruction = get_current_task()
-        now_str = get_now_str()
-        print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {now_str} IST <<<")
-        
-        # Check for owner instructions via email
-        owner_instructions = check_owner_emails()
-        email_prompt_snippet = ""
-        if owner_instructions:
-            print(f"📬 [New Email Directive Received from Owner]:\n{owner_instructions}")
-            email_prompt_snippet = f"\n\n[NEW DIRECTIVE FROM OWNER (swarna.s.jobs@gmail.com)]:\n{owner_instructions}\n"
+        try:
+            task_instruction = get_current_task()
+            now_str = get_now_str()
+            print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {now_str} IST <<<")
+            
+            # Check for owner instructions via email
+            owner_instructions = check_owner_emails()
+            email_prompt_snippet = ""
+            if owner_instructions:
+                print(f"📬 [New Email Directive Received from Owner]:\n{owner_instructions}")
+                email_prompt_snippet = f"\n\n[NEW DIRECTIVE FROM OWNER (swarna.s.jobs@gmail.com)]:\n{owner_instructions}\n"
 
-        # Pre-attempt Git commit & push
-        sync_git(f"Pre-attempt: Commencing autonomous cycle #{cycle}")
+            # Pre-attempt Git commit & push
+            sync_git(f"Pre-attempt: Commencing autonomous cycle #{cycle}")
 
-        user_prompt = task_instruction
-        if email_prompt_snippet:
-            user_prompt += email_prompt_snippet
+            user_prompt = task_instruction
+            if email_prompt_snippet:
+                user_prompt += email_prompt_snippet
 
-        messages = [
-            {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt}
-        ]
+            messages = [
+                {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt}
+            ]
 
-        result = run_agentic_cycle(messages)
+            result = run_agentic_cycle(messages)
 
-        if result == "PAUSED_HUMAN_ACTION":
-            print("Conductor pausing active task; switching to parallel tasks after 5 minutes...")
-            time.sleep(300)
-            continue
+            if result == "PAUSED_HUMAN_ACTION":
+                print("Conductor pausing active task; switching to parallel tasks after 5 minutes...")
+                time.sleep(300)
+                continue
 
-        append_to_log(f"\n## Cycle #{cycle} - {now_str} IST\n\n{result}\n\n---\n")
-        
-        # Post-attempt Git commit & push
-        sync_git(f"Post-attempt: Completed autonomous cycle #{cycle}")
+            append_to_log(f"\n## Cycle #{cycle} - {now_str} IST\n\n{result}\n\n---\n")
+            
+            # Post-attempt Git commit & push
+            sync_git(f"Post-attempt: Completed autonomous cycle #{cycle}")
 
-        record_self_improvement(
-            cycle_num=cycle,
-            hypothesis=f"Cycle {cycle} objective: {task_instruction[:100]}",
-            outcome=result[:500] if result else "Cycle executed",
-            critique="Self-evaluated cycle output",
-            lesson=f"Cycle {cycle} complete. Adapting next iteration based on findings."
-        )
+            record_self_improvement(
+                cycle_num=cycle,
+                hypothesis=f"Cycle {cycle} objective: {task_instruction[:100]}",
+                outcome=result[:500] if result else "Cycle executed",
+                critique="Self-evaluated cycle output",
+                lesson=f"Cycle {cycle} complete. Adapting next iteration based on findings."
+            )
 
-        cycle += 1
-        print(f"Cycle #{cycle-1} complete. Sleeping 60s before next iteration...")
-        time.sleep(60)
+            cycle += 1
+            print(f"Cycle #{cycle-1} complete. Proceeding to next cycle in 3 seconds...")
+            time.sleep(3)
+
+        except Exception as e:
+            print(f"[Warning] Exception in cycle #{cycle}: {e}. Retrying in 15 seconds...")
+            time.sleep(15)
 
 if __name__ == "__main__":
     main()
