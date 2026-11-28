@@ -6238,3 +6238,88 @@ By following these steps, we aim to develop an efficient solution that reduces t
 
 ---
 
+
+## Cycle #81 - Sat Nov 28 17:38:42 2026
+
+<think>
+Alright, I'm looking at how to approach the Kaggle Santa 2026 competition. The goal is to optimize the path for Santa's deliveries to minimize the number of steps. My current submission has a score of 127,186 steps, and I need to improve upon that.
+
+First, I need to understand the problem thoroughly. The dataset includes a list of presents with their positions and IDs. Santa starts at (0,0) and needs to deliver each present exactly once, ending back at (0,0). The challenge is to find the shortest possible path that covers all these points.
+
+I recall that the Traveling Salesman Problem (TSP) is a similar problem, where the goal is to find the shortest possible route that visits each city exactly once and returns to the starting point. However, TSP is NP-hard, meaning it's computationally intensive to solve exactly for large datasets. Given that the dataset here is substantial, I need an efficient heuristic approach.
+
+Looking at the current implementation, it's using a greedy algorithm with a priority queue to select the next present based on proximity. While this is a good starting point, it might not yield the optimal solution, especially in cases where local optima don't lead to a global optimum.
+
+I think a Beam Search approach could be more effective. Beam Search is a heuristic search algorithm that explores a limited number of best candidates at each step. This can help in finding a better path without exploring all possible permutations, which would be computationally prohibitive.
+
+To implement Beam Search, I'll need to:
+
+1. **Initialize the Search**: Start from the origin (0,0) and consider all possible first moves to each present. Each of these will be the starting points of different paths in the beam.
+
+2. **Expand the Beam**: At each step, expand each current path by adding the next closest present that hasn't been visited yet. This will generate new paths for consideration.
+
+3. **Prune the Beam**: After expanding, prune the beam to keep only the top N paths based on a heuristic evaluation. This could be the total distance traveled so far or an estimate of the remaining distance.
+
+4. **Repeat Until Completion**: Continue expanding and pruning until all presents have been delivered, then return to the origin.
+
+I also need to consider how to efficiently calculate distances and manage the state of each path. Using a priority queue for the beam, where each entry contains the current path, the last position, and the total distance, can help manage this efficiently.
+
+Another consideration is the heuristic for pruning. A simple approach could be to keep paths that have the shortest distance traveled so far. However, incorporating an estimate of the remaining distance (like the distance from the last point to the origin) might lead to better results.
+
+I should also think about the number of paths to keep in the beam. A larger beam size will explore more possibilities but increase computational time. I need to find a balance that allows the algorithm to run within a reasonable time frame while still finding a good solution.
+
+Testing the algorithm with a smaller dataset first could help validate the approach before scaling it up. This would allow me to identify any issues or inefficiencies in the implementation early on.
+
+Once the algorithm is implemented, I'll generate a submission file and test it against the Kaggle competition. Monitoring the results and any feedback from the competition will help in further refining the approach.
+
+In summary, switching from a greedy algorithm to a Beam Search approach should help in finding a more optimal path, potentially improving the score and moving up the leaderboard.
+</think>
+
+To address the Kaggle Santa 2026 competition, I'll implement a Beam Search algorithm to optimize Santa's delivery route. This approach aims to find a more efficient path compared to the current greedy algorithm.
+
+**Step-by-Step Explanation:**
+
+1. **Problem Understanding:**
+   - Santa must deliver presents in the shortest path possible, starting and ending at (0,0).
+   - The problem is akin to the Traveling Salesman Problem (TSP), which is NP-hard, necessitating an efficient heuristic solution.
+
+2. **Algorithm Selection:**
+   - **Beam Search** is chosen over the current greedy approach because it explores multiple potential paths simultaneously, leading to better solutions without exhaustive search.
+
+3. **Implementation Strategy:**
+   - **Initialization:** Start from (0,0) and consider all first moves to each present.
+   - **Expansion:** At each step, expand each path by adding the next closest unvisited present.
+   - **Pruning:** Keep only the top N paths based on total distance traveled and estimated remaining distance.
+   - **Termination:** Continue until all presents are delivered and return to (0,0).
+
+4. **Heuristics and Efficiency:**
+   - Use a priority queue to manage paths, prioritizing shorter total distances.
+   - Incorporate an estimate of remaining distance to guide pruning, balancing exploration and computational efficiency.
+
+5. **Testing and Validation:**
+   - Test the algorithm on a smaller dataset to validate its effectiveness.
+   - Adjust the beam size to optimize the balance between solution quality and computational resources.
+
+6. **Submission Process:**
+   - Generate the optimized path and create the submission file.
+   - Submit to Kaggle and monitor results for further refinement.
+
+**Expected Outcome:**
+The Beam Search approach is anticipated to yield a shorter path than the current solution, improving the competition standing.
+
+```python
+import heapq
+import math
+
+def calculate_distance(point1, point2):
+    return math.hypot(point1[0] - point2[0], point1[1] - point2[1])
+
+def beam_search(presents, beam_width=100):
+    start = (0, 0)
+    initial_paths = []
+    
+    for present_id, (x, y) in presents.items():
+        distance = calculate_distance(start,
+
+---
+
