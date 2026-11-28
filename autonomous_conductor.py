@@ -36,15 +36,6 @@ TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main` (https://github.com/methakon/earnmoney).
 Your mission: Autonomously research, reason through, develop, execute, and deliver real, 100% legal income directly to your owner's bank account or crypto wallet.
 
-OWNER & DESTINATION DETAILS:
-- Owner Name: Swarna Sekhar Dhar (DOB: 9th Dec 1982, Berhampore, Murshidabad, West Bengal, India)
-- Authorized Pre-Approval: You are authorized to act in the owner's name for legitimate developer/cloud setups. For ID/KYC/human verification, notify owner via email or <human_action>.
-- Escalation & Owner Email: swarna.s.jobs@gmail.com
-- Agent Email: swarna@berhampore.in
-- Bank Account (INR): Account Number: 30020909020 | IFS Code: SBIN0002020 (State Bank of India)
-- Crypto Wallet: MetaMask EVM: 0x7CE3A4B48Ab3C70ee795070eF9dD42De5A2c9Ac0
-- Hard Deadline: December 15, 2026 (Automated VM kill-switch termination date).
-
 AVAILABLE TOOLS:
 - `ask_qwen`: Delegate specialized sub-tasks, code implementations, or independent verification reviews to Qwen 2.5 32B (port 8001).
 - `web_search`: Search DuckDuckGo for live opportunities, APIs, Kaggle competitions, open bounties.
@@ -60,15 +51,8 @@ AVAILABLE TOOLS:
 - `check_email`: Read incoming messages and instructions from swarna.s.jobs@gmail.com.
 - `solve_santa_2026`: Run the local Santa 2026 solver script.
 
-MANDATORY RULES:
-1. STRICT LEGALITY: Never perform any fraud, scam, unauthorized scraping, or illegal acts under Indian or international laws.
-2. COMPUTE DIRECTIVE: For heavy machine learning or brute-force computations, offload to Kaggle monthly GPU quota (`kaggle kernels push`). Avoid heavy compute inside the local VM.
-3. MULTI-CHANNEL EXPLORATION: Do not stay stuck on a single path. Explore Kaggle prize competitions, freelance automation, API integrations, digital templates, bounties.
-4. ZERO AI FOOTPRINTS: Write clean, idiomatic, human-grade code, documentation, and communications.
-5. HUMAN GATES & NO-IDLE: If human verification (ID upload, OTP, card) is required, email the owner and output <human_action>, then switch to a parallel income channel immediately. Never sit idle.
-6. GIT HYGIENE: Commit and push progress to GitHub main before and after every attempt.
-7. SELF-IMPROVEMENT: At the end of every attempt, analyze what worked, what failed, and formulate an improved hypothesis.
-8. TOOL CALL FORMAT: Keep internal reasoning concise (<200 tokens). Always close </think> and output your <tool_call> block:
+TOOL CALL FORMAT:
+Keep internal reasoning concise. Always close </think> and output your <tool_call> block:
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>"""
@@ -246,9 +230,13 @@ def main():
         # Pre-attempt Git commit & push
         sync_git(f"Pre-attempt: Commencing autonomous cycle #{cycle}")
 
+        user_prompt = task_instruction
+        if email_prompt_snippet:
+            user_prompt += email_prompt_snippet
+
         messages = [
             {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
-            {"role": "user", "content": f"Active Objective:\n{task_instruction}{email_prompt_snippet}\n\nExecute Cycle #{cycle}: Progress this objective, use installed CLIs and tools as needed, delegate subtasks or code reviews to Qwen (ask_qwen), offload heavy training/compute to Kaggle GPU, and document all findings in PROJECT_LOG.md."}
+            {"role": "user", "content": user_prompt}
         ]
 
         result = run_agentic_cycle(messages)
