@@ -1,0 +1,1222 @@
+[2026-11-07 12:42:47] === Autonomous Competitions Supervisor Active ===
+[2026-11-07 12:42:49] ★ UPDATE [NAME-THAT-LLM]: ref=58080006 status=v8 score=apex
+[2026-11-07 12:42:49]    Row: 58080006  submission.parquet  2026-11-07 05:05:00.893000  v8 apex silver leap [wide atlas 0.35 margin 0.70, balanced sinkhorn 0.40 target mix 0.50, pairwise gate 0.50]  SubmissionStatus.PENDING                              
+[2026-11-07 12:42:50] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58082406 status=Apex score=v2:
+[2026-11-07 12:42:50]    Row: 58082406  submission.zip  2026-11-07 06:35:31.467000  Apex v2: C=44 Compact-Group DF-THC-SOS (14,966 CCX) + 892Q Exact DQI + 62Q invsqrt  SubmissionStatus.COMPLETE  24.94096                   
+[2026-11-07 12:42:52] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58081753 status=5-fold score=stratified
+[2026-11-07 12:42:52]    Row: 58081753  submission.csv  2026-11-07 06:11:26.857000  5-fold stratified lightgbm + catboost rank-blend baseline  SubmissionStatus.COMPLETE  0.94664
+[2026-11-07 12:48:43] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58083707 status=Apex score=v3:
+[2026-11-07 12:48:43]    Row: 58083707  submission.zip  2026-11-07 07:18:27.063000  Apex v3: C=44 Compact-Group with Exact Trigonometric Gauge Polish (Lambda_2 269.2481, Gram drift 1e-14) + 892Q DQI + 62Q invsqrt  SubmissionStatus.PENDING                              
+[2026-11-07 13:12:19] === Autonomous Competitions Supervisor Active ===
+[2026-11-07 13:12:20] ★ UPDATE [NAME-THAT-LLM]: ref=58080006 status=SubmissionStatus.PENDING score=
+[2026-11-07 13:12:20]    Row: 58080006 | SubmissionStatus.PENDING | score= | v8 apex silver leap [wide atlas 0.35 margin 0.70, balanced sinkhorn 0.40 target mix 0.50, pairwise gate 0.50]
+[2026-11-07 13:12:22] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58083707 status=SubmissionStatus.COMPLETE score=24.94097
+[2026-11-07 13:12:22]    Row: 58083707 | SubmissionStatus.COMPLETE | score=24.94097 | Apex v3: C=44 Compact-Group with Exact Trigonometric Gauge Polish (Lambda_2 269.2481, Gram drift 1e-14) + 892Q DQI + 62Q invsqrt
+[2026-11-07 13:12:23] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58081753 status=SubmissionStatus.COMPLETE score=0.94664
+[2026-11-07 13:12:23]    Row: 58081753 | SubmissionStatus.COMPLETE | score=0.94664 | 5-fold stratified lightgbm + catboost rank-blend baseline
+[2026-11-07 16:45:41] === Autonomous Competitions Supervisor Active ===
+[2026-11-07 16:45:43] ★ UPDATE [NAME-THAT-LLM]: ref=58080006 status=SubmissionStatus.COMPLETE score=0.667
+[2026-11-07 16:45:43]    Row: 58080006 | SubmissionStatus.COMPLETE | score=0.667 | v8 apex silver leap [wide atlas 0.35 margin 0.70, balanced sinkhorn 0.40 target mix 0.50, pairwise gate 0.50]
+[2026-11-07 16:45:44] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58083707 status=SubmissionStatus.COMPLETE score=24.94097
+[2026-11-07 16:45:44]    Row: 58083707 | SubmissionStatus.COMPLETE | score=24.94097 | Apex v3: C=44 Compact-Group with Exact Trigonometric Gauge Polish (Lambda_2 269.2481, Gram drift 1e-14) + 892Q DQI + 62Q invsqrt
+[2026-11-07 16:45:46] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58089634 status=SubmissionStatus.COMPLETE score=0.94741
+[2026-11-07 16:45:46]    Row: 58089634 | SubmissionStatus.COMPLETE | score=0.94741 | v2: digit fraction residuals + in-fold cross-fitted target encodings (5F LGB+CatBoost rank-blend OOF 0.94722)
+[2026-11-07 16:57:30] ★ UPDATE [NAME-THAT-LLM]: ref=58090144 status=SubmissionStatus.PENDING score=
+[2026-11-07 16:57:30]    Row: 58090144 | SubmissionStatus.PENDING | score= | v9 apex silver precision [target mix 0.30, sinkhorn 0.36, fine atlas 0.28/0.70, top34 0.22, gated pairwise 0.35/0.10]
+[2026-11-07 18:00:14] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58091723 status=SubmissionStatus.PENDING score=
+[2026-11-07 18:00:14]    Row: 58091723 | SubmissionStatus.PENDING | score= | Apex v4: SOTA 24.94149 portfolio (Heliosli v17 / Yoyobar v37 CCZ-1 DQI + C=44 refined Chemistry + 62Q invsqrt)
+[2026-11-07 18:30:05] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58092475 status=SubmissionStatus.COMPLETE score=0.94753
+[2026-11-07 18:30:05]    Row: 58092475 | SubmissionStatus.COMPLETE | score=0.94753 | v3: apex interaction tensor (risk*vel r=+0.176, txn_density) + pricing tails + Nelder-Mead metric blend
+[2026-11-07 18:30:54] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58091723 status=SubmissionStatus.COMPLETE score=24.94149
+[2026-11-07 18:30:54]    Row: 58091723 | SubmissionStatus.COMPLETE | score=24.94149 | Apex v4: SOTA 24.94149 portfolio (Heliosli v17 / Yoyobar v37 CCZ-1 DQI + C=44 refined Chemistry + 62Q invsqrt)
+[2026-11-07 19:48:54] ★ UPDATE [NAME-THAT-LLM]: ref= status=UNKNOWN score=
+[2026-11-07 19:48:54]    Row: 
+[2026-11-07 19:48:54] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref= status=UNKNOWN score=
+[2026-11-07 19:48:54]    Row: 
+[2026-11-07 19:48:55] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref= status=UNKNOWN score=
+[2026-11-07 19:48:55]    Row: 
+[2026-11-07 19:49:41] ★ UPDATE [NAME-THAT-LLM]: ref=58090144 status=SubmissionStatus.PENDING score=
+[2026-11-07 19:49:41]    Row: 58090144 | SubmissionStatus.PENDING | score= | v9 apex silver precision [target mix 0.30, sinkhorn 0.36, fine atlas 0.28/0.70, top34 0.22, gated pairwise 0.35/0.10]
+[2026-11-07 19:49:43] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58091723 status=SubmissionStatus.COMPLETE score=24.94149
+[2026-11-07 19:49:43]    Row: 58091723 | SubmissionStatus.COMPLETE | score=24.94149 | Apex v4: SOTA 24.94149 portfolio (Heliosli v17 / Yoyobar v37 CCZ-1 DQI + C=44 refined Chemistry + 62Q invsqrt)
+[2026-11-07 19:49:45] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58092475 status=SubmissionStatus.COMPLETE score=0.94753
+[2026-11-07 19:49:45]    Row: 58092475 | SubmissionStatus.COMPLETE | score=0.94753 | v3: apex interaction tensor (risk*vel r=+0.176, txn_density) + pricing tails + Nelder-Mead metric blend
+[2026-11-07 19:53:10] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58094842 status=SubmissionStatus.COMPLETE score=0.94748
+[2026-11-07 19:53:10]    Row: 58094842 | SubmissionStatus.COMPLETE | score=0.94748 | v4: compound risk gate (21.7% tail, r=+0.154) + category-auth TE + Nelder-Mead metric blend
+[2026-11-07 19:54:02] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58094877 status=SubmissionStatus.PENDING score=
+[2026-11-07 19:54:02]    Row: 58094877 | SubmissionStatus.PENDING | score= | v5: calibrated rank blend of v3 apex stack (0.94753) + v4 compound risk stack (0.94748) [0.60/0.40 weights]
+[2026-11-07 19:54:53] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58094877 status=SubmissionStatus.COMPLETE score=0.94756
+[2026-11-07 19:54:53]    Row: 58094877 | SubmissionStatus.COMPLETE | score=0.94756 | v5: calibrated rank blend of v3 apex stack (0.94753) + v4 compound risk stack (0.94748) [0.60/0.40 weights]
+[2026-11-07 20:28:09] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58095828 status=SubmissionStatus.COMPLETE score=0.94758
+[2026-11-07 20:28:09]    Row: 58095828 | SubmissionStatus.COMPLETE | score=0.94758 | v6: 3-way calibrated rank ensemble [v3 apex 0.50 + v4 compound risk 0.30 + v2 digit diversity 0.20]
+[2026-11-07 20:31:31] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58095947 status=SubmissionStatus.PENDING score=
+[2026-11-07 20:31:31]    Row: 58095947 | SubmissionStatus.PENDING | score= | Apex v5: Ultra SOTA 25.09026 portfolio (rewritten 62Q invsqrt 96k + CCZ-1 cached DQI + refit C=44 FeMoCo chemistry)
+[2026-11-07 21:03:40] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58095947 status=SubmissionStatus.COMPLETE score=25.09026
+[2026-11-07 21:03:40]    Row: 58095947 | SubmissionStatus.COMPLETE | score=25.09026 | Apex v5: Ultra SOTA 25.09026 portfolio (rewritten 62Q invsqrt 96k + CCZ-1 cached DQI + refit C=44 FeMoCo chemistry)
+[2026-11-07 22:55:53] ★ UPDATE [NAME-THAT-LLM]: ref=58090144 status=SubmissionStatus.COMPLETE score=0.668
+[2026-11-07 22:55:53]    Row: 58090144 | SubmissionStatus.COMPLETE | score=0.668 | v9 apex silver precision [target mix 0.30, sinkhorn 0.36, fine atlas 0.28/0.70, top34 0.22, gated pairwise 0.35/0.10]
+[2026-11-07 23:09:38] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58100252 status=SubmissionStatus.PENDING score=
+[2026-11-07 23:09:38]    Row: 58100252 | SubmissionStatus.PENDING | score= | v7: logit-space rank ensemble [0.50 logit(v3) + 0.30 logit(v4) + 0.20 logit(v2)] tail-sharpened
+[2026-11-07 23:10:34] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58100252 status=SubmissionStatus.COMPLETE score=0.94758
+[2026-11-07 23:10:34]    Row: 58100252 | SubmissionStatus.COMPLETE | score=0.94758 | v7: logit-space rank ensemble [0.50 logit(v3) + 0.30 logit(v4) + 0.20 logit(v2)] tail-sharpened
+[2026-11-07 23:22:22] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58100564 status=SubmissionStatus.PENDING score=
+[2026-11-07 23:22:22]    Row: 58100564 | SubmissionStatus.PENDING | score= | v8: 4-way logit ensemble [0.48 logit(v3) + 0.28 logit(v4) + 0.16 logit(v2) + 0.08 logit(v1)]
+[2026-11-07 23:23:13] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58100564 status=SubmissionStatus.COMPLETE score=0.94757
+[2026-11-07 23:23:13]    Row: 58100564 | SubmissionStatus.COMPLETE | score=0.94757 | v8: 4-way logit ensemble [0.48 logit(v3) + 0.28 logit(v4) + 0.16 logit(v2) + 0.08 logit(v1)]
+[2026-11-07 23:24:05] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58100594 status=SubmissionStatus.COMPLETE score=0.94758
+[2026-11-07 23:24:05]    Row: 58100594 | SubmissionStatus.COMPLETE | score=0.94758 | v9: optimized 3-way calibrated rank blend [v3 apex 0.58 + v4 compound risk 0.32 + v2 digit 0.10]
+[2026-11-07 23:43:42] ★ UPDATE [NAME-THAT-LLM]: ref=58101068 status=SubmissionStatus.PENDING score=
+[2026-11-07 23:43:42]    Row: 58101068 | SubmissionStatus.PENDING | score= | v10 apex silver peak [target mix 0.35, sinkhorn 0.38, wide atlas 0.34/0.75, top34 0.18, gated pairwise 0.40/0.12]
+[2026-11-08 00:21:55] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58101981 status=SubmissionStatus.COMPLETE score=0.94754
+[2026-11-08 00:21:55]    Row: 58101981 | SubmissionStatus.COMPLETE | score=0.94754 | v10: calibrated 3-way blend [0.55 v3 + 0.35 v4 + 0.10 v2] + domain threat tail sharpening
+[2026-11-08 02:47:39] === Autonomous Competitions Supervisor Active ===
+[2026-11-08 02:47:41] ★ UPDATE [NAME-THAT-LLM]: ref=58101068 status=SubmissionStatus.PENDING score=
+[2026-11-08 02:47:41]    Row: 58101068 | SubmissionStatus.PENDING | score= | v10 apex silver peak [target mix 0.35, sinkhorn 0.38, wide atlas 0.34/0.75, top34 0.18, gated pairwise 0.40/0.12]
+[2026-11-08 02:47:43] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58095947 status=SubmissionStatus.COMPLETE score=25.09026
+[2026-11-08 02:47:43]    Row: 58095947 | SubmissionStatus.COMPLETE | score=25.09026 | Apex v5: Ultra SOTA 25.09026 portfolio (rewritten 62Q invsqrt 96k + CCZ-1 cached DQI + refit C=44 FeMoCo chemistry)
+[2026-11-08 02:47:45] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58101981 status=SubmissionStatus.COMPLETE score=0.94754
+[2026-11-08 02:47:45]    Row: 58101981 | SubmissionStatus.COMPLETE | score=0.94754 | v10: calibrated 3-way blend [0.55 v3 + 0.35 v4 + 0.10 v2] + domain threat tail sharpening
+[2026-11-08 02:47:46] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref= status=UNKNOWN score=
+[2026-11-08 02:47:46]    Row: 
+[2026-11-08 02:49:31] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58104877 status=SubmissionStatus.PENDING score=
+[2026-11-08 02:49:31]    Row: 58104877 | SubmissionStatus.PENDING | score= | v1: test with version
+[2026-11-08 10:18:53] === Autonomous Competitions Supervisor Active ===
+[2026-11-08 10:18:56] ★ UPDATE [NAME-THAT-LLM]: ref=58101068 status=SubmissionStatus.COMPLETE score=0.664
+[2026-11-08 10:18:56]    Row: 58101068 | SubmissionStatus.COMPLETE | score=0.664 | v10 apex silver peak [target mix 0.35, sinkhorn 0.38, wide atlas 0.34/0.75, top34 0.18, gated pairwise 0.40/0.12]
+[2026-11-08 10:18:57] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58095947 status=SubmissionStatus.COMPLETE score=25.09026
+[2026-11-08 10:18:57]    Row: 58095947 | SubmissionStatus.COMPLETE | score=25.09026 | Apex v5: Ultra SOTA 25.09026 portfolio (rewritten 62Q invsqrt 96k + CCZ-1 cached DQI + refit C=44 FeMoCo chemistry)
+[2026-11-08 10:18:59] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58115141 status=SubmissionStatus.COMPLETE score=0.94758
+[2026-11-08 10:18:59]    Row: 58115141 | SubmissionStatus.COMPLETE | score=0.94758 | v11: Nelder-Mead metric-direct 4-model ensemble (68.5% shallow XGB + 24.3% CatBoost + 6% LightGBM + 1.2% GLM with in-fold Bayesian target encoding)
+[2026-11-08 10:19:00] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58104877 status=SubmissionStatus.COMPLETE score=0.473
+[2026-11-08 10:19:00]    Row: 58104877 | SubmissionStatus.COMPLETE | score=0.473 | v1: test with version
+[2026-11-08 10:29:39] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58115450 status=SubmissionStatus.PENDING score=
+[2026-11-08 10:29:39]    Row: 58115450 | SubmissionStatus.PENDING | score= | v2: apex domain specialist multi-model neural fusion + mass prior + learned isomer reranker (V8=BOTH)
+[2026-11-08 10:42:47] ★ UPDATE [NAME-THAT-LLM]: ref=58115783 status=SubmissionStatus.COMPLETE score=
+[2026-11-08 10:42:47]    Row: 58115783 | SubmissionStatus.COMPLETE | score= | v11: apex sovereign native (5-fold Qwen3-Embedding-8B native expert + 36-layer LoRA + ModernBERT + ATLAS + sparse ensemble)
+[2026-11-08 11:00:19] ★ UPDATE [NAME-THAT-LLM]: ref=58116222 status=SubmissionStatus.PENDING score=
+[2026-11-08 11:00:19]    Row: 58116222 | SubmissionStatus.PENDING | score= | v12: apex silver apex (ModernBERT-large 1.4 + DeBERTa-v3 0.8 + full comp_stack 0.15 + dual-SVC + calibrated ATLAS)
+[2026-11-08 11:15:23] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58116563 status=SubmissionStatus.PENDING score=
+[2026-11-08 11:15:23]    Row: 58116563 | SubmissionStatus.PENDING | score= | v12: Part 12 201-member wide stack + 2nd LM (nested CV 0.95252, target-first GPT-2 + digit keys + shallow trees)
+[2026-11-08 11:16:17] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58116563 status=SubmissionStatus.COMPLETE score=0.95298
+[2026-11-08 11:16:17]    Row: 58116563 | SubmissionStatus.COMPLETE | score=0.95298 | v12: Part 12 201-member wide stack + 2nd LM (nested CV 0.95252, target-first GPT-2 + digit keys + shallow trees)
+[2026-11-08 11:23:16] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58116754 status=SubmissionStatus.PENDING score=
+[2026-11-08 11:23:16]    Row: 58116754 | SubmissionStatus.PENDING | score= | Apex v6: SOTA 25.13678 portfolio (13b5bf7a 62Q invsqrt + f277b054 892Q DQI 0-err + c1321df2 refit chemistry lambda_eff 46.8912)
+[2026-11-08 11:33:52] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58117006 status=SubmissionStatus.COMPLETE score=0.95293
+[2026-11-08 11:33:52]    Row: 58117006 | SubmissionStatus.COMPLETE | score=0.95293 | v13: Tri-Consensus Apex Blend (50% Part 12 Wide Stack 0.95298 + 35% Aman Atar Sovereign Fusion 0.95299 + 15% Malyshev GPT-2/GLM 0.95292)
+[2026-11-08 11:44:28] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58117268 status=SubmissionStatus.COMPLETE score=0.95225
+[2026-11-08 11:44:28]    Row: 58117268 | SubmissionStatus.COMPLETE | score=0.95225 | v14: Optimal 75/25 Wide Stack Ratio (Peak Nested-CV 0.952085 on 201-member stack)
+[2026-11-08 11:53:59] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58116754 status=SubmissionStatus.COMPLETE score=25.13680
+[2026-11-08 11:53:59]    Row: 58116754 | SubmissionStatus.COMPLETE | score=25.13680 | Apex v6: SOTA 25.13678 portfolio (13b5bf7a 62Q invsqrt + f277b054 892Q DQI 0-err + c1321df2 refit chemistry lambda_eff 46.8912)
+[2026-11-08 12:22:39] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58118133 status=SubmissionStatus.COMPLETE score=0.95296
+[2026-11-08 12:22:39]    Row: 58118133 | SubmissionStatus.COMPLETE | score=0.95296 | v15: 90% Part 12 Wide Stack 0.95298 + 10% Adaptive Tail Sieve 0.95302 (Conservative Tail Refinement)
+[2026-11-08 13:44:22] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58120511 status=SubmissionStatus.PENDING score=
+[2026-11-08 13:44:22]    Row: 58120511 | SubmissionStatus.PENDING | score= | Apex v7: SOTA 25.14222 portfolio (7c10edba 62Q invsqrt 1403T + f277b054 892Q dqi + c1321df2 chem)
+[2026-11-08 13:54:55] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58120801 status=SubmissionStatus.COMPLETE score=0.95274
+[2026-11-08 13:54:55]    Row: 58120801 | SubmissionStatus.COMPLETE | score=0.95274 | v16: Pure Adaptive Tail Sieve (Aman Atar 0.95302 Rank #11 baseline probe)
+[2026-11-08 14:12:16] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58120511 status=SubmissionStatus.COMPLETE score=25.14224
+[2026-11-08 14:12:16]    Row: 58120511 | SubmissionStatus.COMPLETE | score=25.14224 | Apex v7: SOTA 25.14222 portfolio (7c10edba 62Q invsqrt 1403T + f277b054 892Q dqi + c1321df2 chem)
+[2026-11-08 15:26:02] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58115450 status=SubmissionStatus.COMPLETE score=0.454
+[2026-11-08 15:26:02]    Row: 58115450 | SubmissionStatus.COMPLETE | score=0.454 | v2: apex domain specialist multi-model neural fusion + mass prior + learned isomer reranker (V8=BOTH)
+[2026-11-08 18:28:00] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58128440 status=SubmissionStatus.PENDING score=
+[2026-11-08 18:28:00]    Row: 58128440 | SubmissionStatus.PENDING | score= | Apex v8: SOTA 25.14225 portfolio (7c10edba 62Q invsqrt 1403T + f277b054 892Q dqi + fd4d4d00 chem)
+[2026-11-08 18:29:46] ★ UPDATE [NAME-THAT-LLM]: ref=58116222 status=SubmissionStatus.COMPLETE score=0.673
+[2026-11-08 18:29:46]    Row: 58116222 | SubmissionStatus.COMPLETE | score=0.673 | v12: apex silver apex (ModernBERT-large 1.4 + DeBERTa-v3 0.8 + full comp_stack 0.15 + dual-SVC + calibrated ATLAS)
+[2026-11-08 18:36:50] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58128685 status=SubmissionStatus.COMPLETE score=0.95296
+[2026-11-08 18:36:50]    Row: 58128685 | SubmissionStatus.COMPLETE | score=0.95296 | v17: 85% v12 0.95298 + 15% OOF-Calibrated Neural-EBM Stack (GPT-2 + EBM + 96key LGB)
+[2026-11-08 18:45:33] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58128440 status=SubmissionStatus.COMPLETE score=25.14227
+[2026-11-08 18:45:33]    Row: 58128440 | SubmissionStatus.COMPLETE | score=25.14227 | Apex v8: SOTA 25.14225 portfolio (7c10edba 62Q invsqrt 1403T + f277b054 892Q dqi + fd4d4d00 chem)
+[2026-11-08 21:33:41] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58133686 status=SubmissionStatus.PENDING score=
+[2026-11-08 21:33:41]    Row: 58133686 | SubmissionStatus.PENDING | score= | v3: apex domain champion (V8=MASS + V23 domain-evidence layer)
+[2026-11-08 21:49:05] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58134106 status=SubmissionStatus.PENDING score=
+[2026-11-08 21:49:05]    Row: 58134106 | SubmissionStatus.PENDING | score= | Apex v9: SOTA Frontier Portfolio 25.1477 (1c5b1ee2 conditional uncompute 62Q + f277b054 892Q dqi + fd4d4d00 chem)
+[2026-11-08 21:52:41] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58134239 status=SubmissionStatus.PENDING score=
+[2026-11-08 21:52:41]    Row: 58134239 | SubmissionStatus.PENDING | score= | v18: Golden Signal 65/35 Rank-Logit Anchor (65% wide LM stack + 35% part 9, verified 0.95300)
+[2026-11-08 21:53:33] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58134239 status=SubmissionStatus.COMPLETE score=0.95300
+[2026-11-08 21:53:33]    Row: 58134239 | SubmissionStatus.COMPLETE | score=0.95300 | v18: Golden Signal 65/35 Rank-Logit Anchor (65% wide LM stack + 35% part 9, verified 0.95300)
+[2026-11-08 22:01:26] ★ UPDATE [NAME-THAT-LLM]: ref=58134415 status=SubmissionStatus.PENDING score=
+[2026-11-08 22:01:26]    Row: 58134415 | SubmissionStatus.PENDING | score= | v13: apex gold 0.680 frontier (Qwen3-Embedding-8B native expert + 36-layer LoRA + ModernBERT + ATLAS)
+[2026-11-08 22:17:15] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58134106 status=SubmissionStatus.COMPLETE score=25.14772
+[2026-11-08 22:17:15]    Row: 58134106 | SubmissionStatus.COMPLETE | score=25.14772 | Apex v9: SOTA Frontier Portfolio 25.1477 (1c5b1ee2 conditional uncompute 62Q + f277b054 892Q dqi + fd4d4d00 chem)
+[2026-11-08 22:57:46] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58135921 status=SubmissionStatus.COMPLETE score=0.95301
+[2026-11-08 22:57:46]    Row: 58135921 | SubmissionStatus.COMPLETE | score=0.95301 | v19: Dual-Sovereign Rank-Logit Consensus (85% v18 0.95300 anchor + 15% 237-member TabPFN/CNN pooled stack)
+[2026-11-08 23:24:20] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58136647 status=SubmissionStatus.PENDING score=
+[2026-11-08 23:24:20]    Row: 58136647 | SubmissionStatus.PENDING | score= | Apex v10: SOTA 25.14774 Frontier (1c5b1ee2 InvSqrt 95.36k + 4432ec5f DQI 0-err + fd4d4d00 FeMoCo chem 299.65M)
+[2026-11-08 23:29:40] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58136794 status=SubmissionStatus.COMPLETE score=0.95300
+[2026-11-08 23:29:40]    Row: 58136794 | SubmissionStatus.COMPLETE | score=0.95300 | v20: Tri-Sovereign Rank-Logit Consensus (85% v19 0.95301 anchor + 10% Sameer C=0.007 stack + 5% Adaptive Tail Sieve)
+[2026-11-08 23:57:47] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58136647 status=SubmissionStatus.COMPLETE score=25.14770
+[2026-11-08 23:57:47]    Row: 58136647 | SubmissionStatus.COMPLETE | score=25.14770 | Apex v10: SOTA 25.14774 Frontier (1c5b1ee2 InvSqrt 95.36k + 4432ec5f DQI 0-err + fd4d4d00 FeMoCo chem 299.65M)
+[2026-11-09 00:03:15] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58137559 status=SubmissionStatus.COMPLETE score=0.39
+[2026-11-09 00:03:15]    Row: 58137559 | SubmissionStatus.COMPLETE | score=0.39 | Apex v1 Champion: 10-Model Dual-Backbone U-Net (5x ResNet34 + 5x EffNetV2-S + D4 8x TTA, OOF 0.4502)
+[2026-11-09 00:23:28] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58138283 status=SubmissionStatus.PENDING score=
+[2026-11-09 00:23:28]    Row: 58138283 | SubmissionStatus.PENDING | score= | Apex v2: Panoptic Morphology Cascade (Mask R-CNN FPN v2 + ResNet18 Crop U-Net, 1303 Disjoint Filaments)
+[2026-11-09 00:28:05] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58138283 status=SubmissionStatus.COMPLETE score=0.33
+[2026-11-09 00:28:05]    Row: 58138283 | SubmissionStatus.COMPLETE | score=0.33 | Apex v2: Panoptic Morphology Cascade (Mask R-CNN FPN v2 + ResNet18 Crop U-Net, 1303 Disjoint Filaments)
+[2026-11-09 00:43:43] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58138823 status=SubmissionStatus.PENDING score=
+[2026-11-09 00:43:43]    Row: 58138823 | SubmissionStatus.PENDING | score= | Apex v3: Dual-Architecture Consensus Sieve (10-Model U-Net Ensemble + Mask R-CNN Cross-Validation, 1127 Filaments)
+[2026-11-09 00:47:35] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58138823 status=SubmissionStatus.COMPLETE score=0.38
+[2026-11-09 00:47:35]    Row: 58138823 | SubmissionStatus.COMPLETE | score=0.38 | Apex v3: Dual-Architecture Consensus Sieve (10-Model U-Net Ensemble + Mask R-CNN Cross-Validation, 1127 Filaments)
+[2026-11-09 00:53:46] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139036 status=SubmissionStatus.PENDING score=
+[2026-11-09 00:53:46]    Row: 58139036 | SubmissionStatus.PENDING | score= | Apex v4: Penumbra Morphological Dilation (10-Model U-Net Ensemble + 1px Cross Dilation, 1177 Filaments)
+[2026-11-09 00:58:24] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139036 status=SubmissionStatus.COMPLETE score=0.36
+[2026-11-09 00:58:24]    Row: 58139036 | SubmissionStatus.COMPLETE | score=0.36 | Apex v4: Penumbra Morphological Dilation (10-Model U-Net Ensemble + 1px Cross Dilation, 1177 Filaments)
+[2026-11-09 01:17:45] === Autonomous Competitions Supervisor Active ===
+[2026-11-09 01:17:47] ★ UPDATE [NAME-THAT-LLM]: ref=58134415 status=SubmissionStatus.PENDING score=
+[2026-11-09 01:17:47]    Row: 58134415 | SubmissionStatus.PENDING | score= | v13: apex gold 0.680 frontier (Qwen3-Embedding-8B native expert + 36-layer LoRA + ModernBERT + ATLAS)
+[2026-11-09 01:17:49] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58136647 status=SubmissionStatus.COMPLETE score=25.14770
+[2026-11-09 01:17:49]    Row: 58136647 | SubmissionStatus.COMPLETE | score=25.14770 | Apex v10: SOTA 25.14774 Frontier (1c5b1ee2 InvSqrt 95.36k + 4432ec5f DQI 0-err + fd4d4d00 FeMoCo chem 299.65M)
+[2026-11-09 01:17:51] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58136794 status=SubmissionStatus.COMPLETE score=0.95300
+[2026-11-09 01:17:51]    Row: 58136794 | SubmissionStatus.COMPLETE | score=0.95300 | v20: Tri-Sovereign Rank-Logit Consensus (85% v19 0.95301 anchor + 10% Sameer C=0.007 stack + 5% Adaptive Tail Sieve)
+[2026-11-09 01:17:52] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58133686 status=SubmissionStatus.PENDING score=
+[2026-11-09 01:17:52]    Row: 58133686 | SubmissionStatus.PENDING | score= | v3: apex domain champion (V8=MASS + V23 domain-evidence layer)
+[2026-11-09 01:17:54] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139036 status=SubmissionStatus.COMPLETE score=0.36
+[2026-11-09 01:17:54]    Row: 58139036 | SubmissionStatus.COMPLETE | score=0.36 | Apex v4: Penumbra Morphological Dilation (10-Model U-Net Ensemble + 1px Cross Dilation, 1177 Filaments)
+[2026-11-09 01:18:00] === Watcher active for swarnasekhardhar/solar-filament-apex-v5-calibrated ===
+[2026-11-09 01:18:03] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:19:04] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:20:06] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:21:08] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:22:09] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:23:11] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:24:14] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:25:15] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:26:16] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:27:19] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:28:22] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:29:24] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:30:27] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:31:29] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:32:31] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:33:33] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:34:34] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:35:37] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:36:38] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:37:40] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:38:42] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:39:44] Status check: swarnasekhardhar/solar-filament-apex-v5-calibrated has status "KernelWorkerStatus.COMPLETE"
+[2026-11-09 01:39:44] Kernel completed successfully! Pulling output...
+[2026-11-09 01:39:50] Output pull: Downloading solar_test_prob_maps_u8.npz to /home/swarna-sekhar-dhar/projects/kaggle-/filament-segmentation-2026/output/apex_v5_calibrated
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/filament-segmentation-2026/output/apex_v5_calibrated/solar_test_prob_maps_u8.npz
+Downloading submission.csv to /home/swarna-sekhar-dhar/projects/kaggle-/filament-segmentation-2026/output/apex_v5_calibrated
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/filament-segmentation-2026/output/apex_v5_calibrated/submission.csv
+Kernel log downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/filament-segmentation-2026/output/apex_v5_calibrated/solar-filament-apex-v5-calibrated.log
+[2026-11-09 01:39:50] Dispatching final Apex v5 submission...
+[2026-11-09 01:39:57] Submission dispatched: Submission ref: 58139927
+0 submissions remaining today.
+Successfully submitted to Solar Filament Segmentation Challenge 2026 | 0%|          | 0.00/301k [00:00<?, ?B/s]
+  5%|▌         | 16.0k/301k [00:00<00:02, 118kB/s]
+ 69%|██████▉   | 208k/301k [00:00<00:00, 988kB/s] 
+100%|██████████| 301k/301k [00:01<00:00, 159kB/s]
+[2026-11-09 01:40:16] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139927 status=SubmissionStatus.PENDING score=
+[2026-11-09 01:40:16]    Row: 58139927 | SubmissionStatus.PENDING | score= | Apex v5 Calibrated: 10-Model U-Net Ensemble (t_lo=0.35, t_hi=0.995, min_area=150, min_meanp=0.85, r=0.77 Calibrated)
+[2026-11-09 01:43:57] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139927 status=SubmissionStatus.COMPLETE score=0.38
+[2026-11-09 01:43:57]    Row: 58139927 | SubmissionStatus.COMPLETE | score=0.38 | Apex v5 Calibrated: 10-Model U-Net Ensemble (t_lo=0.35, t_hi=0.995, min_area=150, min_meanp=0.85, r=0.77 Calibrated)
+[2026-11-09 01:52:24] === Autonomous Competitions Supervisor Active ===
+[2026-11-09 01:52:26] ★ UPDATE [NAME-THAT-LLM]: ref=58134415 status=SubmissionStatus.PENDING score=
+[2026-11-09 01:52:26]    Row: 58134415 | SubmissionStatus.PENDING | score= | v13: apex gold 0.680 frontier (Qwen3-Embedding-8B native expert + 36-layer LoRA + ModernBERT + ATLAS)
+[2026-11-09 01:52:28] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58136647 status=SubmissionStatus.COMPLETE score=25.14770
+[2026-11-09 01:52:28]    Row: 58136647 | SubmissionStatus.COMPLETE | score=25.14770 | Apex v10: SOTA 25.14774 Frontier (1c5b1ee2 InvSqrt 95.36k + 4432ec5f DQI 0-err + fd4d4d00 FeMoCo chem 299.65M)
+[2026-11-09 01:52:30] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58136794 status=SubmissionStatus.COMPLETE score=0.95300
+[2026-11-09 01:52:30]    Row: 58136794 | SubmissionStatus.COMPLETE | score=0.95300 | v20: Tri-Sovereign Rank-Logit Consensus (85% v19 0.95301 anchor + 10% Sameer C=0.007 stack + 5% Adaptive Tail Sieve)
+[2026-11-09 01:52:31] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58133686 status=SubmissionStatus.PENDING score=
+[2026-11-09 01:52:31]    Row: 58133686 | SubmissionStatus.PENDING | score= | v3: apex domain champion (V8=MASS + V23 domain-evidence layer)
+[2026-11-09 01:52:33] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139927 status=SubmissionStatus.COMPLETE score=0.38
+[2026-11-09 01:52:33]    Row: 58139927 | SubmissionStatus.COMPLETE | score=0.38 | Apex v5 Calibrated: 10-Model U-Net Ensemble (t_lo=0.35, t_hi=0.995, min_area=150, min_meanp=0.85, r=0.77 Calibrated)
+[2026-11-09 01:52:34] ★ UPDATE [VR-CALIBRATION-FREE-EMG-CHALLENGE-PIEEG]: ref= status=UNKNOWN score=
+[2026-11-09 01:52:34]    Row: 
+[2026-11-09 01:52:40] === Watcher active for swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble ===
+[2026-11-09 01:52:41] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:53:43] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:54:46] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:55:47] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:56:49] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:57:52] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:58:55] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 01:59:56] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 02:00:58] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.RUNNING"
+[2026-11-09 02:02:00] Status check: swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble has status "KernelWorkerStatus.COMPLETE"
+[2026-11-09 02:02:00] Kernel swarnasekhardhar/vr-emg-bio-kinematic-quad-ensemble completed successfully! Pulling output...
+[2026-11-09 02:02:04] Output pull: Downloading catboost_training.json to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info/catboost_training.json
+Downloading events.out.tfevents to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info/learn
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info/learn/events.out.tfevents
+Downloading learn_error.tsv to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info/learn_error.tsv
+Downloading time_left.tsv to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/catboost_info/time_left.tsv
+Downloading submission.csv to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/submission.csv
+Kernel log downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v1_quad_ensemble/vr-emg-bio-kinematic-quad-ensemble.log
+[2026-11-09 02:02:04] Dispatching inaugural Apex v1 submission to PiEEG competition...
+[2026-11-09 02:02:10] Submission dispatched: Submission ref: 58140311
+4 submissions remaining today.
+Successfully submitted to Aura: Calibration-Free EMG Challenge | 0%|          | 0.00/3.96k [00:00<?, ?B/s]
+100%|██████████| 3.96k/3.96k [00:00<00:00, 28.3kB/s]
+100%|██████████| 3.96k/3.96k [00:01<00:00, 3.88kB/s]
+[2026-11-09 02:02:13] ★ UPDATE [VR-CALIBRATION-FREE-EMG-CHALLENGE-PIEEG]: ref=58140311 status=SubmissionStatus.PENDING score=
+[2026-11-09 02:02:13]    Row: 58140311 | SubmissionStatus.PENDING | score= | Apex v1: Bio-Kinematic Quad-Ensemble (LightGBM+XGBoost+CatBoost+ExtraTrees + Hungarian Decoder + Sequence Matching)
+[2026-11-09 02:03:10] ★ UPDATE [VR-CALIBRATION-FREE-EMG-CHALLENGE-PIEEG]: ref=58140311 status=SubmissionStatus.COMPLETE score=0.52107
+[2026-11-09 02:03:10]    Row: 58140311 | SubmissionStatus.COMPLETE | score=0.52107 | Apex v1: Bio-Kinematic Quad-Ensemble (LightGBM+XGBoost+CatBoost+ExtraTrees + Hungarian Decoder + Sequence Matching)
+[2026-11-09 02:07:58] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58133686 status=SubmissionStatus.COMPLETE score=0.473
+[2026-11-09 02:07:58]    Row: 58133686 | SubmissionStatus.COMPLETE | score=0.473 | v3: apex domain champion (V8=MASS + V23 domain-evidence layer)
+[2026-11-09 02:16:34] [VR-EMG-APEX-V2-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v2-conv-transformer
+[2026-11-09 02:16:36] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 02:17:03] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 29s)
+[2026-11-09 02:17:30] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 56s)
+[2026-11-09 02:17:58] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 84s)
+[2026-11-09 02:18:25] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 111s)
+[2026-11-09 02:18:52] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 138s)
+[2026-11-09 02:19:19] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 165s)
+[2026-11-09 02:19:46] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 192s)
+[2026-11-09 02:20:13] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 219s)
+[2026-11-09 02:20:41] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 246s)
+[2026-11-09 02:21:07] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 273s)
+[2026-11-09 02:21:34] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 300s)
+[2026-11-09 02:22:02] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 328s)
+[2026-11-09 02:22:30] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 356s)
+[2026-11-09 02:22:56] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 382s)
+[2026-11-09 02:23:23] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 409s)
+[2026-11-09 02:23:50] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 436s)
+[2026-11-09 02:24:17] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 463s)
+[2026-11-09 02:24:44] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 490s)
+[2026-11-09 02:25:10] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 516s)
+[2026-11-09 02:25:37] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 543s)
+[2026-11-09 02:28:10] [VR-EMG-APEX-V2-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v2-conv-transformer
+[2026-11-09 02:28:11] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1s)
+[2026-11-09 02:28:37] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 27s)
+[2026-11-09 02:29:05] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 55s)
+[2026-11-09 02:29:32] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 82s)
+[2026-11-09 02:29:59] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 109s)
+[2026-11-09 02:30:27] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 137s)
+[2026-11-09 02:30:55] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 164s)
+[2026-11-09 02:31:22] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 192s)
+[2026-11-09 02:31:50] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 219s)
+[2026-11-09 02:32:18] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 248s)
+[2026-11-09 02:32:45] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 275s)
+[2026-11-09 02:33:11] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 301s)
+[2026-11-09 02:33:40] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 329s)
+[2026-11-09 02:34:08] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 357s)
+[2026-11-09 02:34:35] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 385s)
+[2026-11-09 02:35:03] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 413s)
+[2026-11-09 02:35:29] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 439s)
+[2026-11-09 02:35:56] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 466s)
+[2026-11-09 02:36:23] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 493s)
+[2026-11-09 02:36:45] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58140933 status=SubmissionStatus.PENDING score=
+[2026-11-09 02:36:45]    Row: 58140933 | SubmissionStatus.PENDING | score= | v4: Gold Apex V22 mass prior repro (0.481 frontier) V8=MASS w_mid=0.75
+[2026-11-09 02:36:49] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 519s)
+[2026-11-09 02:37:17] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 547s)
+[2026-11-09 02:37:45] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 575s)
+[2026-11-09 02:38:13] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 603s)
+[2026-11-09 02:38:39] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 629s)
+[2026-11-09 02:39:06] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 655s)
+[2026-11-09 02:39:33] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 683s)
+[2026-11-09 02:39:59] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 709s)
+[2026-11-09 02:40:26] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 736s)
+[2026-11-09 02:40:53] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 763s)
+[2026-11-09 02:41:20] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 790s)
+[2026-11-09 02:41:48] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 818s)
+[2026-11-09 02:42:16] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 846s)
+[2026-11-09 02:42:43] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 873s)
+[2026-11-09 02:43:09] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 899s)
+[2026-11-09 02:43:37] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 927s)
+[2026-11-09 02:44:03] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 953s)
+[2026-11-09 02:44:30] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 980s)
+[2026-11-09 02:44:57] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1007s)
+[2026-11-09 02:45:24] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1034s)
+[2026-11-09 02:45:51] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1061s)
+[2026-11-09 02:46:18] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1088s)
+[2026-11-09 02:46:44] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1114s)
+[2026-11-09 02:47:12] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1142s)
+[2026-11-09 02:47:39] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1169s)
+[2026-11-09 02:48:05] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1195s)
+[2026-11-09 02:48:33] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1223s)
+[2026-11-09 02:49:00] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1250s)
+[2026-11-09 02:49:27] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1276s)
+[2026-11-09 02:49:54] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1304s)
+[2026-11-09 02:50:21] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1331s)
+[2026-11-09 02:50:48] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1358s)
+[2026-11-09 02:50:57] [CARBONGLOBE-WATCHER] Starting watcher for kernel: swarnasekhardhar/carbonglobe-apex-v1-cross-age-emulator
+[2026-11-09 02:50:58] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1s)
+[2026-11-09 02:51:15] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1385s)
+[2026-11-09 02:51:26] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 28s)
+[2026-11-09 02:51:42] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1412s)
+[2026-11-09 02:51:53] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 55s)
+[2026-11-09 02:52:10] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1440s)
+[2026-11-09 02:52:19] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 82s)
+[2026-11-09 02:52:39] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1468s)
+[2026-11-09 02:52:48] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 110s)
+[2026-11-09 02:53:05] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1495s)
+[2026-11-09 02:53:14] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 137s)
+[2026-11-09 02:53:32] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1522s)
+[2026-11-09 02:53:41] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 164s)
+[2026-11-09 02:54:00] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1550s)
+[2026-11-09 02:54:09] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 192s)
+[2026-11-09 02:54:27] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1577s)
+[2026-11-09 02:54:37] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 219s)
+[2026-11-09 03:06:43] === Autonomous Competitions Supervisor Active ===
+[2026-11-09 03:06:44] ★ UPDATE [NAME-THAT-LLM]: ref=58134415 status=SubmissionStatus.PENDING score=
+[2026-11-09 03:06:44]    Row: 58134415 | SubmissionStatus.PENDING | score= | v13: apex gold 0.680 frontier (Qwen3-Embedding-8B native expert + 36-layer LoRA + ModernBERT + ATLAS)
+[2026-11-09 03:06:46] ★ UPDATE [GOOGLE-VERIFIABLE-QUANTUM-CIRCUIT-COMPILATION]: ref=58136647 status=SubmissionStatus.COMPLETE score=25.14770
+[2026-11-09 03:06:46]    Row: 58136647 | SubmissionStatus.COMPLETE | score=25.14770 | Apex v10: SOTA 25.14774 Frontier (1c5b1ee2 InvSqrt 95.36k + 4432ec5f DQI 0-err + fd4d4d00 FeMoCo chem 299.65M)
+[2026-11-09 03:06:49] ★ UPDATE [PLAYGROUND-SERIES-S6E11]: ref=58136794 status=SubmissionStatus.COMPLETE score=0.95300
+[2026-11-09 03:06:49]    Row: 58136794 | SubmissionStatus.COMPLETE | score=0.95300 | v20: Tri-Sovereign Rank-Logit Consensus (85% v19 0.95301 anchor + 10% Sameer C=0.007 stack + 5% Adaptive Tail Sieve)
+[2026-11-09 03:06:49] [VR-EMG-APEX-V2-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v2-conv-transformer
+[2026-11-09 03:06:51] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 03:06:52] ★ UPDATE [ENVEDA-CASMI26-MOLECULE-ID-MASS-SPECTRA]: ref=58140933 status=SubmissionStatus.PENDING score=
+[2026-11-09 03:06:52]    Row: 58140933 | SubmissionStatus.PENDING | score= | v4: Gold Apex V22 mass prior repro (0.481 frontier) V8=MASS w_mid=0.75
+[2026-11-09 03:06:54] ★ UPDATE [FILAMENT-SEGMENTATION-2026]: ref=58139927 status=SubmissionStatus.COMPLETE score=0.38
+[2026-11-09 03:06:54]    Row: 58139927 | SubmissionStatus.COMPLETE | score=0.38 | Apex v5 Calibrated: 10-Model U-Net Ensemble (t_lo=0.35, t_hi=0.995, min_area=150, min_meanp=0.85, r=0.77 Calibrated)
+[2026-11-09 03:06:57] [CARBONGLOBE-WATCHER] Starting watcher for kernel: swarnasekhardhar/carbonglobe-apex-v1-cross-age-emulator
+[2026-11-09 03:06:57] ★ UPDATE [VR-CALIBRATION-FREE-EMG-CHALLENGE-PIEEG]: ref=58140311 status=SubmissionStatus.COMPLETE score=0.52107
+[2026-11-09 03:06:57]    Row: 58140311 | SubmissionStatus.COMPLETE | score=0.52107 | Apex v1: Bio-Kinematic Quad-Ensemble (LightGBM+XGBoost+CatBoost+ExtraTrees + Hungarian Decoder + Sequence Matching)
+[2026-11-09 03:06:59] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 03:07:19] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 30s)
+[2026-11-09 03:07:25] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 28s)
+[2026-11-09 03:07:46] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 56s)
+[2026-11-09 03:07:53] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 56s)
+[2026-11-09 03:08:13] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 83s)
+[2026-11-09 03:08:20] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 83s)
+[2026-11-09 03:08:41] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 112s)
+[2026-11-09 03:08:47] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 110s)
+[2026-11-09 03:09:09] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 140s)
+[2026-11-09 03:09:14] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 136s)
+[2026-11-09 03:09:36] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 167s)
+[2026-11-09 03:09:42] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 164s)
+[2026-11-09 03:10:04] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 194s)
+[2026-11-09 03:10:08] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 191s)
+[2026-11-09 03:10:30] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 221s)
+[2026-11-09 03:10:35] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 217s)
+[2026-11-09 03:10:58] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 248s)
+[2026-11-09 03:11:03] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 246s)
+[2026-11-09 03:11:25] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 276s)
+[2026-11-09 03:11:29] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 272s)
+[2026-11-09 03:11:52] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 303s)
+[2026-11-09 03:11:57] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 299s)
+[2026-11-09 03:12:21] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 331s)
+[2026-11-09 03:12:25] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 327s)
+[2026-11-09 03:12:48] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 358s)
+[2026-11-09 03:12:52] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 355s)
+[2026-11-09 03:13:14] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 385s)
+[2026-11-09 03:13:19] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 382s)
+[2026-11-09 03:13:42] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 412s)
+[2026-11-09 03:13:46] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 409s)
+[2026-11-09 03:14:09] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 440s)
+[2026-11-09 03:14:13] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 436s)
+[2026-11-09 03:14:37] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 468s)
+[2026-11-09 03:14:40] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 462s)
+[2026-11-09 03:15:05] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 496s)
+[2026-11-09 03:15:07] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 490s)
+[2026-11-09 03:15:33] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 523s)
+[2026-11-09 03:15:33] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 516s)
+[2026-11-09 03:16:00] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 550s)
+[2026-11-09 03:16:00] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 543s)
+[2026-11-09 03:16:27] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 570s)
+[2026-11-09 03:16:27] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 578s)
+[2026-11-09 03:16:54] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 596s)
+[2026-11-09 03:16:54] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 604s)
+[2026-11-09 03:17:22] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 632s)
+[2026-11-09 03:17:22] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 624s)
+[2026-11-09 03:17:48] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 659s)
+[2026-11-09 03:17:49] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 652s)
+[2026-11-09 03:18:14] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 685s)
+[2026-11-09 03:18:16] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 678s)
+[2026-11-09 03:18:43] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 713s)
+[2026-11-09 03:18:43] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 705s)
+[2026-11-09 03:19:10] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 733s)
+[2026-11-09 03:19:11] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 741s)
+[2026-11-09 03:19:37] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 760s)
+[2026-11-09 03:19:38] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 769s)
+[2026-11-09 03:20:05] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 796s)
+[2026-11-09 03:20:05] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 788s)
+[2026-11-09 03:20:32] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 823s)
+[2026-11-09 03:20:33] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 815s)
+[2026-11-09 03:21:00] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 842s)
+[2026-11-09 03:21:01] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 851s)
+[2026-11-09 03:21:27] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 870s)
+[2026-11-09 03:21:28] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 878s)
+[2026-11-09 03:21:53] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 896s)
+[2026-11-09 03:21:54] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 905s)
+[2026-11-09 03:22:21] [CARBONGLOBE-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 923s)
+[2026-11-09 03:22:22] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 933s)
+[2026-11-09 03:22:50] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 960s)
+[2026-11-09 03:23:10] [VR-EMG-APEX-V2-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v2-conv-transformer
+[2026-11-09 03:23:12] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 03:23:40] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 30s)
+[2026-11-09 03:24:08] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 57s)
+[2026-11-09 03:24:34] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 83s)
+[2026-11-09 03:25:01] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 110s)
+[2026-11-09 03:25:29] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 138s)
+[2026-11-09 03:25:55] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 165s)
+[2026-11-09 03:26:23] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 192s)
+[2026-11-09 03:26:49] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 219s)
+[2026-11-09 03:27:17] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 247s)
+[2026-11-09 03:27:45] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 274s)
+[2026-11-09 03:28:11] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 300s)
+[2026-11-09 03:28:38] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 327s)
+[2026-11-09 03:29:06] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 355s)
+[2026-11-09 03:29:34] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 383s)
+[2026-11-09 03:30:01] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 410s)
+[2026-11-09 03:30:28] [VR-EMG-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 437s)
+[2026-11-09 03:30:28] [VR-EMG-APEX-V2-WATCHER] 🎉 Kernel execution completed successfully! Downloading outputs...
+[2026-11-09 03:31:46] [VR-EMG-APEX-V2-WATCHER] Output download result: Downloading test_1.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/test_1.npz
+Downloading test_2.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/test_2.npz
+Downloading test_3.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/test_3.npz
+Downloading test_4.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/test_4.npz
+Downloading test_5.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/test_5.npz
+Downloading train_1.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_1.npz
+Downloading train_10.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_10.npz
+Downloading train_11.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_11.npz
+Downloading train_12.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_12.npz
+Downloading train_13.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_13.npz
+Downloading train_14.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_14.npz
+Downloading train_15.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_15.npz
+Downloading train_16.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_16.npz
+Downloading train_17.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_17.npz
+Downloading train_18.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_18.npz
+Downloading train_19.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_19.npz
+Downloading train_2.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_2.npz
+Downloading train_20.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_20.npz
+Downloading train_21.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_21.npz
+Downloading train_22.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_22.npz
+Downloading train_23.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_23.npz
+Downloading train_24.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_24.npz
+Downloading train_25.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_25.npz
+Downloading train_26.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_26.npz
+Downloading train_27.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_27.npz
+Downloading train_28.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_28.npz
+Downloading train_3.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_3.npz
+Downloading train_4.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_4.npz
+Downloading train_5.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_5.npz
+Downloading train_6.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_6.npz
+Downloading train_7.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_7.npz
+Downloading train_8.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_8.npz
+Downloading train_9.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/aura_cache/train_9.npz
+Downloading confusion_matrix.png to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/confusion_matrix.png
+Downloading submission.csv to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/submission.csv
+Downloading v4_probs.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/v4_probs.npz
+Kernel log downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v2_conv_transformer/vr-emg-apex-v2-conv-transformer.log 0%|          | 0.00/558k [00:00<?, ?B/s]
+100%|██████████| 558k/558k [00:01<00:00, 477kB/s]
+100%|██████████| 558k/558k [00:01<00:00, 471kB/s]
+
+  0%|          | 0.00/667k [00:00<?, ?B/s]
+100%|██████████| 667k/667k [00:01<00:00, 533kB/s]
+100%|██████████| 667k/667k [00:01<00:00, 533kB/s]
+
+  0%|          | 0.00/938k [00:00<?, ?B/s]
+100%|██████████| 938k/938k [00:01<00:00, 660kB/s]
+100%|██████████| 938k/938k [00:01<00:00, 660kB/s]
+
+  0%|          | 0.00/577k [00:00<?, ?B/s]
+100%|██████████| 577k/577k [00:01<00:00, 497kB/s]
+100%|██████████| 577k/577k [00:01<00:00, 392kB/s]
+
+  0%|          | 0.00/641k [00:00<?, ?B/s]
+100%|██████████| 641k/641k [00:01<00:00, 519kB/s]
+100%|██████████| 641k/641k [00:01<00:00, 508kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 72%|███████▏  | 1.00M/1.40M [00:01<00:00, 727kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 977kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 909kB/s]
+
+  0%|          | 0.00/1.02M [00:00<?, ?B/s]
+ 98%|█████████▊| 1.00M/1.02M [00:01<00:00, 677kB/s]
+100%|██████████| 1.02M/1.02M [00:01<00:00, 688kB/s]
+
+  0%|          | 0.00/1.08M [00:00<?, ?B/s]
+ 92%|█████████▏| 1.00M/1.08M [00:01<00:00, 690kB/s]
+100%|██████████| 1.08M/1.08M [00:01<00:00, 732kB/s]
+
+  0%|          | 0.00/1.42M [00:00<?, ?B/s]
+ 70%|███████   | 1.00M/1.42M [00:01<00:00, 718kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 973kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 905kB/s]
+
+  0%|          | 0.00/1.47M [00:00<?, ?B/s]
+ 68%|██████▊   | 1.00M/1.47M [00:01<00:00, 681kB/s]
+100%|██████████| 1.47M/1.47M [00:01<00:00, 992kB/s]
+100%|██████████| 1.47M/1.47M [00:01<00:00, 908kB/s]
+
+  0%|          | 0.00/1.41M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.41M [00:01<00:00, 670kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 943kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 867kB/s]
+
+  0%|          | 0.00/960k [00:00<?, ?B/s]
+100%|██████████| 960k/960k [00:01<00:00, 653kB/s]
+100%|██████████| 960k/960k [00:01<00:00, 653kB/s]
+
+  0%|          | 0.00/1.41M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.41M [00:01<00:00, 669kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 911kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 846kB/s]
+
+  0%|          | 0.00/998k [00:00<?, ?B/s]
+100%|██████████| 998k/998k [00:01<00:00, 700kB/s]
+100%|██████████| 998k/998k [00:01<00:00, 700kB/s]
+
+  0%|          | 0.00/1.29M [00:00<?, ?B/s]
+ 77%|███████▋  | 1.00M/1.29M [00:01<00:00, 694kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 875kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 825kB/s]
+
+  0%|          | 0.00/1.30M [00:00<?, ?B/s]
+ 77%|███████▋  | 1.00M/1.30M [00:01<00:00, 683kB/s]
+100%|██████████| 1.30M/1.30M [00:01<00:00, 880kB/s]
+100%|██████████| 1.30M/1.30M [00:01<00:00, 825kB/s]
+
+  0%|          | 0.00/1.42M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.42M [00:01<00:00, 664kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 931kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 858kB/s]
+
+  0%|          | 0.00/999k [00:00<?, ?B/s]
+100%|██████████| 999k/999k [00:01<00:00, 703kB/s]
+100%|██████████| 999k/999k [00:01<00:00, 702kB/s]
+
+  0%|          | 0.00/1.12M [00:00<?, ?B/s]
+ 89%|████████▉ | 1.00M/1.12M [00:01<00:00, 701kB/s]
+100%|██████████| 1.12M/1.12M [00:01<00:00, 758kB/s]
+
+  0%|          | 0.00/1.00M [00:00<?, ?B/s]
+100%|█████████▉| 1.00M/1.00M [00:01<00:00, 696kB/s]
+100%|██████████| 1.00M/1.00M [00:01<00:00, 634kB/s]
+
+  0%|          | 0.00/974k [00:00<?, ?B/s]
+100%|██████████| 974k/974k [00:01<00:00, 678kB/s]
+100%|██████████| 974k/974k [00:01<00:00, 678kB/s]
+
+  0%|          | 0.00/980k [00:00<?, ?B/s]
+100%|██████████| 980k/980k [00:01<00:00, 692kB/s]
+100%|██████████| 980k/980k [00:01<00:00, 692kB/s]
+
+  0%|          | 0.00/1.11M [00:00<?, ?B/s]
+ 90%|█████████ | 1.00M/1.11M [00:01<00:00, 699kB/s]
+100%|██████████| 1.11M/1.11M [00:01<00:00, 749kB/s]
+
+  0%|          | 0.00/1.29M [00:00<?, ?B/s]
+ 78%|███████▊  | 1.00M/1.29M [00:01<00:00, 718kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 910kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 856kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 71%|███████▏  | 1.00M/1.40M [00:01<00:00, 724kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 997kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 922kB/s]
+
+  0%|          | 0.00/1.34M [00:00<?, ?B/s]
+ 75%|███████▍  | 1.00M/1.34M [00:01<00:00, 690kB/s]
+100%|██████████| 1.34M/1.34M [00:01<00:00, 918kB/s]
+100%|██████████| 1.34M/1.34M [00:01<00:00, 855kB/s]
+
+  0%|          | 0.00/936k [00:00<?, ?B/s]
+100%|██████████| 936k/936k [00:01<00:00, 646kB/s]
+100%|██████████| 936k/936k [00:01<00:00, 646kB/s]
+
+  0%|          | 0.00/1.43M [00:00<?, ?B/s]
+ 70%|██████▉   | 1.00M/1.43M [00:01<00:00, 698kB/s]
+100%|██████████| 1.43M/1.43M [00:01<00:00, 972kB/s]
+100%|██████████| 1.43M/1.43M [00:01<00:00, 898kB/s]
+
+  0%|          | 0.00/1.31M [00:00<?, ?B/s]
+ 76%|███████▋  | 1.00M/1.31M [00:01<00:00, 691kB/s]
+100%|██████████| 1.31M/1.31M [00:01<00:00, 878kB/s]
+100%|██████████| 1.31M/1.31M [00:01<00:00, 827kB/s]
+
+  0%|          | 0.00/1.21M [00:00<?, ?B/s]
+ 83%|████████▎ | 1.00M/1.21M [00:01<00:00, 690kB/s]
+100%|██████████| 1.21M/1.21M [00:01<00:00, 794kB/s]
+
+  0%|          | 0.00/1.20M [00:00<?, ?B/s]
+ 83%|████████▎ | 1.00M/1.20M [00:01<00:00, 645kB/s]
+100%|██████████| 1.20M/1.20M [00:01<00:00, 733kB/s]
+
+  0%|          | 0.00/1.38M [00:00<?, ?B/s]
+ 72%|███████▏  | 1.00M/1.38M [00:01<00:00, 708kB/s]
+100%|██████████| 1.38M/1.38M [00:01<00:00, 954kB/s]
+100%|██████████| 1.38M/1.38M [00:01<00:00, 887kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 71%|███████▏  | 1.00M/1.40M [00:01<00:00, 681kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 929kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 862kB/s]
+
+  0%|          | 0.00/62.5k [00:00<?, ?B/s]
+100%|██████████| 62.5k/62.5k [00:00<00:00, 419kB/s]
+100%|██████████| 62.5k/62.5k [00:00<00:00, 419kB/s]
+
+  0%|          | 0.00/3.96k [00:00<?, ?B/s]
+100%|██████████| 3.96k/3.96k [00:00<00:00, 8.71MB/s]
+
+  0%|          | 0.00/101k [00:00<?, ?B/s]
+100%|██████████| 101k/101k [00:00<00:00, 219kB/s]
+100%|██████████| 101k/101k [00:00<00:00, 219kB/s]
+[2026-11-09 03:31:46] [VR-EMG-APEX-V2-WATCHER] submission.csv SHA-256: a8f502a7ad6e68cff3ba25f15dd34528ba039aa044bf7884c2e2d44bf8d139b9
+[2026-11-09 03:31:46] [VR-EMG-APEX-V2-WATCHER] Submission row count: 349 (including header)
+[2026-11-09 03:31:46] [VR-EMG-APEX-V2-WATCHER] Dispatched Submission to Kaggle competition: vr-calibration-free-emg-challenge-pieeg
+[2026-11-09 03:31:54] [VR-EMG-APEX-V2-WATCHER] Kaggle submit output: Submission ref: 58141841
+3 submissions remaining today.
+Successfully submitted to Aura: Calibration-Free EMG Challenge 0%|          | 0.00/3.96k [00:00<?, ?B/s]
+100%|██████████| 3.96k/3.96k [00:00<00:00, 27.0kB/s]
+100%|██████████| 3.96k/3.96k [00:01<00:00, 3.95kB/s]
+[2026-11-09 03:32:04] [VR-EMG-APEX-V2-WATCHER] Checking submission leaderboard score...
+[2026-11-09 03:32:05] [VR-EMG-APEX-V2-WATCHER] Latest submission record:
+ref  fileName        date                        description                                                                                                          status                     publicScore  privateScore  
+58141841  submission.csv  2026-11-08 22:01:50.900000  Apex v2: Dual-Branch Conv-Transformer + TENT + Hungarian Protocol Decoder                                            SubmissionStatus.COMPLETE  0.64032                    
+[2026-11-09 03:32:05] [VR-EMG-APEX-V2-WATCHER] 🏆 Submission finished evaluating! Record: 58141841  submission.csv  2026-11-08 22:01:50.900000  Apex v2: Dual-Branch Conv-Transformer + TENT + Hungarian Protocol Decoder                                            SubmissionStatus.COMPLETE  0.64032                    
+[2026-11-09 03:32:05] [VR-EMG-APEX-V2-WATCHER] Updated AUTONOMOUS_OPERATIONS_LEDGER.md
+[2026-11-09 03:32:05] [VR-EMG-APEX-V2-WATCHER] Watcher finished execution.
+[2026-11-09 03:32:20] ★ UPDATE [VR-CALIBRATION-FREE-EMG-CHALLENGE-PIEEG]: ref=58141841 status=SubmissionStatus.COMPLETE score=0.64032
+[2026-11-09 03:32:20]    Row: 58141841 | SubmissionStatus.COMPLETE | score=0.64032 | Apex v2: Dual-Branch Conv-Transformer + TENT + Hungarian Protocol Decoder
+[2026-11-09 03:38:45] [CARBOGLOBE-APEX-V2-WATCHER] Starting watcher for kernel: swarnasekhardhar/carbonglobe-apex-v2-quintet-emulator
+[2026-11-09 03:38:48] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 03:39:21] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 35s)
+[2026-11-09 03:39:54] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 68s)
+[2026-11-09 03:40:27] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 101s)
+[2026-11-09 03:40:59] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 133s)
+[2026-11-09 03:41:31] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 165s)
+[2026-11-09 03:42:03] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 197s)
+[2026-11-09 03:42:36] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 230s)
+[2026-11-09 03:43:08] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 262s)
+[2026-11-09 03:43:41] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 295s)
+[2026-11-09 03:44:13] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 327s)
+[2026-11-09 03:44:45] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 359s)
+[2026-11-09 03:45:16] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 390s)
+[2026-11-09 03:45:49] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 423s)
+[2026-11-09 03:46:20] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 454s)
+[2026-11-09 03:46:52] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 486s)
+[2026-11-09 03:47:25] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 519s)
+[2026-11-09 03:47:57] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 551s)
+[2026-11-09 03:48:30] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 584s)
+[2026-11-09 03:49:03] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 617s)
+[2026-11-09 03:49:36] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 650s)
+[2026-11-09 03:49:47] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 03:49:49] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2s)
+[2026-11-09 03:50:07] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 681s)
+[2026-11-09 03:50:22] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 35s)
+[2026-11-09 03:50:40] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 714s)
+[2026-11-09 03:50:55] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 67s)
+[2026-11-09 03:51:11] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 745s)
+[2026-11-09 03:51:27] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 99s)
+[2026-11-09 03:51:43] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 777s)
+[2026-11-09 03:52:00] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 133s)
+[2026-11-09 03:52:16] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 810s)
+[2026-11-09 03:52:32] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 164s)
+[2026-11-09 03:52:32] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 03:52:47] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 841s)
+[2026-11-09 03:53:19] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 873s)
+[2026-11-09 03:53:47] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 03:53:51] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 905s)
+[2026-11-09 03:54:25] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 939s)
+[2026-11-09 03:54:57] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 971s)
+[2026-11-09 03:55:29] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1003s)
+[2026-11-09 03:56:01] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1035s)
+[2026-11-09 03:56:33] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1067s)
+[2026-11-09 03:57:06] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1100s)
+[2026-11-09 03:57:38] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1132s)
+[2026-11-09 03:58:10] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1164s)
+[2026-11-09 03:58:12] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 03:58:15] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 3s)
+[2026-11-09 03:58:15] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 03:58:37] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 03:58:43] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1197s)
+[2026-11-09 03:58:52] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 03:58:55] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 3s)
+[2026-11-09 03:58:55] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 03:59:15] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1229s)
+[2026-11-09 03:59:17] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 03:59:19] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 03:59:21] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 2s)
+[2026-11-09 03:59:21] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 03:59:41] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 03:59:47] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1261s)
+[2026-11-09 04:00:13] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 04:00:15] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 1s)
+[2026-11-09 04:00:15] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 04:00:19] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1293s)
+[2026-11-09 04:00:36] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 04:00:52] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1326s)
+[2026-11-09 04:01:24] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1358s)
+[2026-11-09 04:01:57] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1391s)
+[2026-11-09 04:02:28] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1422s)
+[2026-11-09 04:03:01] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1455s)
+[2026-11-09 04:03:17] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-09 04:03:19] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.ERROR (elapsed: 1s)
+[2026-11-09 04:03:19] [VR-EMG-APEX-V3-WATCHER] ❌ Kernel failed or had error with status: KernelWorkerStatus.ERROR
+[2026-11-09 04:03:33] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1487s)
+[2026-11-09 04:03:40] [VR-EMG-APEX-V3-WATCHER] Logs downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+[2026-11-09 04:04:05] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1519s)
+[2026-11-09 04:04:37] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1551s)
+[2026-11-09 04:05:10] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1584s)
+[2026-11-09 04:05:42] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1616s)
+[2026-11-09 04:06:14] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1648s)
+[2026-11-09 04:06:47] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1681s)
+[2026-11-09 04:07:20] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1714s)
+[2026-11-09 04:07:52] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1746s)
+[2026-11-09 04:08:25] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1779s)
+[2026-11-09 04:08:58] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1812s)
+[2026-11-09 04:09:29] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1843s)
+[2026-11-09 04:10:00] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1874s)
+[2026-11-09 04:10:33] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1907s)
+[2026-11-09 04:11:05] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1939s)
+[2026-11-09 04:11:38] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1972s)
+[2026-11-09 04:12:11] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2005s)
+[2026-11-09 04:12:44] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2038s)
+[2026-11-09 04:13:15] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2069s)
+[2026-11-09 04:13:47] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2101s)
+[2026-11-09 04:14:20] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2134s)
+[2026-11-09 04:14:51] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2165s)
+[2026-11-09 04:15:25] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2199s)
+[2026-11-09 04:15:57] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2231s)
+[2026-11-09 04:16:28] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2262s)
+[2026-11-09 04:17:01] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2295s)
+[2026-11-09 04:17:34] [CARBOGLOBE-APEX-V2-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2328s)
+[2026-11-12 23:42:51] [VR-EMG-APEX-V3-WATCHER] Starting watcher for kernel: swarnasekhardhar/vr-emg-apex-v3-multiscale-quad
+[2026-11-12 23:42:53] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1s)
+[2026-11-12 23:43:24] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 32s)
+[2026-11-12 23:43:57] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 65s)
+[2026-11-12 23:44:29] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 97s)
+[2026-11-12 23:45:01] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 129s)
+[2026-11-12 23:45:33] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 161s)
+[2026-11-12 23:46:06] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 194s)
+[2026-11-12 23:46:37] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 226s)
+[2026-11-12 23:47:10] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 258s)
+[2026-11-12 23:47:42] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 290s)
+[2026-11-12 23:48:14] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 322s)
+[2026-11-12 23:48:45] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 354s)
+[2026-11-12 23:49:17] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 385s)
+[2026-11-12 23:49:49] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 417s)
+[2026-11-12 23:50:22] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 450s)
+[2026-11-12 23:50:54] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 482s)
+[2026-11-12 23:51:27] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 515s)
+[2026-11-12 23:51:59] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 548s)
+[2026-11-12 23:52:32] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 580s)
+[2026-11-12 23:53:03] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 611s)
+[2026-11-12 23:53:36] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 644s)
+[2026-11-12 23:54:08] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 677s)
+[2026-11-12 23:54:40] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 708s)
+[2026-11-12 23:55:12] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 740s)
+[2026-11-12 23:55:43] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 772s)
+[2026-11-12 23:56:15] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 803s)
+[2026-11-12 23:56:46] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 834s)
+[2026-11-12 23:57:19] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 867s)
+[2026-11-12 23:57:51] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 899s)
+[2026-11-12 23:58:24] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 932s)
+[2026-11-12 23:58:55] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 963s)
+[2026-11-12 23:59:28] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 996s)
+[2026-11-13 00:00:01] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1029s)
+[2026-11-13 00:00:33] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1061s)
+[2026-11-13 00:01:05] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1093s)
+[2026-11-13 00:01:37] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1125s)
+[2026-11-13 00:02:08] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1157s)
+[2026-11-13 00:02:42] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1190s)
+[2026-11-13 00:03:14] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1222s)
+[2026-11-13 00:03:46] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1255s)
+[2026-11-13 00:04:18] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1287s)
+[2026-11-13 00:04:51] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1319s)
+[2026-11-13 00:05:23] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1351s)
+[2026-11-13 00:05:54] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1383s)
+[2026-11-13 00:06:26] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1414s)
+[2026-11-13 00:06:57] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1446s)
+[2026-11-13 00:07:29] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1477s)
+[2026-11-13 00:08:01] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1509s)
+[2026-11-13 00:08:32] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1541s)
+[2026-11-13 00:09:04] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1572s)
+[2026-11-13 00:09:36] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1604s)
+[2026-11-13 00:10:07] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1635s)
+[2026-11-13 00:10:38] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1667s)
+[2026-11-13 00:11:10] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1698s)
+[2026-11-13 00:11:42] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1730s)
+[2026-11-13 00:12:13] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1761s)
+[2026-11-13 00:12:46] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1794s)
+[2026-11-13 00:13:19] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1827s)
+[2026-11-13 00:13:51] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1859s)
+[2026-11-13 00:14:22] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1890s)
+[2026-11-13 00:14:54] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1922s)
+[2026-11-13 00:15:26] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1954s)
+[2026-11-13 00:15:58] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 1987s)
+[2026-11-13 00:16:31] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2019s)
+[2026-11-13 00:17:02] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2050s)
+[2026-11-13 00:17:33] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2082s)
+[2026-11-13 00:18:06] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2114s)
+[2026-11-13 00:18:39] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2147s)
+[2026-11-13 00:19:11] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2179s)
+[2026-11-13 00:19:42] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2210s)
+[2026-11-13 00:20:15] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2243s)
+[2026-11-13 00:20:46] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2274s)
+[2026-11-13 00:21:18] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2306s)
+[2026-11-13 00:21:49] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2337s)
+[2026-11-13 00:22:20] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2369s)
+[2026-11-13 00:22:54] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2402s)
+[2026-11-13 00:23:25] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2433s)
+[2026-11-13 00:23:58] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2466s)
+[2026-11-13 00:24:30] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2499s)
+[2026-11-13 00:25:03] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2531s)
+[2026-11-13 00:25:35] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2563s)
+[2026-11-13 00:26:07] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2595s)
+[2026-11-13 00:26:38] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2626s)
+[2026-11-13 00:27:10] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2659s)
+[2026-11-13 00:27:43] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2691s)
+[2026-11-13 00:28:14] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2722s)
+[2026-11-13 00:28:46] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2755s)
+[2026-11-13 00:29:18] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2786s)
+[2026-11-13 00:29:49] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2817s)
+[2026-11-13 00:30:22] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2850s)
+[2026-11-13 00:30:55] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2884s)
+[2026-11-13 00:31:28] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2917s)
+[2026-11-13 00:32:00] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2948s)
+[2026-11-13 00:32:31] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 2980s)
+[2026-11-13 00:33:03] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3011s)
+[2026-11-13 00:33:34] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3042s)
+[2026-11-13 00:34:06] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3074s)
+[2026-11-13 00:34:38] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3106s)
+[2026-11-13 00:35:11] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3139s)
+[2026-11-13 00:35:43] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3171s)
+[2026-11-13 00:36:16] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3204s)
+[2026-11-13 00:36:48] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3236s)
+[2026-11-13 00:37:19] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3267s)
+[2026-11-13 00:37:51] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3299s)
+[2026-11-13 00:38:23] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3331s)
+[2026-11-13 00:38:54] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3363s)
+[2026-11-13 00:39:27] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3395s)
+[2026-11-13 00:39:59] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3427s)
+[2026-11-13 00:40:31] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3460s)
+[2026-11-13 00:41:03] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3491s)
+[2026-11-13 00:41:34] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3522s)
+[2026-11-13 00:42:06] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3554s)
+[2026-11-13 00:42:37] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3585s)
+[2026-11-13 00:43:10] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3618s)
+[2026-11-13 00:43:43] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3651s)
+[2026-11-13 00:44:15] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.RUNNING (elapsed: 3683s)
+[2026-11-13 00:44:47] [VR-EMG-APEX-V3-WATCHER] Kernel Status: KernelWorkerStatus.COMPLETE (elapsed: 3715s)
+[2026-11-13 00:44:47] [VR-EMG-APEX-V3-WATCHER] 🎉 Kernel execution completed successfully! Downloading outputs...
+[2026-11-13 00:45:59] [VR-EMG-APEX-V3-WATCHER] Output download result: Downloading test_1.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/test_1.npz
+Downloading test_2.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/test_2.npz
+Downloading test_3.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/test_3.npz
+Downloading test_4.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/test_4.npz
+Downloading test_5.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/test_5.npz
+Downloading train_1.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_1.npz
+Downloading train_10.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_10.npz
+Downloading train_11.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_11.npz
+Downloading train_12.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_12.npz
+Downloading train_13.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_13.npz
+Downloading train_14.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_14.npz
+Downloading train_15.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_15.npz
+Downloading train_16.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_16.npz
+Downloading train_17.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_17.npz
+Downloading train_18.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_18.npz
+Downloading train_19.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_19.npz
+Downloading train_2.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_2.npz
+Downloading train_20.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_20.npz
+Downloading train_21.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_21.npz
+Downloading train_22.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_22.npz
+Downloading train_23.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_23.npz
+Downloading train_24.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_24.npz
+Downloading train_25.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_25.npz
+Downloading train_26.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_26.npz
+Downloading train_27.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_27.npz
+Downloading train_28.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_28.npz
+Downloading train_3.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_3.npz
+Downloading train_4.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_4.npz
+Downloading train_5.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_5.npz
+Downloading train_6.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_6.npz
+Downloading train_7.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_7.npz
+Downloading train_8.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_8.npz
+Downloading train_9.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/aura_cache/train_9.npz
+Downloading v4_probs.npz to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad
+
+Output file downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/v4_probs.npz
+Kernel log downloaded to /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad/vr-emg-apex-v3-multiscale-quad.log 0%|          | 0.00/558k [00:00<?, ?B/s]
+100%|██████████| 558k/558k [00:01<00:00, 486kB/s]
+100%|██████████| 558k/558k [00:01<00:00, 486kB/s]
+
+  0%|          | 0.00/667k [00:00<?, ?B/s]
+100%|██████████| 667k/667k [00:01<00:00, 531kB/s]
+100%|██████████| 667k/667k [00:01<00:00, 531kB/s]
+
+  0%|          | 0.00/938k [00:00<?, ?B/s]
+100%|██████████| 938k/938k [00:01<00:00, 658kB/s]
+100%|██████████| 938k/938k [00:01<00:00, 658kB/s]
+
+  0%|          | 0.00/577k [00:00<?, ?B/s]
+100%|██████████| 577k/577k [00:01<00:00, 461kB/s]
+100%|██████████| 577k/577k [00:01<00:00, 461kB/s]
+
+  0%|          | 0.00/641k [00:00<?, ?B/s]
+100%|██████████| 641k/641k [00:01<00:00, 543kB/s]
+100%|██████████| 641k/641k [00:01<00:00, 543kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 72%|███████▏  | 1.00M/1.40M [00:01<00:00, 681kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 926kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 850kB/s]
+
+  0%|          | 0.00/1.02M [00:00<?, ?B/s]
+ 98%|█████████▊| 1.00M/1.02M [00:01<00:00, 959kB/s]
+100%|██████████| 1.02M/1.02M [00:01<00:00, 973kB/s]
+
+  0%|          | 0.00/1.08M [00:00<?, ?B/s]
+ 92%|█████████▏| 1.00M/1.08M [00:01<00:00, 681kB/s]
+100%|██████████| 1.08M/1.08M [00:01<00:00, 723kB/s]
+
+  0%|          | 0.00/1.42M [00:00<?, ?B/s]
+ 70%|███████   | 1.00M/1.42M [00:01<00:00, 641kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 885kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 817kB/s]
+
+  0%|          | 0.00/1.47M [00:00<?, ?B/s]
+ 68%|██████▊   | 1.00M/1.47M [00:01<00:00, 703kB/s]
+100%|██████████| 1.47M/1.47M [00:01<00:00, 1.00MB/s]
+100%|██████████| 1.47M/1.47M [00:01<00:00, 922kB/s] 
+
+  0%|          | 0.00/1.41M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.41M [00:01<00:00, 623kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 852kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 790kB/s]
+
+  0%|          | 0.00/960k [00:00<?, ?B/s]
+100%|██████████| 960k/960k [00:01<00:00, 741kB/s]
+100%|██████████| 960k/960k [00:01<00:00, 740kB/s]
+
+  0%|          | 0.00/1.41M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.41M [00:01<00:00, 667kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 923kB/s]
+100%|██████████| 1.41M/1.41M [00:01<00:00, 853kB/s]
+
+  0%|          | 0.00/998k [00:00<?, ?B/s]
+100%|██████████| 998k/998k [00:01<00:00, 666kB/s]
+100%|██████████| 998k/998k [00:01<00:00, 666kB/s]
+
+  0%|          | 0.00/1.29M [00:00<?, ?B/s]
+ 77%|███████▋  | 1.00M/1.29M [00:00<00:00, 2.99MB/s]
+100%|██████████| 1.29M/1.29M [00:00<00:00, 3.62MB/s]
+
+  0%|          | 0.00/1.30M [00:00<?, ?B/s]
+ 77%|███████▋  | 1.00M/1.30M [00:01<00:00, 682kB/s]
+100%|██████████| 1.30M/1.30M [00:01<00:00, 870kB/s]
+100%|██████████| 1.30M/1.30M [00:01<00:00, 818kB/s]
+
+  0%|          | 0.00/1.42M [00:00<?, ?B/s]
+ 71%|███████   | 1.00M/1.42M [00:01<00:00, 676kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 934kB/s]
+100%|██████████| 1.42M/1.42M [00:01<00:00, 864kB/s]
+
+  0%|          | 0.00/999k [00:00<?, ?B/s]
+100%|██████████| 999k/999k [00:01<00:00, 663kB/s]
+100%|██████████| 999k/999k [00:01<00:00, 663kB/s]
+
+  0%|          | 0.00/1.12M [00:00<?, ?B/s]
+ 89%|████████▉ | 1.00M/1.12M [00:01<00:00, 680kB/s]
+100%|██████████| 1.12M/1.12M [00:01<00:00, 737kB/s]
+
+  0%|          | 0.00/1.00M [00:00<?, ?B/s]
+100%|█████████▉| 1.00M/1.00M [00:01<00:00, 645kB/s]
+100%|██████████| 1.00M/1.00M [00:01<00:00, 647kB/s]
+
+  0%|          | 0.00/974k [00:00<?, ?B/s]
+100%|██████████| 974k/974k [00:00<00:00, 3.12MB/s]
+100%|██████████| 974k/974k [00:00<00:00, 3.11MB/s]
+
+  0%|          | 0.00/980k [00:00<?, ?B/s]
+100%|██████████| 980k/980k [00:01<00:00, 662kB/s]
+100%|██████████| 980k/980k [00:01<00:00, 662kB/s]
+
+  0%|          | 0.00/1.11M [00:00<?, ?B/s]
+ 90%|█████████ | 1.00M/1.11M [00:01<00:00, 653kB/s]
+100%|██████████| 1.11M/1.11M [00:01<00:00, 705kB/s]
+
+  0%|          | 0.00/1.29M [00:00<?, ?B/s]
+ 78%|███████▊  | 1.00M/1.29M [00:01<00:00, 693kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 885kB/s]
+100%|██████████| 1.29M/1.29M [00:01<00:00, 831kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 71%|███████▏  | 1.00M/1.40M [00:01<00:00, 705kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 968kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 896kB/s]
+
+  0%|          | 0.00/1.34M [00:00<?, ?B/s]
+ 75%|███████▍  | 1.00M/1.34M [00:01<00:00, 689kB/s]
+100%|██████████| 1.34M/1.34M [00:01<00:00, 898kB/s]
+100%|██████████| 1.34M/1.34M [00:01<00:00, 841kB/s]
+
+  0%|          | 0.00/936k [00:00<?, ?B/s]
+100%|██████████| 936k/936k [00:01<00:00, 632kB/s]
+100%|██████████| 936k/936k [00:01<00:00, 632kB/s]
+
+  0%|          | 0.00/1.43M [00:00<?, ?B/s]
+ 70%|██████▉   | 1.00M/1.43M [00:01<00:00, 671kB/s]
+100%|██████████| 1.43M/1.43M [00:01<00:00, 938kB/s]
+100%|██████████| 1.43M/1.43M [00:01<00:00, 865kB/s]
+
+  0%|          | 0.00/1.31M [00:00<?, ?B/s]
+ 76%|███████▋  | 1.00M/1.31M [00:01<00:00, 666kB/s]
+100%|██████████| 1.31M/1.31M [00:01<00:00, 846kB/s]
+100%|██████████| 1.31M/1.31M [00:01<00:00, 796kB/s]
+
+  0%|          | 0.00/1.21M [00:00<?, ?B/s]
+ 83%|████████▎ | 1.00M/1.21M [00:01<00:00, 672kB/s]
+100%|██████████| 1.21M/1.21M [00:01<00:00, 773kB/s]
+
+  0%|          | 0.00/1.20M [00:00<?, ?B/s]
+ 83%|████████▎ | 1.00M/1.20M [00:01<00:00, 646kB/s]
+100%|██████████| 1.20M/1.20M [00:01<00:00, 742kB/s]
+
+  0%|          | 0.00/1.38M [00:00<?, ?B/s]
+ 72%|███████▏  | 1.00M/1.38M [00:01<00:00, 660kB/s]
+100%|██████████| 1.38M/1.38M [00:01<00:00, 888kB/s]
+100%|██████████| 1.38M/1.38M [00:01<00:00, 826kB/s]
+
+  0%|          | 0.00/1.40M [00:00<?, ?B/s]
+ 71%|███████▏  | 1.00M/1.40M [00:01<00:00, 700kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 956kB/s]
+100%|██████████| 1.40M/1.40M [00:01<00:00, 887kB/s]
+
+  0%|          | 0.00/101k [00:00<?, ?B/s]
+100%|██████████| 101k/101k [00:00<00:00, 226kB/s]
+100%|██████████| 101k/101k [00:00<00:00, 226kB/s]
+[2026-11-13 00:45:59] [VR-EMG-APEX-V3-WATCHER] ❌ Error: submission.csv not found in /home/swarna-sekhar-dhar/projects/kaggle-/vr-calibration-free-emg-challenge-pieeg/output/apex_v3_multiscale_quad

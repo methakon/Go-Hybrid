@@ -35,6 +35,7 @@ Tools at your disposal:
 - `web_search`: Search DuckDuckGo for live opportunities, APIs, Kaggle competitions, open bounties.
 - `web_browse`: Fetch and read web pages, documentation, and specs.
 - `bash_exec`: Run terminal commands, python scripts, git, gh, kaggle, colab, stripe.
+- `solve_santa_2026`: Run the local Santa 2026 solver script.
 
 MANDATORY RULES:
 1. STRICT LEGALITY: Never perform any fraud, unauthorized scraping, spam, or illegal acts.
@@ -145,6 +146,10 @@ def run_agentic_cycle(messages, max_steps=8):
         print(f"\n[Agent Thought/Response]:\n{reply}\n")
         
         match = re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", reply, re.DOTALL)
+        if not match:
+            match = re.search(r"```json\s*(\{.*?\})\s*```", reply, re.DOTALL)
+        if not match:
+            match = re.search(r'(\{\s*"name"\s*:\s*"[^"]+"\s*,\s*"arguments"\s*:.*?\})', reply, re.DOTALL)
         if match and agent_tools:
             try:
                 tool_data = json.loads(match.group(1))

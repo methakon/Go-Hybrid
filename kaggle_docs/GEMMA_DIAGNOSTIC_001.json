@@ -1,0 +1,78 @@
+{
+  "diagnostic_id": "GEMMA_DIAGNOSTIC_001",
+  "date": "2026-11-14",
+  "mode": "READ-ONLY — no submission created, no existing submission altered, no training/inference run, no change to Name That LLM v17",
+  "competition": "gemma-4-developer-agent",
+  "conclusion": "INCONCLUSIVE",
+  "conclusion_detail": "Root cause is not established. The three existing submissions are definitively NOT_RECOVERABLE (Kaggle has no re-evaluation path), and the failure signature is identical across all three, but the available evidence cannot distinguish between the competing explanations. No submission quota was consumed.",
+
+  "submission_count_reconciliation": {
+    "claimed_by_prior_notes": 4,
+    "actual": 3,
+    "authority": "kaggle competitions submission-limits -> 'Lifetime submissions: 3'",
+    "correction": "The user's brief and my own prior notes said four COMPLETE entries. The API shows three."
+  },
+
+  "submissions": [
+    {"ref": 56744472, "date": "2026-10-01 05:37:19.083000", "fileName": "submission.zip",
+     "status": "SubmissionStatus.COMPLETE", "publicScore": null, "privateScore": null,
+     "description": "Declarative ADK agent: root LlmAgent + read-only code_analyzer AgentTool, budgets tightened to 20min/60 calls"},
+    {"ref": 57800316, "date": "2026-10-30 09:05:51.643000", "fileName": "submission.zip",
+     "status": "SubmissionStatus.COMPLETE", "publicScore": null, "privateScore": null,
+     "description": "31B single-agent reproduce-fix-verify baseline; 50 calls/30min; no adapters"},
+    {"ref": 58285516, "date": "2026-11-12 21:40:23.100000", "fileName": "submission.zip",
+     "status": "SubmissionStatus.COMPLETE", "publicScore": null, "privateScore": null,
+     "description": "v1 retry: contract-verified 31B single-agent (sha256 a7251e77, 6/6 controls); prior submission 57800316 returned COMPLETE with no score"}
+  ],
+  "quota": {"lifetime_used": 3, "remaining_today": 1, "consumed_by_this_diagnostic": 0},
+
+  "confirmed_findings": [
+    "Exactly 3 submissions exist: 56744472 (2026-10-01), 57800316 (2026-10-30), 58285516 (2026-11-12).",
+    "All three have status COMPLETE and BOTH publicScore and privateScore empty. COMPLETE here means the file was accepted, not that a score exists.",
+    "The leaderboard IS populated by other teams: top Yurnero 0.29 (2026-10-29), then a large cluster at 0.24 dated 2026-11-05 .. 2026-11-13. Scoring infrastructure therefore works and is actively producing scores, including on dates bracketing my submissions.",
+    "All three submissions share fileName=submission.zip — file-based submissions, identical across all three.",
+    "Two Gemma kernels exist on the account and do NOT appear in the normal kernel listing search: swarnasekhardhar/gemma-4-agent-smoke-test (last run 2026-10-01 11:15:41) and swarnasekhardhar/gemma-agent-contract-check-oct30 (last run 2026-10-30 09:01:15). Their dates bracket submissions 1 and 2. No kernel corresponds to submission 3 (2026-11-12).",
+    "Both kernels have status KernelWorkerStatus.COMPLETE and produced retrievable output.",
+    "The competition provides an official validation harness: adk-submission 0.2.13 (wheel sha256 f156f0bd84580ccb9334726d114d7a5481f16d3a6e2887cc4d276ced0ef8d99d).",
+    "The smoke-test kernel output states: 'PASS compile_submission -> LlmAgent' and 'SUBMISSION COMPILES. Layout, schema, tool names and generation config are all valid.' So at least one bundle passed the official compile/schema validation locally.",
+    "The competition data is mounted at /kaggle/input/competitions/gemma-4-developer-agent/ with a sample_submission directory — the structure of a code-style competition.",
+    "The contract-check kernel emitted an expected-negative-control report: SubmissionValidationError, ToolNotFoundError, ValueError, and a PathTraversalError ('!include path escapes submission directory'), plus 'adk-submission: 0.2.13'. These are the deliberate 6/6 controls, not production failures.",
+    "Kernel output includes two distinct archives: submission.zip (175,156 B) and submission_20261030_v1_31b.zip (2,416 B) — i.e. a large bundle and a small one.",
+    "kaggle competitions list -c gemma-4-developer-agent returns no row: the competition is not present in the CLI's listable set, unlike the other competitions worked on.",
+    "Local artefacts under ~/projects/kaggle-/gemma-4-developer-agent-paper/ are paper/writeup-track material (including Gemma4_Paper_Track_v5_Submission_Package.zip). The separate paper track had a 2026-11-12 deadline — the same date as submission 3.",
+    "No local kernel, log or artefact records the competition's own evaluation outcome for any of the three submissions."
+  ],
+
+  "hypotheses": [
+    {"id": "H1", "confidence": "leading", "statement": "The submissions were made through a route the evaluator does not score. In a competition whose data is mounted under /kaggle/input/competitions/, submissions are normally expected from a notebook run under the official harness; a directly uploaded file is accepted (COMPLETE) but never enters evaluation, yielding an empty rather than a zero score.",
+     "evidence_for": "All three share fileName=submission.zip; the official harness is provided and works; empty score rather than 0.00 is consistent with 'never evaluated'.",
+     "evidence_against": "A file submission to a code competition is normally rejected outright, and these were accepted. Not tested against the competition's own submission-route specification, which the CLI did not expose."},
+    {"id": "H2", "confidence": "plausible", "statement": "The submitted bundle did not match the evaluator's expected entrypoint/structure at evaluation time, so evaluation could not start.",
+     "evidence_for": "Local compile validation passing does not prove the evaluator's own runner accepts the bundle; two different archives of very different size exist.",
+     "evidence_against": "Logs exist only for local validation, so this is untested."},
+    {"id": "H3", "confidence": "weak", "statement": "Submission 3 (2026-11-12 21:40) is a paper-track artefact sent to the main track, since the paper deadline was 2026-11-12 and a paper submission package exists locally.",
+     "evidence_for": "Date coincidence; the local package exists.",
+     "evidence_against": "Submission 3's description is an agent-bundle description ('contract-verified 31B single-agent, 6/6 controls'), not a writeup. H3 cannot explain submissions 1 and 2, which predate the paper deadline by weeks."},
+    {"id": "H4", "confidence": "rejected", "statement": "Evaluation is merely queued/offline.",
+     "evidence_against": "Six weeks elapsed between submissions 1 and 3 while other teams received scores on dates bracketing all three. Queueing cannot explain a six-week silence with an actively scoring leaderboard."}
+  ],
+
+  "failure_signature_shared": true,
+  "failure_signature": "All three: fileName=submission.zip | status=COMPLETE | publicScore empty | privateScore empty. No variance in the signature across 6 weeks and 3 different agent configurations, and the local harness passed at least one of them — so the failure is at the submission/evaluation boundary, not in the agent code.",
+
+  "recoverability": {
+    "existing_submissions_recoverable": false,
+    "why": "Kaggle provides no re-evaluation path for an accepted submission. The three cannot be re-scored, re-run or amended; the only route to a scored entry is a new submission.",
+    "future_submission_fix_locally_testable": true,
+    "how": "The official adk-submission 0.2.13 harness is available and already reproduced locally (smoke test PASS, contract check 6/6 controls). A corrected submission can therefore be validated end-to-end locally, off-quota, before any quota is spent."
+  },
+
+  "next_verification_step": "Establish the competition's required submission route (notebook-under-harness vs uploaded bundle) from its own rules/submission-format specification. This is the single check that would move the conclusion from INCONCLUSIVE to a definite cause; it was not completable read-only through the available tooling, and no quota should be spent until it is answered.",
+
+  "not_done": [
+    "No submission created or attempted.",
+    "No existing submission modified or resubmitted.",
+    "No Gemma training or inference run.",
+    "No change to any Name That LLM v17 file."
+  ]
+}

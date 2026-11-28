@@ -1,0 +1,167 @@
+{
+  "at": "2026-11-15T22:30:00",
+  "competitions": [
+    {
+      "key": "carbon-globe",
+      "slug": "ieee-bigdata-cup-2026-ai-emulation-challenge",
+      "metric": "relative MSE",
+      "lower_better": true,
+      "kind": "file",
+      "deadline": "2026-11-16T05:00:00",
+      "next_action": "Apex v15 ready (SVD-regularized 4-mode solve on v14 anchor, predicted 0.07587). Submit when daily quota resets (~00:00 UTC, 5 hours before deadline). Ensure form deliverable is ready.",
+      "gpu": false
+    },
+    {
+      "key": "misconception-detection",
+      "slug": "misconception-detection-in-k-12-student-math-workings",
+      "metric": "MAP@3",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": "2026-11-17T00:00:00",
+      "next_action": "v4 submitted (0.52866). Kernel v1 RUNNING (hardened baseline, target 0.597+). Fail-safe prior ensures ~0.53 even on timeout. Monitor and retrieve output.",
+      "gpu": true
+    },
+    {
+      "key": "s6e11",
+      "slug": "playground-series-s6e11",
+      "metric": "AUC",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": "2026-11-30T23:59:00",
+      "next_action": "Apex v68 Five-Model Consensus & Expanded 17,280 Zero-Risk Zones (0.95727 Landmark) submitted. Monitor LB score.",
+      "gpu": false
+    },
+    {
+      "key": "memecoins",
+      "slug": "memecoins-pump-or-dump",
+      "metric": "simulated PnL",
+      "lower_better": false,
+      "kind": "code",
+      "deadline": "2026-11-30T23:59:00",
+      "next_action": "Apex v8 submitted: sniper bet on Top-2 high-conviction tokens (Vice Inu at 5x, Ah shit at 3x) based on expanded creator/migrator signals. Monitor for upside.",
+      "gpu": false
+    },
+    {
+      "key": "gemma",
+      "slug": "gemma-4-developer-agent",
+      "metric": "unknown",
+      "lower_better": false,
+      "kind": "code",
+      "deadline": "2026-12-02T23:59:00",
+      "next_action": "Apex v5 (0.24 SOTA V24 Repo-Tools architecture) dispatched: Kernel swarnasekhardhar/gemma-4-agent-apex-v5-repo-tools-sota v1.",
+      "gpu": true
+    },
+    {
+      "key": "enveda",
+      "slug": "enveda-CASMI26-molecule-id-mass-spectra",
+      "metric": "MRR@25",
+      "lower_better": false,
+      "kind": "code",
+      "deadline": "2026-12-14T23:59:00",
+      "next_action": "Apex v22 Adduct-Gated VNPs (0.518+ frontier) queued. Fast commit and submit to competition.",
+      "gpu": true
+    },
+    {
+      "key": "climx",
+      "slug": "climx-main-track",
+      "metric": "rnNSE",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": "2026-12-15T10:59:00",
+      "next_action": "Apex v10 (0.095+ target: Spatially-smoothed bias + 2-frequency anomaly decomposition alpha=0.85) dispatched.",
+      "gpu": true
+    },
+    {
+      "key": "nfl",
+      "slug": "nfl-big-data-bowl-2027",
+      "metric": "writeup judged 30/30/20/20",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": "2027-01-06T23:59:00",
+      "next_action": "Artefacts complete. Blocked on authenticated browser session to publish writeup.",
+      "gpu": false
+    },
+    {
+      "key": "name-that-llm",
+      "slug": "name-that-llm",
+      "metric": "balanced accuracy",
+      "lower_better": false,
+      "kind": "code",
+      "deadline": "2027-01-14T23:59:00",
+      "next_action": "Apex v28 scored 0.727 (Rank #280/7244). Apex v29 dispatched with GLM queue ramp (alpha 0.50->0.60 tail). Watcher active.",
+      "gpu": true
+    },
+    {
+      "key": "quantum",
+      "slug": "google-verifiable-quantum-circuit-compilation",
+      "metric": "geometric mean of leg improvements",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": "2027-01-20T23:59:00",
+      "next_action": "Apex v33 (33.25906) dispatched: 3,305-T chemistry loaders (13,110 T total) + 37Q InvSqrt 6b592145 + clean DQI b183c793.",
+      "gpu": false
+    },
+    {
+      "key": "pieeg",
+      "slug": "vr-calibration-free-emg-challenge-pieeg",
+      "metric": "accuracy",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": null,
+      "next_action": "Apex v23 dispatched: Dual-View De-Hummed + Raw Domain Alignment Fusion (0.50 raw + 0.50 hum) + Confidence-Adaptive Smoothing on Cleaned Covariance. Targeting 0.835+ SOTA.",
+      "gpu": true
+    },
+    {
+      "key": "smart-buildings",
+      "slug": "neurips-2026-smart-buildings",
+      "metric": "energy cost + comfort",
+      "lower_better": true,
+      "kind": "code",
+      "deadline": "2027-01-15T17:59:59",
+      "target_col": "inference server policy",
+      "next_action": "Apex v12 evaluated: 0.00982 \ud83c\udfc6 (personal best, down from 0.00984). Standing improved.",
+      "gpu": false
+    },
+    {
+      "key": "filament",
+      "slug": "filament-segmentation-2026",
+      "metric": "panoptic quality",
+      "lower_better": false,
+      "kind": "file",
+      "deadline": null,
+      "next_action": "CLOSED. Google Form submitted.",
+      "gpu": false,
+      "closed": true
+    },
+    {
+      "key": "squares-in-squares",
+      "slug": "squares-in-squares",
+      "metric": "excess over area lower bound (sum of L/sqrt(n) - 1)",
+      "lower_better": true,
+      "kind": "file",
+      "deadline": "2027-07-18T23:59:00",
+      "next_action": "Apex v3 submitted: SOTA Tri-Register Frontier Union (JoeGun 22.09044 + Goodpjw 22.09063 + Apex v2, Score: 22.0904423310). Monitor score.",
+      "gpu": false
+    },
+    {
+      "key": "generalist-gaming-agent",
+      "slug": "generalist-gaming-agent",
+      "metric": "normalized score across 32 games",
+      "lower_better": false,
+      "kind": "code",
+      "deadline": "2027-03-01T23:59:00",
+      "next_action": "Apex v4 QwenFN + Scripted Solvers queued. Fast commit and submit to competition.",
+      "gpu": true
+    },
+    {
+      "key": "santa",
+      "slug": "santa-2026",
+      "metric": "total instructions",
+      "lower_better": true,
+      "kind": "file",
+      "deadline": "2027-01-28T23:59:00",
+      "next_action": "Apex v1 submitted (127,240 instructions). Verified 1,000/1,000 puzzles.",
+      "gpu": false
+    }
+  ]
+}
