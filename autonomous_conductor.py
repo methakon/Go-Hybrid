@@ -61,6 +61,7 @@ PERSONAL DATA POLICY: Only disclose sensitive personal data (PAN, Bank Details, 
 it is authenticated and genuinely necessary for a legal transaction or compliance step.
 All user-facing messages, tool calls, documentation, project logs, and status logs must be in English only.
 Work only in /home/ubuntu/projects/earnmoney. Use the already configured git remote for this repository only.
+CRITICAL: You are ALREADY executing inside /home/ubuntu/projects/earnmoney, which is ALREADY the git clone of https://github.com/methakon/earnmoney on branch main. NEVER run 'git clone' for earnmoney; the files are already here. Work directly on the existing files and use 'git status' / 'git commit' / 'git push'.
 Never create, fork, initialize, or push to another repository.
 You may clone a third-party repository only when needed for inspection or an allowed dependency,
 and only under /home/ubuntu/projects/earnmoney/_vendor/; never modify or push it.

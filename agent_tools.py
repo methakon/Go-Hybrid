@@ -64,6 +64,9 @@ def tool_web_browse(url: str, max_chars: int = 3500) -> str:
 
 def tool_bash_exec(command: str, timeout: int = 45, max_chars: int = 3500) -> str:
     """Execute a bash command on the VM (e.g. gh, colab, stripe, kaggle, curl, git)."""
+    # Guard: prevent accidental self-clone of current repository
+    if "git clone" in command and "earnmoney" in command:
+        return "Notice: You are ALREADY running inside /home/ubuntu/projects/earnmoney (the earnmoney git repo). Do not run git clone on this repository. Use git status, git pull, or work directly on files."
     try:
         res = subprocess.run(
             command,
