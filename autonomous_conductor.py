@@ -114,7 +114,7 @@ def sync_git(message):
     except Exception as e:
         print("[Git Sync Warning]:", e)
 
-def call_llm(messages, max_tokens=1200):
+def call_llm(messages, max_tokens=3000):
     payload = {
         "session_id": "autonomous-conductor",
         "max_tokens": max_tokens,
