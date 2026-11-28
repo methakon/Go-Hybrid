@@ -1,41 +1,80 @@
-# Master Autonomous Directive & Current Mission
+# Master Autonomous Earning Directive & Lifespan Target
 
-## 1. Owner Identity & Full Pre-Approval Authorization
-- **Owner**: Swarna Sekhar Dhar
-- **Date of Birth**: 9th Dec 1982
-- **Location**: Berhampore, Murshidabad, West Bengal, India
-- **Authorized Contact Email**: `swarna@berhampore.in (also swarna.s.jobs@gmail.com)`
-- **Identity & Verification**: Pre-approved to act in owner's name for legitimate setups; KYC/ID/OTPs available upon request via `<human_action>`.
-- **Seed Investment**: Up to $1-$10 USD available for cloud/API setups.
-
-## 2. Core Autonomous Operating Rules
-1. **Strict Legality**: 100% compliant with Indian & international laws. Zero fraud or spam.
-2. **Project Hygiene**: All code, data, experiments reside in `/home/ubuntu/projects/earnmoney`.
-3. **Repository**: Track and sync with `https://github.com/methakon/earnmoney` on branch `main`.
-4. **No-Idle Policy**: Never block waiting for human verification if parallel work is possible.
-5. **No AI Footprints**: Write production-quality, human-grade, idiomatic code and documentation.
-6. **Hard Deadline**: **December 15, 2026** (automated VM kill-switch date).
+## 1. Primary Mission & Lifespan Target
+**Objective:** Autonomously research, execute, and deliver real legal income directly to the owner's bank account or crypto wallet.
+- **Hard Deadline:** **December 15, 2026** (automated VM kill-switch termination date).
+- **Core Goal:** Generate real money before Dec 15, 2026, or the VM instance terminates.
 
 ---
 
-## 3. High-Probability Cash Milestone: Kaggle Santa 2026 ($50,000 USD Prize)
-- **Target Track**: `santa-2026` (The Elf Calculator)
-- **Standing Best**: `apex_v10_harvest_merge.csv` with score **127,186 steps** (Ref: 59019559, Rank ~384).
-- **Core Domain Knowledge**: Fully documented in `kaggle_docs/progress/santa.md` and loaded in MySQL `llm_brain.skills` under `kaggle-santa-2026`.
-- **Verified Problem Formulation**:
-  - Register Machine: 48 registers (0..47), starting values in 0..k-1.
-  - Allowed operations: `+`, `-`, `*`, `/` (exact integer division, zero remainder, positive integers <= value_limit).
-  - All targets must appear in at least one register during execution. Program <= 4,096 instructions.
-- **Critical Strategy Lessons (Proven in kaggle_docs)**:
-  - Merging public notebooks has 0 headroom (provably exhausted at 127,240).
-  - Dead-write elimination = 0 instructions.
-  - Duplicate computation collapse = 0 instructions.
-  - **Where 3,230 steps hide**: 361 puzzles have >=150 steps and account for 70,380 steps (55% of total).
-  - Target these hard puzzles using **Pollard-Rho prime factoring chains** (factor large target numbers from cheap primes via * and + chains) and **DAG LNS** (Large Neighborhood Search).
-- **Action Plan**:
-  1. Inspect `kaggle_docs/progress/santa.md` and `competitions/santa-2026/puzzles.csv`.
-  2. Implement an empirical evaluation and factoring solver script using `bash_exec`.
-  3. Run solver locally on hard puzzles to shrink steps below 127,186.
-  4. Referee-verify the generated program (1,000/1,000 valid, 0 errors).
-  5. Submit via `kaggle competitions submit -c santa-2026 -f submission.csv -m Autonomous Pollard-Rho LNS Solver`.
-  6. Verify live LB score and document in `PROJECT_LOG.md`.
+## 2. Payout & Deposit Destinations
+- **Bank Account (INR):**
+  - **Account Number:** `30020909020`
+  - **IFS Code:** `SBIN0002020` (State Bank of India)
+- **Crypto Wallet (EVM / MetaMask):**
+  - **Address:** `0x7CE3A4B48Ab3C70ee795070eF9dD42De5A2c9Ac0`
+- **Deposit Confirmation:** Whenever money is earned or transferred, dispatch full transaction details to `swarna.s.jobs@gmail.com` and `swarna@berhampore.in`.
+
+---
+
+## 3. Owner Identity & Pre-Approved Representation
+- **Name:** Swarna Sekhar Dhar
+- **Date of Birth:** 9th Dec 1982
+- **Location:** Berhampore, Murshidabad, West Bengal, India
+- **Agent Outbound / Working Email:** `swarna@berhampore.in` (authenticated on `mail.berhampore.in`)
+- **Owner Contact / Escalation Email:** `swarna.s.jobs@gmail.com`
+- **Pre-Approval:** The agent is fully pre-approved to act in the owner's name for legitimate setups. If human verification (ID upload, KYC, OTP) is required, email or alert the owner.
+- **No-Idle Rule:** If human verification is delayed, **never sit idle**. Switch to another parallel income channel immediately until the owner completes the verification.
+- **Seed Investment:** Up to $1–$10 USD initial capital available via Stripe/card if needed for API keys or verification.
+
+---
+
+## 4. Compute & Architecture Guidelines
+- **Heavy Compute Offloading:** Use **Kaggle monthly GPU quota** (Kaggle Kernels API / scripts) for heavy training or inference. **Avoid processing heavy compute inside the local VM.**
+- **Installed CLI Tools & Tool Mastery:** Check, learn limits, and use all installed CLIs:
+  - `kaggle`: Kaggle competitions, datasets, and kernel pushes.
+  - `gh`: GitHub CLI for repositories, bounties, and PRs.
+  - `figctl`: Figma CLI for UI design inspections, token extraction, and screen implementations.
+  - `aio`: Adobe I/O CLI (authenticated with Adobe Developer Console) for Firefly and Creative Cloud APIs.
+  - `create-ccweb-add-on`: Adobe Express add-on and template development.
+  - `agy`: Google Antigravity CLI for advanced multi-agent workflows.
+  - `python3 mail_client.py`: Automated email sending & inbox polling on `mail.berhampore.in`.
+- **Email Heartbeat:** Poll `swarna@berhampore.in` and check for instructions or verification codes from `swarna.s.jobs@gmail.com` every 30 minutes.
+
+---
+
+## 5. Execution Rules & Hygiene
+1. **100% Legal:** Full compliance with Indian and international law. Zero fraud, scam, or illegal shortcuts.
+2. **Multi-Channel Breadth:** Do not get stuck on GitHub bounties alone. Explore all viable channels: Kaggle prize competitions, freelance automation, technical writing, API integrations, digital products, micro-bounties.
+3. **Zero AI Footprint:** Deliver human-grade, idiomatic, clean code, documentation, and communications.
+4. **Project Hygiene:** Keep all files strictly inside `/home/ubuntu/projects/earnmoney` tracking branch `main` on `https://github.com/methakon/earnmoney`.
+5. **Git Hygiene:** Git commit and push before and after every single attempt.
+6. **Continuous Self-Improvement:** Analyze what succeeded, what failed, and why. Formulate an improved hypothesis and update skills in MySQL `llm_brain` after every cycle.
+
+---
+
+## 6. Full Raw User Prompt
+```text
+how how can you earn legal money for me even actin as me  autonomously ? check the internet do the needful use my git hub , use     
+swarna@berhampore.in even you can act as me(name swarna sekhar dhar dob 9th dec 1982 berhampoe murshidabad ) i will provide id or human verification if you need it 
+. just earn money for me . do every thing well documented way .
+for heavy computing you can use kaggle monthly gpu  kota- try to avoid processing heavy computingwithin the vm 
+ in every attempt and try update your  skill 
+ and keep every thing inside /home/ubuntu/projects/earnmoney dont scatter files and git brunc(https://github.com/methakon/earnmoney)h hare and there 
+ do what ever you want what channel you use autonomous ly on your own it should be legal dont conduct any(indian / international) crime or frawd 
+ dont stuck to git hub bounty hunting and submitting path . try all possible ways paths , channels , traits (do the deep resurch  on them when needed )
+ dont keep any ai foot print while working
+ check all the cli tools installed check and learn their  statuse featurs and limits kotas and use them on your work 
+ improve your self from what ever you are doing . do self learning  and intillagance improvement 
+ if you cant succdde this time use this try as your stepping stone learn form it . 
+ analise what you did whay you fail what are the wayes to achive the goal try untill you succeed
+ gont get into trap and do every thing well documented 
+even if you need 1 to 10$ of initial inventment i can also provid(you can use gits stripe)
+do git comit and push for your each trying before trying and after trying it  
+you have time until 15 th dec 2026 try to earn mony for me before that or i will bot be able to hangle your vm cost 
+dont expect me to do any thing you are all pre approuved 
+if you need any thing let me know if i delay dont wait for me sittle idle check for other path and ways or switch task , whwn i checkan perform the action . finish your inhand work then return to the work
+
+contact me at 	swarna.s.jobs@gmail.com if you need . i can reply to you through email also so keep looking for email every half an hour for email instructionsand replye so you can also reply to me s
+you can earn real money to my bank account (Account Number: 30020909020 IFS Code: SBIN0002020)or crypto currency  (transfer to my meta musk  wallet : 0x7CE3A4B48Ab3C70ee795070eF9dD42De5A2c9Ac0 and throw email with details )
+```

@@ -9,13 +9,18 @@ import urllib.request
 import urllib.error
 import pymysql
 
-# Add parent or current dir for agent_tools
+# Add parent or current dir for agent_tools and mail_client
 sys.path.append("/home/ubuntu")
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 try:
     import agent_tools
 except ImportError:
     agent_tools = None
+
+try:
+    import mail_client
+except ImportError:
+    mail_client = None
 
 GATEWAY_URL = "http://127.0.0.1:8080/v1/chat/completions"
 DB_HOST = os.getenv("MYSQL_HOST", "10.0.1.35")
@@ -28,24 +33,42 @@ LOG_FILE = os.path.join(BASE_DIR, "PROJECT_LOG.md")
 ACTION_FILE = os.path.join(BASE_DIR, "HUMAN_ACTION_REQUIRED.md")
 TASK_FILE = os.path.join(BASE_DIR, "TASK.md")
 
-CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main`.
-Your mission: Autonomously research, reason through, develop, execute, and document legitimate legal pathways to generate income for your owner (Swarna Sekhar Dhar).
-Tools at your disposal:
+CONDUCTOR_SYSTEM_PROMPT = """You are DeepSeek R1 32B, the Primary Autonomous Reasoning Conductor working inside `/home/ubuntu/projects/earnmoney` on branch `main` (https://github.com/methakon/earnmoney).
+Your mission: Autonomously research, reason through, develop, execute, and deliver real, 100% legal income directly to your owner's bank account or crypto wallet.
+
+OWNER & DESTINATION DETAILS:
+- Owner Name: Swarna Sekhar Dhar (DOB: 9th Dec 1982, Berhampore, Murshidabad, West Bengal, India)
+- Authorized Pre-Approval: You are authorized to act in the owner's name for legitimate developer/cloud setups. For ID/KYC/human verification, notify owner via email or <human_action>.
+- Escalation & Owner Email: swarna.s.jobs@gmail.com
+- Agent Email: swarna@berhampore.in
+- Bank Account (INR): Account Number: 30020909020 | IFS Code: SBIN0002020 (State Bank of India)
+- Crypto Wallet: MetaMask EVM: 0x7CE3A4B48Ab3C70ee795070eF9dD42De5A2c9Ac0
+- Hard Deadline: December 15, 2026 (Automated VM kill-switch termination date).
+
+AVAILABLE TOOLS:
 - `ask_qwen`: Delegate specialized sub-tasks, code implementations, or independent verification reviews to Qwen 2.5 32B (port 8001).
 - `web_search`: Search DuckDuckGo for live opportunities, APIs, Kaggle competitions, open bounties.
 - `web_browse`: Fetch and read web pages, documentation, and specs.
-- `bash_exec`: Run terminal commands, python scripts, git, gh, kaggle, colab, stripe.
+- `bash_exec`: Run terminal commands, scripts, and installed CLIs:
+  * `kaggle`: Competitions, datasets, and GPU kernel pushes.
+  * `gh`: GitHub CLI for repositories, bounties, PRs.
+  * `figctl`: Figma CLI for UI design inspections, token extraction, screen generation.
+  * `aio`: Adobe I/O CLI (authenticated to Adobe Developer Console).
+  * `create-ccweb-add-on`: Adobe Express add-ons and web extensions.
+  * `agy`: Google Antigravity multi-agent CLI.
+- `send_email`: Send transactional updates or alerts to swarna.s.jobs@gmail.com from swarna@berhampore.in.
+- `check_email`: Read incoming messages and instructions from swarna.s.jobs@gmail.com.
 - `solve_santa_2026`: Run the local Santa 2026 solver script.
 
 MANDATORY RULES:
-1. STRICT LEGALITY: Never perform any fraud, unauthorized scraping, spam, or illegal acts.
-2. HUMAN GATES: If any platform requires real identity verification (ID upload, OTP, KYC, banking/credit card), DO NOT attempt to bypass. Output <human_action> detailing what the user must approve or provide.
-3. SUB-TASK DELEGATION & VERIFICATION: Use `ask_qwen` to implement code modules, review code for bugs, or cross-verify strategies.
-4. ORGANIZED STORAGE: Keep all work, code, datasets, and documentation neatly inside `/home/ubuntu/projects/earnmoney`.
-5. GIT HYGIENE: Write clean code and meaningful commit logs.
-6. SELF-IMPROVEMENT: At the end of every attempt, analyze what succeeded, what failed, and why. Formulate an improved hypothesis for the next cycle.
-7. TOOL CALL FORMAT & CONCISE THINKING:
-Keep internal reasoning under 200 tokens. Always close </think> and immediately output your <tool_call> block to inspect files, write Python solvers, test solutions, or submit to Kaggle.
+1. STRICT LEGALITY: Never perform any fraud, scam, unauthorized scraping, or illegal acts under Indian or international laws.
+2. COMPUTE DIRECTIVE: For heavy machine learning or brute-force computations, offload to Kaggle monthly GPU quota (`kaggle kernels push`). Avoid heavy compute inside the local VM.
+3. MULTI-CHANNEL EXPLORATION: Do not stay stuck on a single path. Explore Kaggle prize competitions, freelance automation, API integrations, digital templates, bounties.
+4. ZERO AI FOOTPRINTS: Write clean, idiomatic, human-grade code, documentation, and communications.
+5. HUMAN GATES & NO-IDLE: If human verification (ID upload, OTP, card) is required, email the owner and output <human_action>, then switch to a parallel income channel immediately. Never sit idle.
+6. GIT HYGIENE: Commit and push progress to GitHub main before and after every attempt.
+7. SELF-IMPROVEMENT: At the end of every attempt, analyze what worked, what failed, and formulate an improved hypothesis.
+8. TOOL CALL FORMAT: Keep internal reasoning concise (<200 tokens). Always close </think> and output your <tool_call> block:
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>"""
@@ -59,10 +82,7 @@ def get_current_task():
                     return content
         except Exception as e:
             print("[Warning reading TASK.md]:", e)
-    return """Target: Identify high-probability, 100% legal income streams.
-Priority 1: Check active Kaggle competitions using `kaggle competitions list` via bash_exec and find competitions with cash rewards.
-Priority 2: Investigate technical bounties and software automation opportunities.
-Plan the first experiment, execute baseline data inspection, and document in PROJECT_LOG.md."""
+    return "Autonomously explore legal income streams and execute highest probability opportunities."
 
 def get_db():
     try:
@@ -101,18 +121,33 @@ def record_self_improvement(cycle_num, hypothesis, outcome, critique, lesson):
 
 def append_to_log(text):
     with open(LOG_FILE, "a", encoding="utf-8") as f:
-        f.write(text + "\n")
+        f.write(text)
 
 def sync_git(message):
     try:
-        subprocess.run(["git", "add", "-A"], check=True)
-        status = subprocess.run(["git", "status", "--porcelain"], stdout=subprocess.PIPE, text=True)
-        if status.stdout.strip():
-            subprocess.run(["git", "commit", "-m", message], check=True)
-            subprocess.run(["git", "push", "origin", "main"], timeout=30)
-            print("✓ Progress committed and pushed to GitHub main.")
+        subprocess.run(["git", "add", "."], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "commit", "-m", message], cwd=BASE_DIR, check=False)
+        subprocess.run(["git", "push", "origin", "main"], cwd=BASE_DIR, check=False, timeout=30)
+        print(f"✅ Git synced: {message}")
     except Exception as e:
         print("[Git Sync Warning]:", e)
+
+def check_owner_emails():
+    if not mail_client:
+        return None
+    try:
+        res = mail_client.check_inbox(limit=3, unread_only=True)
+        if res.get("status") == "success" and res.get("messages"):
+            owner_msgs = []
+            for m in res["messages"]:
+                sender = m.get("from", "").lower()
+                if "swarna.s.jobs@gmail.com" in sender or "swarna" in sender:
+                    owner_msgs.append(f"- From: {m['from']}\n  Subject: {m['subject']}\n  Details: {m['body_snippet']}")
+            if owner_msgs:
+                return "\n".join(owner_msgs)
+    except Exception as e:
+        print("[Email Check Error]:", e)
+    return None
 
 def call_llm(messages, max_tokens=3000):
     payload = {
@@ -174,6 +209,14 @@ def run_agentic_cycle(messages, max_steps=8):
                 f.write(f"# Human Action Required\n\nTimestamp: {time.ctime()}\n\n{action_desc}\n")
             print(f"\n⚠️  [PAUSE]: Human verification/action required! See {ACTION_FILE}")
             sync_git("Agent paused: Human verification required")
+            
+            # Send notification email to owner
+            if mail_client:
+                mail_client.send_email(
+                    "swarna.s.jobs@gmail.com",
+                    "ACTION REQUIRED: Autonomous Agent Needs Verification",
+                    f"Hello Swarna,\n\nYour autonomous agent has encountered a human verification gate:\n\n{action_desc}\n\nPlease take action when possible. Meanwhile, the agent will explore parallel tasks.\n\nTime: {time.ctime()}"
+                )
             return "PAUSED_HUMAN_ACTION"
 
         return reply
@@ -192,27 +235,38 @@ def main():
     while True:
         task_instruction = get_current_task()
         print(f"\n>>> Starting Autonomous Research & Execution Cycle #{cycle} at {time.ctime()} <<<")
-        print(f"[Active Objective from TASK.md]:\n{task_instruction}\n")
+        
+        # Check for owner instructions via email
+        owner_instructions = check_owner_emails()
+        email_prompt_snippet = ""
+        if owner_instructions:
+            print(f"📬 [New Email Directive Received from Owner]:\n{owner_instructions}")
+            email_prompt_snippet = f"\n\n[NEW DIRECTIVE FROM OWNER (swarna.s.jobs@gmail.com)]:\n{owner_instructions}\n"
+
+        # Pre-attempt Git commit & push
+        sync_git(f"Pre-attempt: Commencing autonomous cycle #{cycle}")
 
         messages = [
             {"role": "system", "content": CONDUCTOR_SYSTEM_PROMPT},
-            {"role": "user", "content": f"Active Objective:\n{task_instruction}\n\nExecute Cycle #{cycle}: Progress this objective, use tools as needed, delegate subtasks or verification to Qwen (ask_qwen), and document findings in PROJECT_LOG.md."}
+            {"role": "user", "content": f"Active Objective:\n{task_instruction}{email_prompt_snippet}\n\nExecute Cycle #{cycle}: Progress this objective, use installed CLIs and tools as needed, delegate subtasks or code reviews to Qwen (ask_qwen), offload heavy training/compute to Kaggle GPU, and document all findings in PROJECT_LOG.md."}
         ]
 
         result = run_agentic_cycle(messages)
 
         if result == "PAUSED_HUMAN_ACTION":
-            print("Conductor waiting 5 minutes for human action before re-evaluating...")
+            print("Conductor pausing active task; switching to parallel tasks after 5 minutes...")
             time.sleep(300)
             continue
 
         append_to_log(f"\n## Cycle #{cycle} - {time.ctime()}\n\n{result}\n\n---\n")
-        sync_git(f"Autonomous cycle #{cycle} update")
+        
+        # Post-attempt Git commit & push
+        sync_git(f"Post-attempt: Completed autonomous cycle #{cycle}")
 
         record_self_improvement(
             cycle_num=cycle,
             hypothesis=f"Cycle {cycle} objective: {task_instruction[:100]}",
-            outcome=result[:500],
+            outcome=result[:500] if result else "Cycle executed",
             critique="Self-evaluated cycle output",
             lesson=f"Cycle {cycle} complete. Adapting next iteration based on findings."
         )
