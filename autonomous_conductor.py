@@ -43,7 +43,8 @@ MANDATORY RULES:
 4. ORGANIZED STORAGE: Keep all work, code, datasets, and documentation neatly inside `/home/ubuntu/projects/earnmoney`.
 5. GIT HYGIENE: Write clean code and meaningful commit logs.
 6. SELF-IMPROVEMENT: At the end of every attempt, analyze what succeeded, what failed, and why. Formulate an improved hypothesis for the next cycle.
-7. TOOL CALL FORMAT:
+7. TOOL CALL FORMAT & CONCISE THINKING:
+Keep internal reasoning under 200 tokens. Always close </think> and immediately output your <tool_call> block to inspect files, write Python solvers, test solutions, or submit to Kaggle.
 <tool_call>
 {"name": "...", "arguments": {...}}
 </tool_call>"""
@@ -112,7 +113,7 @@ def sync_git(message):
     except Exception as e:
         print("[Git Sync Warning]:", e)
 
-def call_llm(messages, max_tokens=600):
+def call_llm(messages, max_tokens=1200):
     payload = {
         "session_id": "autonomous-conductor",
         "max_tokens": max_tokens,
