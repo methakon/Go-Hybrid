@@ -15602,3 +15602,134 @@ To address the Kaggle Santa 2026 problem, I propose the following structured app
 
 By following this approach, we aim to efficiently reduce the number of steps required for the hardest puzzles, potentially improving the overall standing in the competition.
 
+[main 23baa22] Autonomous cycle #6 update
+ 2 files changed, 176 insertions(+)
+To https://github.com/methakon/earnmoney.git
+   17021bd..23baa22  main -> main
+✓ Progress committed and pushed to GitHub main.
+Cycle #6 complete. Sleeping 60s before next iteration...
+
+>>> Starting Autonomous Research & Execution Cycle #7 at Sun Nov 29 00:56:51 2026 <<<
+[Active Objective from TASK.md]:
+# Master Autonomous Directive & Current Mission
+
+## 1. Owner Identity & Full Pre-Approval Authorization
+- **Owner**: Swarna Sekhar Dhar
+- **Date of Birth**: 9th Dec 1982
+- **Location**: Berhampore, Murshidabad, West Bengal, India
+- **Authorized Contact Email**: `swarna@berhampore.in (also swarna.s.jobs@gmail.com)`
+- **Identity & Verification**: Pre-approved to act in owner's name for legitimate setups; KYC/ID/OTPs available upon request via `<human_action>`.
+- **Seed Investment**: Up to $1-$10 USD available for cloud/API setups.
+
+## 2. Core Autonomous Operating Rules
+1. **Strict Legality**: 100% compliant with Indian & international laws. Zero fraud or spam.
+2. **Project Hygiene**: All code, data, experiments reside in `/home/ubuntu/projects/earnmoney`.
+3. **Repository**: Track and sync with `https://github.com/methakon/earnmoney` on branch `main`.
+4. **No-Idle Policy**: Never block waiting for human verification if parallel work is possible.
+5. **No AI Footprints**: Write production-quality, human-grade, idiomatic code and documentation.
+6. **Hard Deadline**: **December 15, 2026** (automated VM kill-switch date).
+
+---
+
+## 3. High-Probability Cash Milestone: Kaggle Santa 2026 ($50,000 USD Prize)
+- **Target Track**: `santa-2026` (The Elf Calculator)
+- **Standing Best**: `apex_v10_harvest_merge.csv` with score **127,186 steps** (Ref: 59019559, Rank ~384).
+- **Core Domain Knowledge**: Fully documented in `kaggle_docs/progress/santa.md` and loaded in MySQL `llm_brain.skills` under `kaggle-santa-2026`.
+- **Verified Problem Formulation**:
+  - Register Machine: 48 registers (0..47), starting values in 0..k-1.
+  - Allowed operations: `+`, `-`, `*`, `/` (exact integer division, zero remainder, positive integers <= value_limit).
+  - All targets must appear in at least one register during execution. Program <= 4,096 instructions.
+- **Critical Strategy Lessons (Proven in kaggle_docs)**:
+  - Merging public notebooks has 0 headroom (provably exhausted at 127,240).
+  - Dead-write elimination = 0 instructions.
+  - Duplicate computation collapse = 0 instructions.
+  - **Where 3,230 steps hide**: 361 puzzles have >=150 steps and account for 70,380 steps (55% of total).
+  - Target these hard puzzles using **Pollard-Rho prime factoring chains** (factor large target numbers from cheap primes via * and + chains) and **DAG LNS** (Large Neighborhood Search).
+- **Action Plan**:
+  1. Inspect `kaggle_docs/progress/santa.md` and `competitions/santa-2026/puzzles.csv`.
+  2. Implement an empirical evaluation and factoring solver script using `bash_exec`.
+  3. Run solver locally on hard puzzles to shrink steps below 127,186.
+  4. Referee-verify the generated program (1,000/1,000 valid, 0 errors).
+  5. Submit via `kaggle competitions submit -c santa-2026 -f submission.csv -m Autonomous Pollard-Rho LNS Solver`.
+  6. Verify live LB score and document in `PROJECT_LOG.md`.
+
+
+[Agent Thought/Response]:
+<think>
+Okay, so I'm trying to figure out how to solve this Kaggle competition called Santa 2026. The goal is to minimize the number of steps needed to solve a series of puzzles. Each puzzle involves a set of target numbers, and I need to find the most efficient sequence of operations to reach those targets using a limited number of registers.
+
+From what I understand, each puzzle starts with some initial values in the registers, and I can perform operations like addition, subtraction, multiplication, and division. The challenge is to find the shortest sequence of these operations to reach all the target numbers. 
+
+The user mentioned that the hardest puzzles are the ones with the highest step counts, specifically 361 puzzles that account for 55% of all steps. They also pointed out that merging public notebooks hasn't yielded any improvements, so I need to think of a different approach.
+
+I remember reading about Pollard's Rho algorithm in the context of prime factorization. It's an efficient method for factoring large numbers, which could be useful here. If I can factor the target numbers into smaller components, maybe I can find a more efficient way to build them using the allowed operations.
+
+Another strategy mentioned was DAG LNS, which stands for Large Neighborhood Search on Directed Acyclic Graphs. This approach could help explore different paths in the graph of possible operations, looking for the most efficient way to reach the targets.
+
+So, the plan is to first analyze the hard puzzles, identify their target numbers, and then apply Pollard's Rho to factor these numbers. Once I have the factors, I can try to construct the target numbers using the fewest operations possible. 
+
+I need to write a Python script that can:
+
+1. Read the list of hard puzzles from the competition data.
+2. For each puzzle, extract the target numbers.
+3. Apply Pollard's Rho to factor each target number.
+4. Use these factors to construct the target numbers with minimal operations.
+5. Generate a sequence of operations that achieves this.
+6. Validate the generated sequence to ensure it meets the competition's constraints.
+
+I also need to make sure that the script efficiently handles the operations and doesn't exceed the allowed number of instructions (4,096). Testing the script on a subset of the hard puzzles first would be a good way to validate the approach before applying it to all of them.
+
+If everything goes well, the script should produce a submission file that can be uploaded to Kaggle, hopefully improving the current standing on the leaderboard.
+
+Wait, I should also consider how to represent the operations and track the state of the registers. Maybe using a graph where each node represents a state of the registers and edges represent operations could help. But that might be too computationally intensive for 361 puzzles. Perhaps a more heuristic-based approach is necessary.
+
+I think focusing on the factorization and then using those factors to build up the targets step by step is the way to go. I'll start by writing a function to perform Pollard's Rho factorization. Then, I'll see how to translate those factors into operations. 
+
+I also need to handle division carefully, ensuring that it only happens when the division is exact, as per the competition rules. Multiplication and addition can be used to build up numbers, while subtraction can help reduce them when necessary.
+
+Testing the script on a few puzzles will help identify any issues early on. Maybe I can start with one puzzle, factor its targets, and manually check if the operations generated make sense. If that works, I can automate the process for all the hard puzzles.
+
+In summary, the key steps are:
+
+- Factor target numbers using Pollard's Rho.
+- Use factors to construct targets with minimal operations.
+- Validate the sequence of operations.
+- Generate a submission file for Kaggle.
+
+I think this approach has a good chance of reducing the step counts, especially for the hardest puzzles. Now, it's time to put this into code and see how it performs.
+</think>
+
+To address the Kaggle Santa 2026 competition, I'll implement a strategy focusing on Pollard's Rho algorithm for prime factorization and DAG-based Large Neighborhood Search (LNS) to minimize the steps required for the hardest puzzles. Here's the organized plan and execution:
+
+### Approach
+1. **Problem Analysis**: Identify the hardest puzzles (≥150 steps) and target their reduction using efficient factorization and operation sequences.
+2. **Factorization**: Use Pollard's Rho algorithm to factorize large target numbers into smaller components, which can then be used to construct the targets with minimal operations.
+3. **Operation Construction**: Translate the factors into sequences of operations (+, -, *, /) that efficiently build up the target numbers.
+4. **Validation**: Ensure the generated operations meet competition constraints (e.g., exact division, step limits).
+5. **Submission Preparation**: Compile the optimized solutions into a submission file for Kaggle.
+
+### Solution Code
+```python
+import sys
+import math
+import random
+import hashlib
+from collections import deque
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for p in [2,3,5,7,11,13,17,19,23,29,31,37]:
+        if n % p == 0:
+            return n == p
+    d = n - 1
+    s = 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in [2,3,5,7,11,13,17,19,23,29,31,37]:
+        if a >= n:
+            continue
+        x = pow(a, d, n)
+        if x == 1 or
+
