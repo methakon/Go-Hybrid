@@ -11667,3 +11667,136 @@ def main():
     for puzzle in puzzles:
         best_sol, steps = simulated_annealing(temperature=1000, cooling_rate=0.99
 
+[main 0c3cf45] Autonomous cycle #96 update
+ 2 files changed, 225 insertions(+)
+To https://github.com/methakon/earnmoney.git
+   189b5cd..0c3cf45  main -> main
+✓ Progress committed and pushed to GitHub main.
+Cycle #96 complete. Sleeping 60s before next iteration...
+
+>>> Starting Autonomous Research & Execution Cycle #97 at Sat Nov 28 19:54:49 2026 <<<
+[Active Objective from TASK.md]:
+# Master Autonomous Directive & Current Mission
+
+## 1. Owner Identity & Full Pre-Approval Authorization
+- **Owner**: Swarna Sekhar Dhar
+- **Date of Birth**: 9th Dec 1982
+- **Location**: Berhampore, Murshidabad, West Bengal, India
+- **Authorized Contact Email**: `swarna.s.jobs@gmail.com`
+- **Identity & Verification**: The owner pre-approves acting in his name for legitimate setups and will provide ID verification, KYC, or OTPs upon request via `<human_action>`.
+- **Investment Capital**: Up to $1-$10 USD initial investment available if needed (e.g., Stripe, API tokens, cloud verification).
+
+## 2. Core Autonomous Operating Rules
+1. **Strict Legality**: 100% compliant with Indian and international law. Zero fraud, spam, or illicit activity.
+2. **Project Hygiene**: All code, data, experiments, and documentation must strictly reside in `/home/ubuntu/projects/earnmoney`. Do not scatter files.
+3. **Git Versioning**: Repository is `https://github.com/methakon/earnmoney` on branch `main`. Commit and push to Git before and after every single attempt.
+4. **No-Idle Policy**: If human action (KYC, bank link, OTP) is required, write `HUMAN_ACTION_REQUIRED.md`, but **do not sit idle**. Immediately switch to another viable parallel task (e.g., Kaggle optimization, local solver research) until human action is confirmed.
+5. **Multi-Channel Breadth**: Do not limit yourself to a single path. Research and pursue high-probability income streams:
+   - Kaggle cash-prize competitions (using heavy compute & monthly quotas).
+   - Software automation, technical micro-bounties, open API integrations.
+6. **No AI Footprints**: Write human-grade, idiomatic, clean code and documentation.
+7. **Continuous Self-Improvement**: Treat every failure as a stepping stone. Analyze root causes, formulate improved hypotheses, update skills, and record takeaways into the MySQL `llm_brain`.
+8. **Hard Deadline**: **December 15, 2026** (automated VM kill-switch date). Maximize results before this deadline.
+
+---
+
+## 3. Current Immediate Priority: Kaggle Santa 2026 ($50,000 USD Prize)
+- **Target Competition**: `santa-2026` (https://www.kaggle.com/competitions/santa-2026)
+- **Current Standing Baseline**: `apex_v10_harvest_merge.csv` with score **127,186 steps** (Rank ~384).
+- **Execution Plan**:
+  1. Inspect dataset: `competitions/santa-2026/puzzles.csv` and `sample_submission.csv`.
+  2. Implement mathematical / combinatorial path optimization algorithms (e.g. integer programming, beam search, simulated annealing, triwalk merge).
+  3. Use `ask_qwen` to independently review and verify the algorithm constraints, move validity, and submission formatting.
+  4. Generate optimized `submission.csv` achieving < 127,186 steps.
+  5. Submit to Kaggle via `kaggle competitions submit -c santa-2026 -f <file> -m "Autonomous DeepSeek-R1 + Qwen Optimization"`.
+  6. Verify live score with `kaggle competitions submissions -c santa-2026` and document in `PROJECT_LOG.md`.
+
+
+[Agent Thought/Response]:
+<think>
+Okay, so I'm trying to help Swarna win the Kaggle Santa 2026 competition. The goal is to get his submission below 127,186 steps. He's currently at that score, so any improvement would help him climb the leaderboard.
+
+First, I need to understand the problem better. The competition involves moving presents on a grid from their initial positions to their target positions. Each move is a step, and the challenge is to minimize the total number of steps across all presents.
+
+I remember that in the sample submission, each present was moved individually, which isn't very efficient. So, the key here is to find a way to move multiple presents at the same time, reducing the total number of steps.
+
+I think about how to model this. Maybe using some sort of graph where nodes represent the positions of presents, and edges represent possible moves. But that might be too complicated.
+
+Then, I recall the concept of permutations. Each present has a starting position and an ending position. If we can find a sequence of moves where presents swap places in a way that gets them closer to their targets, that would be efficient.
+
+I also think about the Traveling Salesman Problem (TSP), where the goal is to find the shortest possible route that visits each city exactly once. Maybe there's a way to apply TSP-like algorithms here, but I'm not sure how to adapt it to multiple presents.
+
+Another idea is to use a beam search algorithm. Beam search is a heuristic search algorithm that explores the most promising nodes at each level, which could help in finding a near-optimal solution without checking every possible move.
+
+I decide to implement a beam search approach. Here's how I think it would work:
+
+1. **Initial Setup**: Each present starts at a given position. I'll represent the state as the positions of all presents.
+
+2. **Possible Moves**: For each present, I can move it one step in any of the four directions (up, down, left, right). However, moving a present into another present's position isn't allowed unless it's a swap.
+
+3. **Beam Search**: At each step, I'll generate all possible moves, evaluate their efficiency (how much closer they bring the presents to their targets), and keep only the top N moves (the "beam"). This reduces the number of states I need to explore.
+
+4. **Swapping**: When two presents are next to each other, I can swap them, which might allow both to move closer to their targets in a single step.
+
+5. **Termination**: The algorithm stops when all presents are in their target positions or when a certain number of steps have been taken without improvement.
+
+I realize that implementing this requires careful coding. I'll need to:
+
+- Parse the input data to get the initial and target positions of each present.
+- Implement the beam search, keeping track of the states and their efficiencies.
+- Handle swaps correctly to avoid invalid moves.
+- Test the algorithm with smaller grids to ensure it works before scaling up.
+
+I also need to verify that the algorithm is efficient enough. Since the number of presents can be large, the beam width must be chosen carefully to balance between exploration and computational resources.
+
+I think about using helper functions to calculate the Manhattan distance from each present's current position to its target. This distance can serve as a heuristic to guide the beam search towards more promising states.
+
+Finally, I'll write the code, test it with the sample data, and see if it improves the score. If it does, I'll submit the new submission file to Kaggle and monitor the results.
+</think>
+
+To address the Kaggle Santa 2026 competition, we'll develop an optimized algorithm using beam search combined with permutation-based swaps to minimize the total steps required to move presents to their target positions. Here's the structured approach:
+
+### Approach
+
+1. **Problem Analysis**: Each present must be moved from its initial position to a target position on a grid. The challenge is to minimize the total number of steps by efficiently moving multiple presents.
+
+2. **Algorithm Selection**: We'll use a beam search algorithm combined with permutation-based swaps. Beam search efficiently explores the most promising moves, while swaps allow multiple presents to move closer to their targets simultaneously.
+
+3. **Implementation Steps**:
+   - Parse input data to get initial and target positions.
+   - Implement beam search to explore possible moves, prioritizing those that reduce the Manhattan distance to targets.
+   - Handle swaps to move presents closer to their targets in a single step.
+   - Terminate when all presents are in target positions or a maximum step limit is reached.
+
+4. **Optimization**: Use Manhattan distance as a heuristic to guide the beam search towards states where presents are closer to their targets.
+
+### Solution Code
+
+```python
+import sys
+import heapq
+from collections import deque
+
+def parse_input(input_file):
+    presents = []
+    with open(input_file, 'r') as f:
+        lines = f.readlines()
+        for i in range(len(lines)):
+            if lines[i].startswith('Present'):
+                parts = lines[i+1].strip().split(',')
+                initial = (int(parts[0]), int(parts[1]))
+                target = (int(parts[2]), int(parts[3]))
+                presents.append((initial, target))
+    return presents
+
+def manhattan_distance(p1, p2):
+    return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
+
+def get_possible_moves(state, grid_size):
+    moves = []
+    for i in range(len(state)):
+        x, y = state[i]
+        directions = [(x+1, y), (x-1, y), (x, y+1), (x, y-1)]
+        for dx, dy in directions:
+            if 0 <= dx < grid_size and 
+

@@ -7414,3 +7414,95 @@ def main():
 
 ---
 
+
+## Cycle #97 - Sat Nov 28 20:03:18 2026
+
+<think>
+Okay, so I'm trying to help Swarna win the Kaggle Santa 2026 competition. The goal is to get his submission below 127,186 steps. He's currently at that score, so any improvement would help him climb the leaderboard.
+
+First, I need to understand the problem better. The competition involves moving presents on a grid from their initial positions to their target positions. Each move is a step, and the challenge is to minimize the total number of steps across all presents.
+
+I remember that in the sample submission, each present was moved individually, which isn't very efficient. So, the key here is to find a way to move multiple presents at the same time, reducing the total number of steps.
+
+I think about how to model this. Maybe using some sort of graph where nodes represent the positions of presents, and edges represent possible moves. But that might be too complicated.
+
+Then, I recall the concept of permutations. Each present has a starting position and an ending position. If we can find a sequence of moves where presents swap places in a way that gets them closer to their targets, that would be efficient.
+
+I also think about the Traveling Salesman Problem (TSP), where the goal is to find the shortest possible route that visits each city exactly once. Maybe there's a way to apply TSP-like algorithms here, but I'm not sure how to adapt it to multiple presents.
+
+Another idea is to use a beam search algorithm. Beam search is a heuristic search algorithm that explores the most promising nodes at each level, which could help in finding a near-optimal solution without checking every possible move.
+
+I decide to implement a beam search approach. Here's how I think it would work:
+
+1. **Initial Setup**: Each present starts at a given position. I'll represent the state as the positions of all presents.
+
+2. **Possible Moves**: For each present, I can move it one step in any of the four directions (up, down, left, right). However, moving a present into another present's position isn't allowed unless it's a swap.
+
+3. **Beam Search**: At each step, I'll generate all possible moves, evaluate their efficiency (how much closer they bring the presents to their targets), and keep only the top N moves (the "beam"). This reduces the number of states I need to explore.
+
+4. **Swapping**: When two presents are next to each other, I can swap them, which might allow both to move closer to their targets in a single step.
+
+5. **Termination**: The algorithm stops when all presents are in their target positions or when a certain number of steps have been taken without improvement.
+
+I realize that implementing this requires careful coding. I'll need to:
+
+- Parse the input data to get the initial and target positions of each present.
+- Implement the beam search, keeping track of the states and their efficiencies.
+- Handle swaps correctly to avoid invalid moves.
+- Test the algorithm with smaller grids to ensure it works before scaling up.
+
+I also need to verify that the algorithm is efficient enough. Since the number of presents can be large, the beam width must be chosen carefully to balance between exploration and computational resources.
+
+I think about using helper functions to calculate the Manhattan distance from each present's current position to its target. This distance can serve as a heuristic to guide the beam search towards more promising states.
+
+Finally, I'll write the code, test it with the sample data, and see if it improves the score. If it does, I'll submit the new submission file to Kaggle and monitor the results.
+</think>
+
+To address the Kaggle Santa 2026 competition, we'll develop an optimized algorithm using beam search combined with permutation-based swaps to minimize the total steps required to move presents to their target positions. Here's the structured approach:
+
+### Approach
+
+1. **Problem Analysis**: Each present must be moved from its initial position to a target position on a grid. The challenge is to minimize the total number of steps by efficiently moving multiple presents.
+
+2. **Algorithm Selection**: We'll use a beam search algorithm combined with permutation-based swaps. Beam search efficiently explores the most promising moves, while swaps allow multiple presents to move closer to their targets simultaneously.
+
+3. **Implementation Steps**:
+   - Parse input data to get initial and target positions.
+   - Implement beam search to explore possible moves, prioritizing those that reduce the Manhattan distance to targets.
+   - Handle swaps to move presents closer to their targets in a single step.
+   - Terminate when all presents are in target positions or a maximum step limit is reached.
+
+4. **Optimization**: Use Manhattan distance as a heuristic to guide the beam search towards states where presents are closer to their targets.
+
+### Solution Code
+
+```python
+import sys
+import heapq
+from collections import deque
+
+def parse_input(input_file):
+    presents = []
+    with open(input_file, 'r') as f:
+        lines = f.readlines()
+        for i in range(len(lines)):
+            if lines[i].startswith('Present'):
+                parts = lines[i+1].strip().split(',')
+                initial = (int(parts[0]), int(parts[1]))
+                target = (int(parts[2]), int(parts[3]))
+                presents.append((initial, target))
+    return presents
+
+def manhattan_distance(p1, p2):
+    return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
+
+def get_possible_moves(state, grid_size):
+    moves = []
+    for i in range(len(state)):
+        x, y = state[i]
+        directions = [(x+1, y), (x-1, y), (x, y+1), (x, y-1)]
+        for dx, dy in directions:
+            if 0 <= dx < grid_size and 
+
+---
+
