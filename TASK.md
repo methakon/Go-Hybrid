@@ -4,7 +4,7 @@
 - **Owner**: Swarna Sekhar Dhar
 - **Date of Birth**: 9th Dec 1982
 - **Location**: Berhampore, Murshidabad, West Bengal, India
-- **Authorized Contact Email**: `swarna.s.jobs@gmail.com`
+- **Authorized Contact Email**: `swarna@berhampore.in (also swarna.s.jobs@gmail.com)`
 - **Identity & Verification**: Pre-approved to act in owner's name for legitimate setups; KYC/ID/OTPs available upon request via `<human_action>`.
 - **Seed Investment**: Up to $1-$10 USD available for cloud/API setups.
 
