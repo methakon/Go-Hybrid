@@ -89,14 +89,36 @@ Tool syntax: <tool_call>{"name":"tool_name","arguments":{}}</tool_call>
 Use exactly one tool call per step. Do not write long essays."""
 
 
+GUIDANCE_FILE = os.path.join(BASE_DIR, "TELEGRAM_GUIDANCE.md")
+GUIDANCE_ARCHIVE = os.path.join(BASE_DIR, "TELEGRAM_GUIDANCE_ARCHIVE.md")
+
 def load_task() -> str:
+    base_task = ""
     for path in (TASK_FILE, PUBLIC_TASK_FILE):
         if os.path.isfile(path):
             with open(path, encoding="utf-8") as fh:
                 text = fh.read().strip()
             if text:
-                return text
-    return "Identify one legal, reversible earning opportunity and document the next non-financial action."
+                base_task = text
+                break
+    if not base_task:
+        base_task = "Identify one legal, reversible earning opportunity and document the next non-financial action."
+
+    # Check for live owner guidance from Telegram
+    if os.path.isfile(GUIDANCE_FILE):
+        try:
+            with open(GUIDANCE_FILE, "r", encoding="utf-8") as fh:
+                guidance = fh.read().strip()
+            if guidance:
+                log(f"[Telegram Steering Activated]: Ingesting live guidance...")
+                with open(GUIDANCE_ARCHIVE, "a", encoding="utf-8") as afh:
+                    afh.write(f"\n{guidance}\n")
+                os.remove(GUIDANCE_FILE)
+                return f"{base_task}\n\n[PRIORITY REAL-TIME GUIDANCE FROM OWNER VIA TELEGRAM]:\n{guidance}\nIncorporate this guidance into your immediate cycle decisions!"
+        except Exception as e:
+            log(f"Error loading Telegram guidance: {e}")
+
+    return base_task
 
 
 def call_qwen(messages, max_tokens=700) -> str:
