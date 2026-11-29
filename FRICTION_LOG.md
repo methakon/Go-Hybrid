@@ -12,3 +12,4 @@ This log records every friction point, obstacle, rate limit, authentication barr
 | 29-11-2026 04:08:23 IST |  |  |  |  |
 | 29-11-2026 04:28:18 IST | conductor tool | Extra data: line 3 column 1 (char 94) | tool execution exception | continue safely |
 | 29-11-2026 04:41:38 IST | Translation & Model Proxy Routing | Qwen slot blockage caused 60s translation timeouts | Delegated non-English translation and complex reasoning to Kaggle Model Proxy (Gemini 3 Flash / Claude 5) | RESOLVED: Fast <2s response without locking local llama.cpp single-thread slot |
+| 29-11-2026 05:25:02 IST | conductor | timed out | cycle exception | retry after backoff |
