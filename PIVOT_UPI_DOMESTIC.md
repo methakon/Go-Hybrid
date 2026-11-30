@@ -1,3 +1,9 @@
+> **SUPERSEDED 2026-12-01.** The premise of this file — that PayPal could not
+> receive money — was wrong. The Orders v2 API rejects this merchant, but the
+> legacy Express Checkout API works (HTTP 201). See `PAYPAL_VERDICT.md`.
+> The domestic UPI plan below is still valid and remains the primary rail;
+> only the claim that international payment is impossible was incorrect.
+
 # Pivot 2026-12-01 — PayPal blocked, UPI domestic is the only live rail
 
 ## Verified finding (live API call, not assumption)
