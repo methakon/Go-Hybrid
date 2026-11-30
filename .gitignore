@@ -10,3 +10,5 @@ work/*/data/
 competitions/*/*.zip
 *.bak-*
 __pycache__/
+work/bounties/
+radar_last.json
