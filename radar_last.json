@@ -1,0 +1,112 @@
+{
+ "ran_at": "2026-11-30T19:05:55+00:00",
+ "superteam_total": 10,
+ "opire_total": 3,
+ "algora_claims_total": 381,
+ "status": {
+  "superteam": "ok",
+  "opire": "ok",
+  "algora": "ok"
+ },
+ "actionable": [
+  {
+   "source": "superteam",
+   "id": "kriptok-creator-challenge-01",
+   "title": "Create Content About KriptoK \u00b7 200 USDC Creator Challenge",
+   "deadline": "2026-12-02",
+   "amount": 200,
+   "url": "https://earn.superteam.fun/listing/kriptok-creator-challenge-01",
+   "days_left": 1
+  },
+  {
+   "source": "superteam",
+   "id": "the-pumpcat-ticket-hunt",
+   "title": "The PumpCat Ticket Hunt",
+   "deadline": "2026-12-04",
+   "amount": 80,
+   "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt",
+   "days_left": 3
+  },
+  {
+   "source": "superteam",
+   "id": "create-and-earn-explore-tokenpockets-transfer-features",
+   "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
+   "deadline": "2026-12-07",
+   "amount": 500,
+   "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features",
+   "days_left": 6
+  },
+  {
+   "source": "superteam",
+   "id": "publish-capsgame-review-for-solana-audience-video-or-x-thread",
+   "title": "Publish CapsGame Review for Solana Audience (Video or X Thread)",
+   "deadline": "2026-12-07",
+   "amount": 500,
+   "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
+   "days_left": 6
+  },
+  {
+   "source": "superteam",
+   "id": "the-raenest-global-bounty-writing-video-and-animation",
+   "title": "The Raenest Global Bounty - Writing, Video & Animation Bounty",
+   "deadline": "2026-12-13",
+   "amount": 13000,
+   "url": "https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation",
+   "days_left": 12
+  },
+  {
+   "source": "superteam",
+   "id": "create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
+   "title": "Create an Engaging X Thread Introducing Anna AI Messenger",
+   "deadline": "2026-12-14",
+   "amount": 250,
+   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
+   "days_left": 13
+  },
+  {
+   "source": "superteam",
+   "id": "build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
+   "title": "Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards",
+   "deadline": "2026-12-24",
+   "amount": 500,
+   "url": "https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
+   "days_left": 23
+  },
+  {
+   "source": "superteam",
+   "id": "multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
+   "title": "MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share",
+   "deadline": "2027-01-11",
+   "amount": 5000,
+   "url": "https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
+   "days_left": 41
+  },
+  {
+   "source": "opire",
+   "id": "01KSXXX60RR76RSSXZXD0F4AGF",
+   "title": "c1work",
+   "deadline": "",
+   "amount": 100.0,
+   "url": "https://github.com/rodrigompy/bugb/issues/1",
+   "days_left": null
+  },
+  {
+   "source": "opire",
+   "id": "01J42C08V4J78ZAWH8JH2RQS8G",
+   "title": "research implementation for Windows",
+   "deadline": "",
+   "amount": 42.0,
+   "url": "https://github.com/radumarias/rencfs/issues/3",
+   "days_left": null
+  },
+  {
+   "source": "opire",
+   "id": "01HW8CK374Y67WDDZG22BYVZQ4",
+   "title": "500 Server Error - Auto Solve hcapcha",
+   "deadline": "",
+   "amount": 20.0,
+   "url": "https://github.com/flowese/UdioWrapper/issues/7",
+   "days_left": null
+  }
+ ]
+}
