@@ -12,3 +12,6 @@ competitions/*/*.zip
 __pycache__/
 work/bounties/
 radar_last.json
+
+# mission brief contains live payment credentials - never commit
+addonprompt.txt
