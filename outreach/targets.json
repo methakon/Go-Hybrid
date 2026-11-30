@@ -1,0 +1,11 @@
+[
+ {"name": "team", "company": "QalbIT Infotech", "email": "business@qalbit.com",
+  "what": "dedicated development pods and existing-app rescue",
+  "why": "Their page explicitly offers 'a developer to your own team' and 'take over or modernise an existing app' - SSE-fit is exactly their product line. Ahmedabad, Gujarat."},
+ {"name": "team", "company": "Samantha Technologies", "email": "ashok@samanthatechnologies.com",
+  "what": "dedicated and part-time Laravel / Node engineers",
+  "why": "Advertises 'dedicated or part-time, Indian cost, documented work, NDA and code ownership' and a 2-4 hour reply promise. Coimbatore, Tamil Nadu."},
+ {"name": "team", "company": "buildbyravirai", "email": "support@buildbyravirai.com",
+  "what": "fixed-scope Laravel builds and a paid developer pool",
+  "why": "States 'flat quote and a delivery date within 24 hours' and multi-tenant SaaS billing work - matches the payment-gateway specialty directly. Noida."}
+]
