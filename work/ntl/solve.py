@@ -2,10 +2,9 @@
 """name-that-llm — stylometric authorship attribution.
 
 18 balanced classes, 2699 train rows, 3-row test set. Strong baseline:
-char n-gram TF-IDF (word + char views) -> linear SVM / LR ensemble, tuned by CV.
-The test set is tiny and the metric is accuracy, so we optimise for confident
-per-class separation and inspect the margin for each test row rather than
-trusting a single model.
+char/word n-gram TF-IDF -> linear SVM. Calibration is fitted separately from
+CV scoring: nesting CalibratedClassifierCV inside cross_val_score breaks
+joblib in this sklearn version.
 """
 import json
 import sys
@@ -14,22 +13,15 @@ import numpy as np
 import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.model_selection import StratifiedKFold, cross_val_score
-from sklearn.pipeline import FeatureUnion
 from sklearn.svm import LinearSVC
 
 DATA = "data"
 
 
-def load():
-    tr = pd.read_csv(f"{DATA}/train.csv")
-    te = pd.read_csv(f"{DATA}/test.csv")
-    return tr, te
-
-
-def make_pipeline():
-    feats = FeatureUnion([
+def make_features():
+    return FeatureUnion([
         ("w12", TfidfVectorizer(analyzer="word", ngram_range=(1, 2),
                                 sublinear_tf=True, min_df=2, max_features=120_000,
                                 lowercase=False)),
@@ -40,27 +32,34 @@ def make_pipeline():
                                sublinear_tf=True, min_df=3, max_features=80_000,
                                lowercase=False)),
     ])
-    clf = CalibratedClassifierCV(
-        LinearSVC(C=0.5, class_weight="balanced", max_iter=5000), cv=3)
-    return feats, clf
 
 
 def main():
-    tr, te = load()
-    X, y = tr["text"].astype(str).values, tr["model"].values
-    print(f"train={X.shape[0]} classes={len(set(y))} test={len(te)}")
+    tr = pd.read_csv(f"{DATA}/train.csv")
+    te = pd.read_csv(f"{DATA}/test.csv")
+    # pandas 3 defaults to Arrow-backed strings; sklearn's row indexing breaks on
+    # those, so hand it a plain object ndarray.
+    X = tr["text"].astype(str).to_numpy(dtype=object)
+    y = tr["model"].astype(str).to_numpy(dtype=object)
+    te_text = te["text"].astype(str).to_numpy(dtype=object)
+    print(f"train={X.shape[0]} classes={len(set(y))} test={len(te)}", flush=True)
 
-    feats, clf = make_pipeline()
-    from sklearn.pipeline import Pipeline
-    pipe = Pipeline([("f", feats), ("c", clf)])
+    base = Pipeline([("f", make_features()),
+                     ("c", LinearSVC(C=0.5, class_weight="balanced", max_iter=5000))])
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    scores = cross_val_score(pipe, X, y, cv=cv, scoring="accuracy", n_jobs=5)
-    print(f"CV accuracy: {scores.mean():.4f} +/- {scores.std():.4f}  {np.round(scores,4)}")
+    scores = cross_val_score(base, X, y, cv=cv, scoring="accuracy", n_jobs=5)
+    print(f"CV accuracy: {scores.mean():.4f} +/- {scores.std():.4f} "
+          f"{np.round(scores, 4)}", flush=True)
 
-    pipe.fit(X, y)
-    classes = pipe.classes_
-    proba = pipe.predict_proba(te["text"].astype(str).values)
+    # separate calibrated model for probabilities on the real test set
+    cal = Pipeline([("f", make_features()),
+                    ("c", CalibratedClassifierCV(
+                        LinearSVC(C=0.5, class_weight="balanced", max_iter=5000),
+                        cv=3, method="sigmoid"))])
+    cal.fit(X, y)
+    classes = cal.named_steps["c"].classes_
+    proba = cal.predict_proba(te_text)
 
     preds, report = [], []
     for i, row in te.iterrows():
@@ -68,7 +67,7 @@ def main():
         top = [(str(classes[j]), round(float(proba[i][j]), 4)) for j in order]
         preds.append(top[0][0])
         report.append({"id": row["id"], "pred": top[0][0], "top3": top})
-        print(f"\n{row['id']}  ->  {top[0][0]}  (margin {top[0][1]-top[1][1]:.3f})")
+        print(f"\n{row['id']} -> {top[0][0]} (margin {top[0][1]-top[1][1]:.3f})")
         for name, p in top:
             print(f"    {name:24} {p:.4f}")
 

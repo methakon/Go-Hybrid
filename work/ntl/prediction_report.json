@@ -1,0 +1,56 @@
+[
+ {
+  "id": "00353fb1c541",
+  "pred": "gemini-3.6-flash",
+  "top3": [
+   [
+    "gemini-3.6-flash",
+    0.084
+   ],
+   [
+    "gpt-5.6-terra",
+    0.0827
+   ],
+   [
+    "claude-opus-4-6",
+    0.0717
+   ]
+  ]
+ },
+ {
+  "id": "005f5a9a6139",
+  "pred": "gpt-5.6-sol",
+  "top3": [
+   [
+    "gpt-5.6-sol",
+    0.0906
+   ],
+   [
+    "gpt-5.5",
+    0.0867
+   ],
+   [
+    "gpt-5.6-terra",
+    0.086
+   ]
+  ]
+ },
+ {
+  "id": "0062a53d5487",
+  "pred": "gemini-3.7-flash",
+  "top3": [
+   [
+    "gemini-3.7-flash",
+    0.2202
+   ],
+   [
+    "gemini-3.1-pro-preview",
+    0.1111
+   ],
+   [
+    "gemini-3.6-flash",
+    0.0962
+   ]
+  ]
+ }
+]
