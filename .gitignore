@@ -4,3 +4,9 @@ TASK.private.md
 *.pyc
 __pycache__/
 agent.log
+
+# large competition datasets (re-downloadable; keeps repo small)
+work/*/data/
+competitions/*/*.zip
+*.bak-*
+__pycache__/

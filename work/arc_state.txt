@@ -1,0 +1,32 @@
+=== OUR SUBMISSIONS ===
+     ref  fileName         date                        description                                                                                     status                     publicScore  privateScore  
+--------  ---------------  --------------------------  ----------------------------------------------------------------------------------------------  -------------------------  -----------  ------------  
+57918490  submission.json  2026-11-02 18:54:09.053000  v11 Unified: Confidence-Split Selection + Ratio-Consistent Geometric Fallbacks                  SubmissionStatus.COMPLETE  25.28                      
+57873438  submission.json  2026-11-01 13:43:20.307000  Bucket-A: full-queue coverage + time-aware scheduling + no-[[0]] fallback + pass@2 dedup (v10)  SubmissionStatus.COMPLETE  26.53                      
+57826320  submission.json  2026-10-31 04:27:31.277000  Qwen3-4B TTFT + Turbo DFS full 8.5h multi-GPU rerun across all 120 tasks                        SubmissionStatus.COMPLETE  26.11                      
+57795073  submission.json  2026-10-30 06:12:21.483000  Qwen3-4B test-time fine-tuning + Turbo DFS multi-GPU                                            SubmissionStatus.COMPLETE  0.83                       
+57780361  submission.json  2026-10-29 18:58:54.630000  DSL program synthesis and color permutation hypotheses                                          SubmissionStatus.COMPLETE  0.00                       
+56752486  submission.json  2026-10-01 14:02:51.497000  baseline: dominant-colour fill, correct shapes                                                  SubmissionStatus.COMPLETE  0.00                       
+
+=== FILES ===
+usage: kaggle [-h] [-v] [-W] [--debug]
+              {competitions,c,datasets,d,kernels,k,models,m,files,forums,f,benchmarks,b,config,auth,quota,search}
+              ...
+kaggle: error: unrecognized arguments: -l
+
+=== OUR KERNELS ===
+ref                                                                  title                                               author              lastRunTime                 totalVotes  
+-------------------------------------------------------------------  --------------------------------------------------  ------------------  --------------------------  ----------  
+swarnasekhardhar/name-that-llm-apex-v30-sota-0731-trihead-closecall  name-that-llm-apex-v30-sota-0731-trihead-closecall  SWARNA SEKHAR DHAR  2026-11-28 18:28:32.257000           0  
+swarnasekhardhar/gga-apex-v5-fastsweep-coach                         gga-apex-v5-fastsweep-coach                         SWARNA SEKHAR DHAR  2026-11-27 19:00:15.797000           0  
+swarnasekhardhar/smart-buildings-apex-v13                            smart-buildings-apex-v13                            SWARNA SEKHAR DHAR  2026-11-27 14:27:41.417000           0  
+swarnasekhardhar/name-that-llm-apex-v29-sota-0730-glm-ramp           name-that-llm-apex-v29-sota-0730-glm-ramp           SWARNA SEKHAR DHAR  2026-11-27 13:59:13.347000           0  
+swarnasekhardhar/s6e11-github-import-sota-consensus-apex-core        S6E11 GitHub Import: SOTA Consensus + Apex Core     SWARNA SEKHAR DHAR  2026-11-26 19:03:35.777000           2  
+swarnasekhardhar/s6e11-apex-v69-sota-consensus-apex-core-toolkit     S6E11 Apex v69: SOTA Consensus + Apex Core Toolkit  SWARNA SEKHAR DHAR  2026-11-26 18:49:13.837000           1  
+swarnasekhardhar/casmi-spectral-tools                                casmi-spectral-tools                                SWARNA SEKHAR DHAR  2026-11-26 18:42:21.253000           1  
+swarnasekhardhar/kaggle-apex-core                                    kaggle-apex-core                                    SWARNA SEKHAR DHAR  2026-11-26 18:42:17.867000           1  
+swarnasekhardhar/smart-buildings-apex-v12                            smart-buildings-apex-v12                            SWARNA SEKHAR DHAR  2026-11-26 21:34:51.873000           0  
+swarnasekhardhar/enveda-casmi26-apex-v22-adduct-gated-vnps           enveda-casmi26-apex-v22-adduct-gated-vnps           SWARNA SEKHAR DHAR  2026-11-26 18:15:06.980000           0  
+swarnasekhardhar/gga-apex-v4-qwenfn-solvers                          gga-apex-v4-qwenfn-solvers                          SWARNA SEKHAR DHAR  2026-11-26 18:07:35.867000           0  
+swarnasekhardhar/name-that-llm-apex-v28-sota-0727-pb115-hybrid       Name That LLM Apex v28 SOTA 0727 PB115 Hybrid       SWARNA SEKHAR DHAR  2026-11-26 17:54:37.133000           0  
+swarnasekhardhar/gemma-4-agent-apex-v5-repo-tools-sota               Gemma 4 Agent Apex v5 Repo Tools SOTA               SWARNA SEKHAR DHAR  2026-11-26 20:36:47.717000           0  

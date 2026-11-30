@@ -1,0 +1,25 @@
+=== PWD: /home/ubuntu/projects/earnmoney/work ===
+=== Sun Nov 29 06:25:49 PM IST 2026 ===
+Python 3.12.3
+--- kaggle.json ---
+-rw------- 1 ubuntu ubuntu 129 Nov 14 10:53 /home/ubuntu/.kaggle/kaggle.json
+--- python kaggle lib ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'kaggle'
+--- comps by prize ---
+ref                                                                            deadline             category         reward  teamCount  userHasEntered  userRank  
+-----------------------------------------------------------------------------  -------------------  --------  -------------  ---------  --------------  --------  
+https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-3  2026-04-15 23:59:00  Featured  2,207,152 Usd       4138           False         0  
+https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2  2025-04-01 23:59:00  Featured  2,117,152 Usd       2212           False         0  
+https://www.kaggle.com/competitions/passenger-screening-algorithm-challenge    2017-12-15 23:59:00  Featured  1,500,000 Usd        518           False         0  
+https://www.kaggle.com/competitions/konwinski-prize                            2025-07-23 23:59:00  Featured  1,225,000 Usd        617           False         0  
+https://www.kaggle.com/competitions/zillow-prize-1                             2018-01-10 15:59:00  Featured  1,200,000 Usd       3770           False         0  
+https://www.kaggle.com/competitions/arc-prize-2024                             2024-11-10 23:59:00  Featured  1,100,000 Usd       1427           False         0  
+https://www.kaggle.com/competitions/ai-mathematical-olympiad-prize             2024-06-27 23:59:00  Featured  1,048,576 Usd       1161           False         0  
+https://www.kaggle.com/competitions/data-science-bowl-2017                     2017-04-12 23:59:00  Featured  1,000,000 Usd       1972           False         0  
+https://www.kaggle.com/competitions/deepfake-detection-challenge               2020-04-23 22:17:00  Featured  1,000,000 Usd       2265           False         0  
+https://www.kaggle.com/competitions/vesuvius-challenge-ink-detection           2023-06-14 23:59:00  Featured  1,000,000 Usd       1249           False         0  
+https://www.kaggle.com/competitions/arc-prize-2025                             2025-11-03 23:59:00  Featured  1,000,000 Usd       1455           False         0  
+https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3                   2026-11-02 23:59:00  Featured    850,000 Usd       4923            True         0  
+https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2                   2026-11-02 23:59:00  Featured    700,000 Usd       3543            True      2254  
