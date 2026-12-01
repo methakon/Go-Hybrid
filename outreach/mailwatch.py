@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Mailbox watchdog — prints NEW inbound mail since last tick, nothing otherwise.
+"""Mailbox monitor — prints the highest-seen mailbox UID, one stable line.
 
-Deterministic across ticks: persists the highest-seen UID in a state file and
-prints only messages with UID > last-seen. First run establishes the baseline
-and prints one line, so the scheduler's first tick is not "silent".
+Used as a cron *monitor* (change-detector), not a reporter. Output is exactly
+`MAX_UID <n>` every tick, so unchanged mail = identical bytes = the agent is
+suppressed. When new mail arrives the UID rises, the line changes, and the agent
+wakes with the diff. The agent then reads full bodies itself via mail_client.
 
 Reads the same mailbox as mail_client (swarna@berhampore.in) where owner
 instructions and agency replies both land. No secrets in output.
@@ -14,8 +15,6 @@ import ssl
 import imaplib
 
 _HOME = os.environ.get("HOME") or os.path.expanduser("~")
-
-STATE = os.path.join(_HOME, ".hermes/cache/mailwatch_uid")
 
 ENV = {}
 with open(os.path.join(_HOME, ".email.env")) as f:
@@ -33,15 +32,8 @@ PASS = ENV.get("MAIL_PASS", "")
 
 def main():
     if not USER or not PASS:
-        print("mailwatch: MAIL_USER/PASS not configured")
+        print("MAILWATCH_ERR no credentials")
         return 1
-
-    last_uid = 0
-    if os.path.exists(STATE):
-        try:
-            last_uid = int(open(STATE).read().strip())
-        except ValueError:
-            last_uid = 0
 
     try:
         ctx = ssl.create_default_context()
@@ -50,41 +42,15 @@ def main():
             m.select("INBOX")
             res, data = m.uid("search", None, "ALL")
             if res != "OK":
-                print("mailwatch: SEARCH failed")
+                print("MAILWATCH_ERR SEARCH failed")
                 return 1
             uids = [int(x) for x in data[0].split()] if data[0] else []
     except Exception as e:
-        print("mailwatch: IMAP error:", e)
+        print("MAILWATCH_ERR", e)
         return 1
 
-    if not uids:
-        return 0
-
-    max_uid = max(uids)
-    new = [u for u in uids if u > last_uid]
-    if not new:
-        return 0
-
-    # persist before printing so a crash never re-reports
-    with open(STATE, "w") as f:
-        f.write(str(max_uid))
-
-    if last_uid == 0:
-        # first run: establish baseline silently
-        return 0
-
-    print(f"NEW_MAIL {len(new)} message(s), UID > {last_uid}")
-    ctx = ssl.create_default_context()
-    with imaplib.IMAP4_SSL(HOST, PORT, ssl_context=ctx, timeout=20) as m:
-        m.login(USER, PASS)
-        m.select("INBOX")
-        for u in sorted(new)[-10:]:
-            r, d = m.uid("fetch", str(u), "(RFC822.HEADER)")
-            if r == "OK" and d[0]:
-                raw = d[0][1]
-                import email
-                msg = email.message_from_bytes(raw)
-                print(f"  - UID {u} | {msg.get('From','?')} | {msg.get('Subject','(no subject)')}")
+    # stable single line: max uid (0 if empty)
+    print(f"MAX_UID {max(uids) if uids else 0}")
     return 0
 
 
