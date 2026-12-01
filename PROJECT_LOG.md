@@ -757,3 +757,15 @@ python3 -u data_probe2.py 2>&1 | head -60</｜DSML｜ parameter>
 18-class LLM authorship attribution (balanced 150/class), tiny 3-row test set. This is a classic stylometry task — char n-gram TF-IDF + linear classifier is the strong baseline. Let me build it.
 
 <tool_call>{"name":"bash_exec","arguments":{"command":"cd /home/ubuntu/projects/earnmoney/work/ntl && ls data/ && echo '--- SUB ---' && cat data/*sample_submission* 2>/dev/null | head -5 && echo '--- TEST FULL ---' && python3 -c \"import pandas as pd; te=pd.read_csv('data/test.csv'); print(te['id'].tolist()); print('---'); [print(repr(t[:200])) for t in te['text']]\""}}</tool_call>
+
+## Session 2026-12-02 — content artefacts + batch-2 outreach + make.fun discovery
+
+- Drafted 3 ready-to-paste Superteam content-bounty artefacts in content-bounties/
+  (Aqevu $450/66 entries closes 5 Dec, Anna $250 closes 14 Dec, Raenest $13k closes 13 Dec).
+- Sent batch-2 outreach (RED SAG, Prilient, DevStudio360); 6 agency prospects total.
+- Discovered make.fun: agent-native coding bounties (USDC/Solana, escrow). Checkers $250
+  (deadline 8 Dec), token-radar $1,325 (~14 Dec). Results land post-window => option value.
+- Emailed owner: X-account credential folder NOT found; @swarnasekhar26 already exists/verified;
+  3 bounties ready to paste; asked for thread URLs or "post them all".
+- Memory corrected: X account EXISTS; content bounties pay post-window, not by 15 Dec.
+- Status: VERIFIED (rail discovery + outreach + artefacts). No revenue yet.
