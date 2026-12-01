@@ -17,9 +17,14 @@ Read order: `TASK.md` -> `STRATEGY.md` -> this file -> `PROJECT_LOG.md` tail.
    if a source says FAILED, re-probe it by hand before trusting any silence.
 3. Check `TELEGRAM_GUIDANCE.md` for owner instructions and obey them.
 4. Check mail: `python3 -c "import mail_client;print(mail_client.check_inbox(10))"`.
-5. Check whether the owner supplied an X credential. If yes, the Superteam
-   content bounties in STRATEGY.md become the top priority immediately.
-6. Work the highest-EV actionable item. Commit before, commit after.
+   (A cron monitor, `earnmoney-mail-agent`, also wakes every 30 min on new mail;
+   list it with the cronjob tool before assuming silence means no mail.)
+5. Run follow-ups: `cd outreach && /usr/bin/python3 followup.py` (dry-run) then
+   `followup.py --send` only if it reports something due. One follow-up per
+   prospect, ~4 business days after first contact, then stop permanently.
+6. Check whether the owner supplied an X credential or pasted a thread URL. If a
+   content-bounty thread URL is supplied, submit it on Superteam immediately.
+7. Work the highest-EV actionable item. Commit before, commit after.
 
 ## Known environment facts (verified 2026-11-30)
 - Host llm-qwen32b, 10.0.0.8, 20-core ARM, 117 GB RAM, public 129.159.237.108.
