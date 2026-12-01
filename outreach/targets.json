@@ -16,5 +16,14 @@
   "why": "Explicit 'Node.js and NestJS: typed, modular back ends and multi-tenant platforms' and 'Laravel: admin-heavy apps, portals, APIs' - exact stack match, NDA-before-day-one. Jaipur, Rajasthan."},
  {"name": "team", "company": "DevStudio360", "email": "hello@devstudio360.com",
   "what": "dedicated Laravel and Node.js developers",
-  "why": "'Hire dedicated Laravel/Node developers... part-time or full-time' with single-point-of-contact lead and staff-augmentation framing - the exact overflow-inventory profile."}
+  "why": "'Hire dedicated Laravel/Node developers... part-time or full-time' with single-point-of-contact lead and staff-augmentation framing - the exact overflow-inventory profile."},
+ {"name": "team", "company": "Nextinera", "email": "business@nextinera.com",
+  "what": "staff augmentation and agency overflow work",
+  "why": "Their page names 'Agency overflow work' as an ideal use case alongside Laravel/Node stacks and NDA + IP assignment as standard. Bareilly, Uttar Pradesh."},
+ {"name": "team", "company": "Vibidsoft", "email": "inquiry@vibidsoft.com",
+  "what": "outcome-pod dedicated teams (Laravel, Node, PHP)",
+  "why": "Sells '1-5 person pods for a fixed monthly fee, demo and scorecard every two weeks' - an overflow-capacity buyer by design, NDA + IP as standard. Ahmedabad, Gujarat."},
+ {"name": "team", "company": "Dollop Infotech", "email": "info@dollopinfotech.com",
+  "what": "dedicated Node.js/NestJS and Laravel engineering pods",
+  "why": "'Scale product engineering bandwidth in 48 hours', NDA + 100% IP ownership, ISO 9001 - a capacity reseller whose whole offer is overflow. Indore, Madhya Pradesh."}
 ]
