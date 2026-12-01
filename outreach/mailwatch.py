@@ -70,10 +70,10 @@ def main():
         f.write(str(max_uid))
 
     if last_uid == 0:
-        print(f"mailwatch: baseline set at UID {max_uid} ({len(new)} existing messages); new mail reported from next tick")
+        # first run: establish baseline silently
         return 0
 
-    print(f"mailwatch: {len(new)} NEW message(s) (UID > {last_uid})")
+    print(f"NEW_MAIL {len(new)} message(s), UID > {last_uid}")
     ctx = ssl.create_default_context()
     with imaplib.IMAP4_SSL(HOST, PORT, ssl_context=ctx, timeout=20) as m:
         m.login(USER, PASS)
