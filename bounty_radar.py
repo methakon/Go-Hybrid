@@ -113,6 +113,34 @@ def src_algora_claims(state: dict) -> list[dict]:
         raise RuntimeError(f"gh search failed: {e}")
 
 
+def src_makefun(state: dict) -> list[dict]:
+    """make.fun — verified live 2026-12-03."""
+    d = get_json("https://make.fun/api/competitions?status=open")
+    items = d if isinstance(d, list) else d.get("items") or []
+    state["makefun_total"] = len(items)
+    out = []
+    now = datetime.now(timezone.utc)
+    for x in items:
+        amt = x.get("rewardAmount")
+        dl = x.get("deadline")
+        if not dl or amt is None:
+            continue
+        try:
+            dl_date = datetime.fromisoformat(dl.replace("Z", "+00:00")).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        out.append({
+            "source": "make.fun",
+            "id": x.get("id"),
+            "title": (x.get("title") or "")[:120],
+            "deadline": dl[:10],
+            "amount": amt,
+            "url": f"https://make.fun/competition/{x.get('id')}",
+            "days_left": (dl_date - now).days,
+        })
+    return out
+
+
 # ------------------------------------------------- the money gate
 
 MONEY = re.compile(r"(\$\s?[\d,]+(?:\.\d+)?)|(\b[\d,]+\s?(?:USDC|USD|eur|EUR)\b)")
@@ -139,7 +167,7 @@ def main() -> int:
     cands: list[dict] = []
 
     for name, fn in (("superteam", src_superteam), ("opire", src_opire),
-                     ("algora", src_algora_claims)):
+                     ("algora", src_algora_claims), ("make.fun", src_makefun)):
         try:
             cands += fn(state)
             status[name] = "ok"
