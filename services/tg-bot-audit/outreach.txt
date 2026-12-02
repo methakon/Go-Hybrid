@@ -1,0 +1,19 @@
+Subject: Security Audit for your Telegram Bot
+
+Hi,
+
+I'm reaching out after seeing your Telegram bot's activity. As more businesses move to Telegram for customer interaction and trading, bot security has become a critical point of failure.
+
+I offer a specialized "Security & Anti-Fraud Audit" for Telegram bots, focusing on:
+- Input sanitization (preventing command injection).
+- Secure access control (restricting admin tools to your ID).
+- Webhook integrity and secret verification.
+- Protection against common Telegram-specific fraud patterns.
+
+I can perform a quick audit and provide a fix report within 24 hours.
+
+Would you like me to run a non-invasive diagnostic check?
+
+Regards,
+Swarna Sekhar Dhar
+swarna@berhampore.in
