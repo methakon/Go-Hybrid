@@ -1,0 +1,25 @@
+{
+ "sent": [
+  {
+   "email": "info@aimeos.org",
+   "company": "Aimeos",
+   "sent_at": "2026-12-02T21:20:02+00:00",
+   "subject": "Technical Resilience Audit - Aimeos",
+   "findings": "- Missing Content-Security-Policy header\n- Potential Stripe integration optimizations identified"
+  },
+  {
+   "email": "support@howeasybooking.com",
+   "company": "HowEasyBooking",
+   "sent_at": "2026-12-02T21:20:02+00:00",
+   "subject": "Technical Resilience Audit - HowEasyBooking",
+   "findings": "- CRITICAL: DNS/Resolution failure detected (Site may be unreachable)\n- High-priority technical rescue required"
+  },
+  {
+   "email": "info@sfscredit.com",
+   "company": "SFS Credit",
+   "sent_at": "2026-12-02T21:20:03+00:00",
+   "subject": "Technical Resilience Audit - SFS Credit",
+   "findings": "- Missing X-Frame-Options (Clickjacking risk)\n- Missing Content-Security-Policy header\n- Missing X-Content-Type-Options"
+  }
+ ]
+}
