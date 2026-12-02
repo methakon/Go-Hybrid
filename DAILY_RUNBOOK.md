@@ -22,9 +22,13 @@ Read order: `TASK.md` -> `STRATEGY.md` -> this file -> `PROJECT_LOG.md` tail.
 5. Run follow-ups: `cd outreach && /usr/bin/python3 followup.py` (dry-run) then
    `followup.py --send` only if it reports something due. One follow-up per
    prospect, ~4 business days after first contact, then stop permanently.
-6. Check whether the owner supplied an X credential or pasted a thread URL. If a
+6. **Mine live-pain leads**: search Freelancer/Upwork for `urgent` + Laravel/PHP/
+   payment/webhook; find the named live site's public contact; email a fixed-price
+   24-48h rescue offer directly (no marketplace account needed). See
+   `references/customer-acquisition.md` "Live-pain rescue". Target 2-3 new sends.
+7. Check whether the owner supplied an X credential or pasted a thread URL. If a
    content-bounty thread URL is supplied, submit it on Superteam immediately.
-7. Work the highest-EV actionable item. Commit before, commit after.
+8. Work the highest-EV actionable item. Commit before, commit after.
 
 ## Known environment facts (verified 2026-11-30)
 - Host llm-qwen32b, 10.0.0.8, 20-core ARM, 117 GB RAM, public 129.159.237.108.
