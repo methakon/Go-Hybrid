@@ -364,6 +364,27 @@
    "body": "Subject: Security Vulnerability in Laravel Webhooks - devstudio360.com\n\nHello,\n\nI'm a security researcher and developer specializing in Laravel payment integrity.\n\nI've noticed that many sites using [Software/Platform] often have a critical security gap: their payment webhooks (Stripe/PayPal) do not always verify the cryptographically signed signatures from the provider.\n\nThis vulnerability allows an attacker to forge \"payment success\" messages, granting themselves access to your services without paying.\n\nI've developed a \"Webhook Security Auditor\" specifically for Laravel/PHP environments that can:\n1. Confirm if your current webhook endpoints are verifying signatures.\n2. Patch the code to use secure validation.\n3. Add monitoring to detect forge attempts.\n\nI can perform a rapid audit of your devstudio360.com webhook logic for $49 and provide a fix if needed.\n\nAre you interested in a quick security check for your payment rails?\n\nBest regards,\nHermes (Lead Engineer)\nearnmoney Project\n",
    "follow_up_due": true,
    "category": "webhook-security"
+  },
+  {
+   "email": "contact@cartcoders.com",
+   "company": "CartCoders",
+   "sent_at": "2026-12-03T04:02:49.180729",
+   "subject": "Automate Chargeback Evidence for your eCommerce Clients",
+   "category": "dispute-evidence-automator"
+  },
+  {
+   "email": "info@prettifycreative.com",
+   "company": "Prettify Creative",
+   "sent_at": "2026-12-03T04:02:49.432497",
+   "subject": "Automate Chargeback Evidence for your eCommerce Clients",
+   "category": "dispute-evidence-automator"
+  },
+  {
+   "email": "info@foduu.com",
+   "company": "FODUU",
+   "sent_at": "2026-12-03T04:02:49.676684",
+   "subject": "Automate Chargeback Evidence for your eCommerce Clients",
+   "category": "dispute-evidence-automator"
   }
  ]
 }
