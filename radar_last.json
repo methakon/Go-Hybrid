@@ -1,8 +1,8 @@
 {
- "ran_at": "2026-11-30T19:05:55+00:00",
+ "ran_at": "2026-12-02T20:27:54+00:00",
  "superteam_total": 10,
  "opire_total": 3,
- "algora_claims_total": 381,
+ "algora_claims_total": 374,
  "status": {
   "superteam": "ok",
   "opire": "ok",
@@ -11,21 +11,21 @@
  "actionable": [
   {
    "source": "superteam",
-   "id": "kriptok-creator-challenge-01",
-   "title": "Create Content About KriptoK \u00b7 200 USDC Creator Challenge",
-   "deadline": "2026-12-02",
-   "amount": 200,
-   "url": "https://earn.superteam.fun/listing/kriptok-creator-challenge-01",
-   "days_left": 1
-  },
-  {
-   "source": "superteam",
    "id": "the-pumpcat-ticket-hunt",
    "title": "The PumpCat Ticket Hunt",
    "deadline": "2026-12-04",
    "amount": 80,
    "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt",
-   "days_left": 3
+   "days_left": 1
+  },
+  {
+   "source": "superteam",
+   "id": "create-an-engaging-x-thread-introducing-aqevu",
+   "title": "Create an Engaging X Thread Introducing Aqevu",
+   "deadline": "2026-12-05",
+   "amount": 450,
+   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu",
+   "days_left": 2
   },
   {
    "source": "superteam",
@@ -34,7 +34,7 @@
    "deadline": "2026-12-07",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features",
-   "days_left": 6
+   "days_left": 4
   },
   {
    "source": "superteam",
@@ -43,6 +43,15 @@
    "deadline": "2026-12-07",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
+   "days_left": 4
+  },
+  {
+   "source": "superteam",
+   "id": "best-ukrainian-student-projects-dev3pack-hackathon",
+   "title": "Best Ukrainian Student Projects \u2013 Dev3Pack Hackathon",
+   "deadline": "2026-12-09",
+   "amount": 550,
+   "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon",
    "days_left": 6
   },
   {
@@ -52,7 +61,7 @@
    "deadline": "2026-12-13",
    "amount": 13000,
    "url": "https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation",
-   "days_left": 12
+   "days_left": 10
   },
   {
    "source": "superteam",
@@ -61,7 +70,7 @@
    "deadline": "2026-12-14",
    "amount": 250,
    "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
-   "days_left": 13
+   "days_left": 11
   },
   {
    "source": "superteam",
@@ -70,7 +79,7 @@
    "deadline": "2026-12-24",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
-   "days_left": 23
+   "days_left": 21
   },
   {
    "source": "superteam",
@@ -79,7 +88,7 @@
    "deadline": "2027-01-11",
    "amount": 5000,
    "url": "https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
-   "days_left": 41
+   "days_left": 39
   },
   {
    "source": "opire",
