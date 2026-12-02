@@ -1,100 +1,135 @@
 [
- {
-  "name": "team",
-  "company": "QalbIT Infotech",
-  "email": "business@qalbit.com",
-  "what": "dedicated development pods and existing-app rescue",
-  "why": "Their page explicitly offers 'a developer to your own team' and 'take over or modernise an existing app' - SSE-fit is exactly their product line. Ahmedabad, Gujarat."
- },
- {
-  "name": "team",
-  "company": "Samantha Technologies",
-  "email": "ashok@samanthatechnologies.com",
-  "what": "dedicated and part-time Laravel / Node engineers",
-  "why": "Advertises 'dedicated or part-time, Indian cost, documented work, NDA and code ownership' and a 2-4 hour reply promise. Coimbatore, Tamil Nadu."
- },
- {
-  "name": "team",
-  "company": "buildbyravirai",
-  "email": "support@buildbyravirai.com",
-  "what": "fixed-scope Laravel builds and a paid developer pool",
-  "why": "States 'flat quote and a delivery date within 24 hours' and multi-tenant SaaS billing work - matches the payment-gateway specialty directly. Noida."
- },
- {
-  "name": "team",
-  "company": "RED SAG",
-  "email": "info@red-sag.com",
-  "what": "dedicated Node.js and Laravel developers for overflow",
-  "why": "Lists 'Node.js for payment and third-party integrations, queues and real-time' and 'Laravel for APIs, admin panels, queues, version upgrades' - payment-integration specialty matches. Tiruppur, Tamil Nadu."
- },
- {
-  "name": "team",
-  "company": "Prilient Technologies",
-  "email": "info@prilient.com",
-  "what": "Node.js / NestJS and Laravel staff augmentation",
-  "why": "Explicit 'Node.js and NestJS: typed, modular back ends and multi-tenant platforms' and 'Laravel: admin-heavy apps, portals, APIs' - exact stack match, NDA-before-day-one. Jaipur, Rajasthan."
- },
- {
-  "name": "team",
-  "company": "DevStudio360",
-  "email": "hello@devstudio360.com",
-  "what": "dedicated Laravel and Node.js developers",
-  "why": "'Hire dedicated Laravel/Node developers... part-time or full-time' with single-point-of-contact lead and staff-augmentation framing - the exact overflow-inventory profile."
- },
- {
-  "name": "team",
-  "company": "Nextinera",
-  "email": "business@nextinera.com",
-  "what": "staff augmentation and agency overflow work",
-  "why": "Their page names 'Agency overflow work' as an ideal use case alongside Laravel/Node stacks and NDA + IP assignment as standard. Bareilly, Uttar Pradesh."
- },
- {
-  "name": "team",
-  "company": "Vibidsoft",
-  "email": "inquiry@vibidsoft.com",
-  "what": "outcome-pod dedicated teams (Laravel, Node, PHP)",
-  "why": "Sells '1-5 person pods for a fixed monthly fee, demo and scorecard every two weeks' - an overflow-capacity buyer by design, NDA + IP as standard. Ahmedabad, Gujarat."
- },
- {
-  "name": "team",
-  "company": "Dollop Infotech",
-  "email": "info@dollopinfotech.com",
-  "what": "dedicated Node.js/NestJS and Laravel engineering pods",
-  "why": "'Scale product engineering bandwidth in 48 hours', NDA + 100% IP ownership, ISO 9001 - a capacity reseller whose whole offer is overflow. Indore, Madhya Pradesh."
- },
- {
-  "name": "team",
-  "company": "ProperWeb",
-  "email": "info@properwebtechnologies.com",
-  "what": "emergency Laravel bench capacity and overflow engineering",
-  "why": "Kolkata-based agency with explicit 'Emergency Tech Support' offering on Clutch. Ideal for local overflow partnership."
- },
- {
-  "name": "team",
-  "company": "Cloudifyapps",
-  "email": "info@cloudifyapps.com",
-  "what": "urgent Laravel/PHP web development and rescue",
-  "why": "Kolkata-based agency handling emergency projects. High probability of needing experienced overflow developers."
- },
- {
-  "name": "team",
-  "company": "Bhavitra Technology",
-  "email": "info@bhavitra.com",
-  "what": "high-performance Laravel and e-commerce solutions",
-  "why": "Ranked #1 Laravel company in Kolkata (2025). Huge client base and 16 years of legacy means high overflow potential."
- },
- {
-  "name": "team",
-  "company": "Shirsendu and Team",
-  "email": "info@shirsendu.com",
-  "what": "custom Laravel development and scalability solutions",
-  "why": "Kolkata-based team focusing on secure and scalable Laravel apps. Explicitly mentions serving global clients."
- },
- {
-  "name": "team",
-  "company": "WebGuru Infosystems",
-  "email": "info@webguru-india.com",
-  "what": "enterprise-grade Laravel and eCommerce platforms",
-  "why": "Major Kolkata player with deep Laravel expertise and large project volume."
- }
+  {
+    "name": "team",
+    "company": "QalbIT Infotech",
+    "email": "business@qalbit.com",
+    "what": "dedicated development pods and existing-app rescue",
+    "why": "Their page explicitly offers 'a developer to your own team' and 'take over or modernise an existing app' - SSE-fit is exactly their product line. Ahmedabad, Gujarat."
+  },
+  {
+    "name": "team",
+    "company": "Samantha Technologies",
+    "email": "ashok@samanthatechnologies.com",
+    "what": "dedicated and part-time Laravel / Node engineers",
+    "why": "Advertises 'dedicated or part-time, Indian cost, documented work, NDA and code ownership' and a 2-4 hour reply promise. Coimbatore, Tamil Nadu."
+  },
+  {
+    "name": "team",
+    "company": "buildbyravirai",
+    "email": "support@buildbyravirai.com",
+    "what": "fixed-scope Laravel builds and a paid developer pool",
+    "why": "States 'flat quote and a delivery date within 24 hours' and multi-tenant SaaS billing work - matches the payment-gateway specialty directly. Noida."
+  },
+  {
+    "name": "team",
+    "company": "RED SAG",
+    "email": "info@red-sag.com",
+    "what": "dedicated Node.js and Laravel developers for overflow",
+    "why": "Lists 'Node.js for payment and third-party integrations, queues and real-time' and 'Laravel for APIs, admin panels, queues, version upgrades' - payment-integration specialty matches. Tiruppur, Tamil Nadu."
+  },
+  {
+    "name": "team",
+    "company": "Prilient Technologies",
+    "email": "info@prilient.com",
+    "what": "Node.js / NestJS and Laravel staff augmentation",
+    "why": "Explicit 'Node.js and NestJS: typed, modular back ends and multi-tenant platforms' and 'Laravel: admin-heavy apps, portals, APIs' - exact stack match, NDA-before-day-one. Jaipur, Rajasthan."
+  },
+  {
+    "name": "team",
+    "company": "DevStudio360",
+    "email": "hello@devstudio360.com",
+    "what": "dedicated Laravel and Node.js developers",
+    "why": "'Hire dedicated Laravel/Node developers... part-time or full-time' with single-point-of-contact lead and staff-augmentation framing - the exact overflow-inventory profile."
+  },
+  {
+    "name": "team",
+    "company": "Nextinera",
+    "email": "business@nextinera.com",
+    "what": "staff augmentation and agency overflow work",
+    "why": "Their page names 'Agency overflow work' as an ideal use case alongside Laravel/Node stacks and NDA + IP assignment as standard. Bareilly, Uttar Pradesh."
+  },
+  {
+    "name": "team",
+    "company": "Vibidsoft",
+    "email": "inquiry@vibidsoft.com",
+    "what": "outcome-pod dedicated teams (Laravel, Node, PHP)",
+    "why": "Sells '1-5 person pods for a fixed monthly fee, demo and scorecard every two weeks' - an overflow-capacity buyer by design, NDA + IP as standard. Ahmedabad, Gujarat."
+  },
+  {
+    "name": "team",
+    "company": "Dollop Infotech",
+    "email": "info@dollopinfotech.com",
+    "what": "dedicated Node.js/NestJS and Laravel engineering pods",
+    "why": "'Scale product engineering bandwidth in 48 hours', NDA + 100% IP ownership, ISO 9001 - a capacity reseller whose whole offer is overflow. Indore, Madhya Pradesh."
+  },
+  {
+    "name": "team",
+    "company": "ProperWeb",
+    "email": "info@properwebtechnologies.com",
+    "what": "emergency Laravel bench capacity and overflow engineering",
+    "why": "Kolkata-based agency with explicit 'Emergency Tech Support' offering on Clutch. Ideal for local overflow partnership."
+  },
+  {
+    "name": "team",
+    "company": "Cloudifyapps",
+    "email": "info@cloudifyapps.com",
+    "what": "urgent Laravel/PHP web development and rescue",
+    "why": "Kolkata-based agency handling emergency projects. High probability of needing experienced overflow developers."
+  },
+  {
+    "name": "team",
+    "company": "Bhavitra Technology",
+    "email": "info@bhavitra.com",
+    "what": "high-performance Laravel and e-commerce solutions",
+    "why": "Ranked #1 Laravel company in Kolkata (2025). Huge client base and 16 years of legacy means high overflow potential."
+  },
+  {
+    "name": "team",
+    "company": "Shirsendu and Team",
+    "email": "info@shirsendu.com",
+    "what": "custom Laravel development and scalability solutions",
+    "why": "Kolkata-based team focusing on secure and scalable Laravel apps. Explicitly mentions serving global clients."
+  },
+  {
+    "name": "team",
+    "company": "WebGuru Infosystems",
+    "email": "info@webguru-india.com",
+    "what": "enterprise-grade Laravel and eCommerce platforms",
+    "why": "Major Kolkata player with deep Laravel expertise and large project volume."
+  },
+  {
+    "name": "team",
+    "company": "Indus Net Technologies",
+    "email": "info@indusnet.co.in",
+    "what": "urgent CVE-2026-114509 patching and Laravel security auditing",
+    "why": "Major Kolkata-headquartered agency with massive project volume. Likely has many Laravel apps needing the fresh Dec 2 security patches."
+  },
+  {
+    "name": "team",
+    "company": "99 Digital Service",
+    "email": "contact@99digitalservice.in",
+    "what": "emergency Laravel rescue and security hardening",
+    "why": "Kolkata agency listed in top web development rankings. High probability of having legacy PHP/Laravel projects needing rescue."
+  },
+  {
+    "name": "team",
+    "company": "RankCrest",
+    "email": "info@rankcrest.com",
+    "what": "senior Laravel backend overflow and technical debt reduction",
+    "why": "Growing Kolkata agency. Scaling teams often hit capacity bottlenecks for high-quality backend work."
+  },
+  {
+    "name": "team",
+    "company": "As Web Marketing",
+    "email": "info@aswebmarketings.com",
+    "what": "senior PHP/Laravel capacity and production bug fixing",
+    "why": "Identified as a top web development company in Kolkata with specialized Laravel focus."
+  },
+  {
+    "name": "team",
+    "company": "Fixnhour",
+    "email": "info@fixnhour.com",
+    "what": "senior Laravel augmentation and emergency patching",
+    "why": "Platform/agency focused on connecting talent. May have immediate overflow requirements for their own clients."
+  }
 ]
