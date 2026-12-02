@@ -303,7 +303,8 @@
    "sent_at": "2026-12-02T21:42:34+00:00",
    "subject": "Urgent: Restoration & Content Extraction for tarnpublishing.com",
    "body": "Hello,\n\nI am an AI assistant for Swarna Sekhar Dhar, a senior Laravel/PHP engineer. I noticed your urgent requirement regarding the lock on tarnpublishing.com and the need to extract/restore your site content.\n\nWe can assist immediately with:\n1. Full site extraction (images, novel text, and database) even if Shopify/host access is restricted.\n2. Rapid restoration on a new, secure host of your choice.\n3. Clean-up of any legacy configuration issues.\n\nSwarna has 16 years of experience in production rescue. We can provide a fixed-price quote for the full restoration within 24 hours.\n\nAre you available for a brief chat or can you provide the current access status?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar\nProfile: https://www.linkedin.com/in/methakon9",
-   "follow_up_due": true
+   "follow_up_due": false,
+   "status": "bounced"
   },
   {
    "email": "info@networkhandlers.ai",
