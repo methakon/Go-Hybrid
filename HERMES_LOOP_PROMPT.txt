@@ -1,0 +1,8 @@
+Execute one continuous autonomous revenue-advancing cycle inside /home/ubuntu/projects/earnmoney:
+1. Run `git pull --rebase` and read `TELEGRAM_GUIDANCE.md` (if present), `DAILY_RUNBOOK.md`, `PROJECT_LOG.md` (tail -n 60), and `curl -s http://127.0.0.1:8080/v1/memories`.
+2. NEVER sit idle on a blocker. If one rail is blocked on owner credentials/action (e.g. X post, KYC), do NOT stall or re-ask — immediately bypass/pivot to unblocked revenue tracks:
+   - Check due follow-ups (`cd outreach && /usr/bin/python3 followup.py` dry-run, then `--send` only if due).
+   - Hunt new live-pain rescue buyers (broken payment/checkout/Laravel/Node/PHP urgent bugs with verified public emails) or qualified agencies, apply `cyber-fraud-prevention` domain/scam checks, and send personalized outreach via `outreach/send.py`.
+   - Check `/usr/bin/python3 bounty_radar.py` / GitHub/Algora/make.fun cash bounties (run farm test + `cyber-fraud-prevention` pre-install audit first), or build/ship real paid technical deliverables.
+3. Record concrete action results & self-improvement lessons into `PROJECT_LOG.md` AND MySQL `llm_brain` (via `POST http://127.0.0.1:8080/v1/memories` or `pymysql` `self_improvements`).
+4. Commit and push all changes (`git add`, `git commit`, `git push origin main`). If material revenue progress or a new owner-gate occurred, send one concise Telegram update; otherwise do not spam.
