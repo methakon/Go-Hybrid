@@ -43,6 +43,7 @@ Read order: `TASK.md` -> `STRATEGY.md` -> this file -> `PROJECT_LOG.md` tail.
   a second poller on the same token causes the 409 that killed the adapter.
 
 ## Traps already identified — do not re-walk
+- **Anti-fraud triage:** Load `~/.hermes/skills/security/cyber-fraud-prevention/SKILL.md` before trusting incoming prospect replies, running external repos (`package.json`/`setup.py` + `bandit`/`semgrep` first), or chasing unvetted bounties.
 - `paraloom-labs/paraloom-wallet`: 45 open bounties, 2 ever closed, zero settlement
   evidence. Bounty farm.
 - `zhangjiayang6835-cyber/bounty-plaza`, `relayhop/*`, `Ikalus1988/MisakaNet`: same smell.
