@@ -89,6 +89,15 @@
    "body": "rescue offer: Laravel writer registration + student ordering/payment blank pages, wrong totals/coupons. Fixed price, 24-48h.",
    "follow_up_due": true,
    "channel": "live-pain rescue (Freelancer urgent Laravel job -> direct email)"
+  },
+  {
+   "email": "support@medibookhome.com",
+   "company": "MediBookHome (healthcare booking, ~80% built, needs backend/payment audit)",
+   "sent_at": "2026-12-01T20:30:00+00:00",
+   "subject": "Your MediBookHome backend + payment audit - fixed price",
+   "body": "rescue offer: audit Next.js/PostgreSQL backend, fix payment webhook/verification, written test report",
+   "follow_up_due": true,
+   "channel": "live-pain rescue (Upwork launch-readiness job -> direct email)"
   }
  ]
 }
