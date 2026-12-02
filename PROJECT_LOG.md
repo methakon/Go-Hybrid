@@ -769,3 +769,12 @@ python3 -u data_probe2.py 2>&1 | head -60</｜DSML｜ parameter>
   3 bounties ready to paste; asked for thread URLs or "post them all".
 - Memory corrected: X account EXISTS; content bounties pay post-window, not by 15 Dec.
 - Status: VERIFIED (rail discovery + outreach + artefacts). No revenue yet.
+
+## Session 2026-12-02 (cont.) — live-pain hunt + Telegram nudge
+
+- Verified no owner reply and no prospect replies yet (batch 1 ~1 day old; follow-ups due 4 Dec).
+- Searched for live-pain Razorpay/Cashfree webhook failures -> only vendor docs, no reachable buyers. Not a reliable lead source by search.
+- Sent owner a Telegram nudge (his active channel, not Gmail): 9 emails out, 3 bounties ready,
+  the two 5-min owner actions (Aqevu paste + LinkedIn post), and re-asked for the missing
+  email-credential folder path or "post them all".
+- Telegram send() is a one-shot POST (no poller) -> no 409 risk; service stays disabled.
