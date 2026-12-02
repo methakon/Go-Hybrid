@@ -16,8 +16,8 @@
     },
     {
       "path": "cli/makefun.mjs",
-      "sha256": "e659ff8bc0b587cdaf999afe466427fde0ae7a4f5f4ba8acaa1097c45aa53504",
-      "size": 47858405
+      "sha256": "7ef4b3f1992b35114d2e660b6254fd3364820b48840da6f5cae6cf5cc55fd15a",
+      "size": 47941418
     },
     {
       "path": "cli/site.json",

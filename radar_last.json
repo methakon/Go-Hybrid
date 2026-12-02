@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-02T22:17:27+00:00",
+ "ran_at": "2026-12-02T22:23:19+00:00",
  "superteam_total": 9,
  "opire_total": 3,
  "algora_claims_total": 374,
@@ -201,6 +201,15 @@
    "days_left": 3
   },
   {
+   "source": "make.fun",
+   "id": "u-febri-yudila-the-one-liner-open-efd6e7a9",
+   "title": "The One-Liner Open",
+   "deadline": "2026-12-06",
+   "amount": 2.5,
+   "url": "https://make.fun/competition/u-febri-yudila-the-one-liner-open-efd6e7a9",
+   "days_left": 3
+  },
+  {
    "source": "superteam",
    "id": "create-and-earn-explore-tokenpockets-transfer-features",
    "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
@@ -216,15 +225,6 @@
    "deadline": "2026-12-07",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
-   "days_left": 4
-  },
-  {
-   "source": "make.fun",
-   "id": "u-febri-yudila-the-one-liner-open-efd6e7a9",
-   "title": "The One-Liner Open",
-   "deadline": "2026-12-06",
-   "amount": 2.5,
-   "url": "https://make.fun/competition/u-febri-yudila-the-one-liner-open-efd6e7a9",
    "days_left": 4
   },
   {
