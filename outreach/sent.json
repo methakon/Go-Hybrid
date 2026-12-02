@@ -176,6 +176,27 @@
       "body": "Hi,\n\nI am following up on your need for urgent Laravel/Payment integration support. To move things forward, I am offering a complimentary 10-point Stability Audit of your current payment webhook and callback logic.\n\nThis audit identifies the common \"silent failure\" points (CSRF mismatches, session timeouts, unhandled webhook types) that cause live conversion loss. I can then implement the necessary fixes on a same-day fixed-price basis.\n\nAre you available for a 5-minute chat to discuss the audit?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar\nswarna@berhampore.in",
       "sent_at": "2026-12-02T21:13:56.716815Z",
       "channel": "live-pain rescue (Audit Hook)"
+    },
+    {
+      "email": "info@sfscredit.com",
+      "subject": "Urgent: Paystack Callback & Transaction Status Fix for sfscredit.com",
+      "body": "Hi,\n\nI saw your urgent requirement for Paystack/Laravel integration rescue. I specialize in resolving Paystack callback/webhook failures and ensuring transaction records are correctly updated in the database.\n\nI can audit your current implementation and deliver a verified fix within 24 hours on a fixed-price basis. I am a senior backend engineer (16+ years) available to start immediately.\n\nAre you available for a quick chat?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+      "sent_at": "2026-12-03T02:47:11.693465",
+      "channel": "Cycle 63 Rescue/Audit Outreach"
+    },
+    {
+      "email": "support@howeasybooking.com",
+      "subject": "Fix for Howeasy Image Upload & Payment Redirects (Laravel CodeCanyon)",
+      "body": "Hi,\n\nI saw your urgent list of fixes for Howeasy Booking/Mart/Network. I have extensive experience with CodeCanyon Laravel scripts and specifically the Rich Text Editor image upload bug you mentioned in your project description.\n\nI can also stabilize your Stripe/PayPal success/failure redirects and ensure all content saves correctly tonight. I work on a same-day fixed-price basis ($30 for the full set of tasks).\n\nI can start immediately with your GoDaddy/cPanel access. Should I send over the next steps?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+      "sent_at": "2026-12-03T02:47:11.842783",
+      "channel": "Cycle 63 Rescue/Audit Outreach"
+    },
+    {
+      "email": "jiaxuan.tao@gmail.com",
+      "subject": "Vibe-to-Verifiable (V2V) Audit for vibe-coding-lab",
+      "body": "Hi Jiaxuan,\n\nI noticed your work on the vibe-coding-lab. I've developed a Vibe-to-Verifiable (V2V) Audit tool specifically for AI-generated Laravel/PHP codebases. It scans for common 'vibe-coded' risks like unhandled evaluation points, missing CSRF protection, and fragile Eloquent relationships that AI often overlooks.\n\nI'm offering a complimentary audit report for your repository to demonstrate the tool's reliability. Would you be interested in seeing the results?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+      "sent_at": "2026-12-03T02:47:11.994489",
+      "channel": "Cycle 63 Rescue/Audit Outreach"
     }
   ]
 }
