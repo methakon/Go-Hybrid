@@ -1,0 +1,9 @@
+{
+  "critical_vulnerabilities": [],
+  "performance_risks": [],
+  "maintenance_technical_debt": [],
+  "summary": {
+    "files_scanned": 5,
+    "score": 100
+  }
+}
