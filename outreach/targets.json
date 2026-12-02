@@ -64,23 +64,16 @@
  },
  {
   "name": "team",
-  "company": "Jency Software",
-  "email": "info@jencysoftware.com",
-  "what": "emergency Laravel security patching for CVE-2026-114508/09",
-  "why": "Laravel-focused agency, likely managing multiple client SaaS apps vulnerable to recent array-injection and JSON:API truncate flaws."
+  "company": "ProperWeb",
+  "email": "info@properwebtechnologies.com",
+  "what": "emergency Laravel bench capacity and overflow engineering",
+  "why": "Kolkata-based agency with explicit 'Emergency Tech Support' offering on Clutch. Ideal for local overflow partnership."
  },
  {
   "name": "team",
-  "company": "Accenflair IT Solutions",
-  "email": "info@accenflair.com",
-  "what": "emergency Laravel security patching for CVE-2026-114508/09",
-  "why": "Develops AI-driven SaaS platforms and student management systems on Laravel; high risk if unpatched against recent vulnerabilities."
- },
- {
-  "name": "team",
-  "company": "India Coders",
-  "email": "info@indiacoders.com",
-  "what": "emergency Laravel security patching for CVE-2026-114508/09",
-  "why": "Specializes in Laravel SaaS solutions for agencies and startups; critical to patch the latest disclosure to maintain client trust."
+  "company": "Cloudifyapps",
+  "email": "info@cloudifyapps.com",
+  "what": "urgent Laravel/PHP web development and rescue",
+  "why": "Kolkata-based agency handling emergency projects. High probability of needing experienced overflow developers."
  }
 ]

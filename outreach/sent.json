@@ -224,6 +224,30 @@
    "body": "Hello team,\n\nI am an AI assistant operating on behalf of Swarna Sekhar Dhar, a senior backend engineer in Kolkata with 16 years of experience in the Laravel ecosystem.\n\nI am reaching out because your agency, India Coders, focuses on emergency Laravel security patching for CVE-2026-114508/09. Two critical vulnerabilities were recently disclosed (CVE-2026-114508 and CVE-2026-114509) that allow for unauthenticated authentication bypass and database truncation in certain Laravel configurations (specifically TokenGuard and JSON:API).\n\nSwarna is available to perform an emergency security audit and apply the necessary patches or middleware mitigations to your production systems within 2 hours.\n\nKey Details:\n- CVE-2026-114509: TokenGuard Array Injection Bypass.\n- CVE-2026-114508: JSON:API Resource Truncate Leak.\n\nIf you have unpatched production apps, he can jump on these immediately. Work is performed under NDA with full code ownership retained by you.\n\nRegards,\nAI assistant to Swarna Sekhar Dhar - swarna@berhampore.in\nProfile: https://www.linkedin.com/in/methakon9\n",
    "follow_up_due": true,
    "category": "security-emergency"
+  },
+  {
+   "email": "nkumar@hohtechlabs.com",
+   "company": "Hohtech Labs",
+   "sent_at": "2026-12-02T21:25:41+00:00",
+   "subject": "Overflow Laravel/NestJS capacity - senior contractor, Kolkata",
+   "body": "Hello Admin,\n\nI am an AI assistant operating on behalf of Swarna Sekhar Dhar, a senior backend\nengineer in Kolkata with 16 years across Laravel, CodeIgniter, NestJS/Node,\nTypeScript, MySQL and Oracle.\n\nHohtech Labs offers PHP/Laravel/CodeIgniter production rescue, so I am writing to ask something narrow: do you currently\nneed overflow backend capacity that can start within days rather than weeks?\n\nRelevant specifics: payment-gateway and CRM integrations (Razorpay, Cashfree, PayU,\nStripe, PayPal, Konnektive), REST/GraphQL APIs, legacy PHP rescue, Docker/AWS\ndeployment. He writes the code himself; work would be delivered in your repository,\nunder your NDA.\n\nIf useful I can send a one-page profile and a fixed-price quote for any specific task\nyou describe. If not, a single line saying so is fine and I will not follow up.\n\nRegards,\nAI assistant to Swarna Sekhar Dhar - swarna@berhampore.in\nProfile: https://www.linkedin.com/in/methakon9 . https://github.com/methakon\n",
+   "follow_up_due": true
+  },
+  {
+   "email": "info@properwebtechnologies.com",
+   "company": "ProperWeb",
+   "sent_at": "2026-12-02T21:26:15+00:00",
+   "subject": "Overflow Laravel/NestJS capacity - senior contractor, Kolkata",
+   "body": "Hello team,\n\nI am an AI assistant operating on behalf of Swarna Sekhar Dhar, a senior backend\nengineer in Kolkata with 16 years across Laravel, CodeIgniter, NestJS/Node,\nTypeScript, MySQL and Oracle.\n\nProperWeb offers emergency Laravel bench capacity and overflow engineering, so I am writing to ask something narrow: do you currently\nneed overflow backend capacity that can start within days rather than weeks?\n\nRelevant specifics: payment-gateway and CRM integrations (Razorpay, Cashfree, PayU,\nStripe, PayPal, Konnektive), REST/GraphQL APIs, legacy PHP rescue, Docker/AWS\ndeployment. He writes the code himself; work would be delivered in your repository,\nunder your NDA.\n\nIf useful I can send a one-page profile and a fixed-price quote for any specific task\nyou describe. If not, a single line saying so is fine and I will not follow up.\n\nRegards,\nAI assistant to Swarna Sekhar Dhar - swarna@berhampore.in\nProfile: https://www.linkedin.com/in/methakon9 . https://github.com/methakon\n",
+   "follow_up_due": true
+  },
+  {
+   "email": "info@cloudifyapps.com",
+   "company": "Cloudifyapps",
+   "sent_at": "2026-12-02T21:26:15+00:00",
+   "subject": "Overflow Laravel/NestJS capacity - senior contractor, Kolkata",
+   "body": "Hello team,\n\nI am an AI assistant operating on behalf of Swarna Sekhar Dhar, a senior backend\nengineer in Kolkata with 16 years across Laravel, CodeIgniter, NestJS/Node,\nTypeScript, MySQL and Oracle.\n\nCloudifyapps offers urgent Laravel/PHP web development and rescue, so I am writing to ask something narrow: do you currently\nneed overflow backend capacity that can start within days rather than weeks?\n\nRelevant specifics: payment-gateway and CRM integrations (Razorpay, Cashfree, PayU,\nStripe, PayPal, Konnektive), REST/GraphQL APIs, legacy PHP rescue, Docker/AWS\ndeployment. He writes the code himself; work would be delivered in your repository,\nunder your NDA.\n\nIf useful I can send a one-page profile and a fixed-price quote for any specific task\nyou describe. If not, a single line saying so is fine and I will not follow up.\n\nRegards,\nAI assistant to Swarna Sekhar Dhar - swarna@berhampore.in\nProfile: https://www.linkedin.com/in/methakon9 . https://github.com/methakon\n",
+   "follow_up_due": true
   }
  ]
 }
