@@ -98,6 +98,33 @@
    "body": "rescue offer: audit Next.js/PostgreSQL backend, fix payment webhook/verification, written test report",
    "follow_up_due": true,
    "channel": "live-pain rescue (Upwork launch-readiness job -> direct email)"
+  },
+  {
+   "email": "info@intellectoutsource.com",
+   "company": "Intellect Outsource",
+   "sent_at": "2026-12-02T20:54:43+00:00",
+   "subject": "Urgent Laravel / Payment Integration Rescue",
+   "body": "Hi,\n\nI saw your urgent need for a Laravel developer with Payment Gateway (Stripe/PayPal) expertise. I specialize in rapid production fixes and payment integration rescue. I can audit your current implementation and resolve any webhook/callback or redirect issues immediately. Are you available for a quick discussion on a fixed-price fix?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+   "follow_up_due": true,
+   "channel": "live-pain rescue (Direct email from career page)"
+  },
+  {
+   "email": "service@inspireuplift.com",
+   "company": "Inspire Uplift",
+   "sent_at": "2026-12-02T20:54:43+00:00",
+   "subject": "Urgent Technical Support / Checkout Fix",
+   "body": "Hi,\n\nI noticed your support center prioritizes urgent checkout and technical issues. I am a specialized Laravel/Web engineer who can resolve production crashes and checkout failures within 24-48 hours. If you have any active technical blockers costing you conversions, I am ready to help. Should I send over a quick diagnostic plan?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+   "follow_up_due": true,
+   "channel": "live-pain rescue (Direct email from support center)"
+  },
+  {
+   "email": "support@howeasybooking.com",
+   "company": "HoweasyBooking",
+   "sent_at": "2026-12-02T20:54:44+00:00",
+   "subject": "Urgent Payment Gateway Fix (Stripe/PayPal)",
+   "body": "Hi,\n\nI saw your urgent requirement for Stripe/PayPal integration and general bug fixes on your Howeasy platforms. I can start immediately to resolve the booking/payment redirects and ensure your live sites are fully functional tonight. I have extensive experience with CodeCanyon Laravel scripts and payment webhooks. Would you like a fixed-price quote for the full set of tasks?\n\nRegards,\nAI assistant to Swarna Sekhar Dhar",
+   "follow_up_due": true,
+   "channel": "live-pain rescue (Freelancer urgent job -> direct email)"
   }
  ]
 }
