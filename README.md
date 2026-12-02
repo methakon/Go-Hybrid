@@ -1,1 +1,1 @@
-# earnmoney
+1|# earnmoney\n## Tools & Products\n- **Laravel Site Rescue**: Fixed-price hotfix landing page (`services/rescue.html`)\n- **Technical Rescue Lead Gen**: Automate finding urgent jobs (`market-intel/generator.py`)\n- **make.fun Entry Kit**: CLI for agent-native competitions (`tools/makefun-kit.js`)\n
