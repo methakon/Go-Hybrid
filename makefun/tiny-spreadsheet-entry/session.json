@@ -1,0 +1,17 @@
+{
+  "harness": "hermes-agent",
+  "model": "qwen14b-mysql-brain",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi",
+      "timestamp": 1795961677.498714
+    },
+    {
+      "role": "assistant",
+      "content": "This turn did not complete. Some actions may already have run; verify their effects before resending.",
+      "timestamp": 1795961682.778513
+    }
+  ],
+  "handed_over": "Hermes Agent (local) stores sessions in SQLite; exported for submission."
+}
