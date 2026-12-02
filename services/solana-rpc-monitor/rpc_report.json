@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-03T03:19:07.264676",
+  "results": [
+    {
+      "name": "Solana Mainnet (Public)",
+      "status": "UP",
+      "slot": 476725284,
+      "latency_ms": 676.75,
+      "error": null
+    },
+    {
+      "name": "Helius (Public)",
+      "status": "DOWN",
+      "slot": null,
+      "latency_ms": 474.13,
+      "error": "HTTP 401"
+    },
+    {
+      "name": "Alchemy (Public)",
+      "status": "DOWN",
+      "slot": null,
+      "latency_ms": 453.55,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "Ankr (Public)",
+      "status": "DOWN",
+      "slot": null,
+      "latency_ms": 558.91,
+      "error": "HTTP 403"
+    }
+  ],
+  "best_rpc": "Solana Mainnet (Public)"
+}
