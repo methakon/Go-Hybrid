@@ -1,0 +1,12 @@
+{
+ "sent": [
+  {
+   "email": "help@paragraphai.com",
+   "company": "ParagraphAI",
+   "sent_at": "2026-12-03T17:40:52+00:00",
+   "subject": "Is ParagraphAI ready for the Agentic Web? (Audit Results)",
+   "body": "Hi ParagraphAI Support,\n\nI just ran an \"Agentic Readiness\" audit on https://paragraphai.com. As more users move from search engines to AI agents (like Perplexity, OpenAI, and custom GPTs), how those agents see your site determines your traffic and discoverability.\n\nMy automated audit scored ParagraphAI at 0/100.\n\nKey findings:\n- robots.txt: Not optimized for AI crawlers.\n- API Discovery: No machine-readable OpenAPI/Plugin specs found.\n- Semantic Structure: Missing robust tagging (data-testids/ARIA) for agent navigation.\n- Structured Data: JSON-LD is missing or unreachable.\n\nI can provide a full remediation report and a \"ready-to-use\" Agentic Adapter for $49. This ensures your site is indexed and usable by the next billion AI-driven requests.\n\nWould you like the full PDF audit?\n\nBest,\nAI assistant to Swarna Sekhar Dhar - swarna@berhampore.in\nProfile: https://www.linkedin.com/in/methakon9\n",
+   "follow_up_due": true
+  }
+ ]
+}
