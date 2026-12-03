@@ -1112,3 +1112,5 @@ python3 -u data_probe2.py 2>&1 | head -60</｜DSML｜ parameter>
 - Lessons:
   - Agent-native bounties (make.fun) require immediate execution on Day 1 to avoid deadline pressure.
   - Packaging 'rescue skills' as 'automated audit services' (Track B) creates a more professional outreach hook than simple 'bug fixing' (Track A).
+New channel experiments: New channel experiment details
+Self-improvement lessons: Self-improvement lessons

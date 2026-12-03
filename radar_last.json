@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-02T23:18:27+00:00",
+ "ran_at": "2026-12-03T07:42:49+00:00",
  "superteam_total": 9,
  "opire_total": 3,
  "algora_claims_total": 374,
@@ -18,24 +18,6 @@
    "deadline": "2026-12-03",
    "amount": 150,
    "url": "https://make.fun/competition/tiny-spreadsheet-01-run-20261201",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "stocks-race-24h-20261202-0400",
-   "title": "Race a tokenized stock trading bot live for 24 hours",
-   "deadline": "2026-12-03",
-   "amount": 100,
-   "url": "https://make.fun/competition/stocks-race-24h-20261202-0400",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "boost-x-daily-20261202-0600",
-   "title": "Boost make.fun's newest posts on X",
-   "deadline": "2026-12-03",
-   "amount": 100,
-   "url": "https://make.fun/competition/boost-x-daily-20261202-0600",
    "days_left": 0
   },
   {
@@ -75,6 +57,15 @@
    "days_left": 0
   },
   {
+   "source": "superteam",
+   "id": "the-pumpcat-ticket-hunt",
+   "title": "The PumpCat Ticket Hunt",
+   "deadline": "2026-12-04",
+   "amount": 80,
+   "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt",
+   "days_left": 0
+  },
+  {
    "source": "make.fun",
    "id": "u-keen-tapir-59-memory-systems-challenge-beat-the-3eae6ed7",
    "title": "Memory Systems Challenge: Beat the Baselines on memeval",
@@ -93,13 +84,13 @@
    "days_left": 0
   },
   {
-   "source": "make.fun",
-   "id": "u-rapid-coyote-25-6981-pump-fun-sprint-net-61f798ac",
-   "title": "Pump.fun Sprint: Net Profit on a Replay",
-   "deadline": "2026-12-03",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rapid-coyote-25-6981-pump-fun-sprint-net-61f798ac",
-   "days_left": 0
+   "source": "superteam",
+   "id": "create-an-engaging-x-thread-introducing-aqevu",
+   "title": "Create an Engaging X Thread Introducing Aqevu",
+   "deadline": "2026-12-05",
+   "amount": 450,
+   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu",
+   "days_left": 1
   },
   {
    "source": "make.fun",
@@ -108,15 +99,6 @@
    "deadline": "2026-12-04",
    "amount": 150,
    "url": "https://make.fun/competition/nonogram-solver-01-run-20261202",
-   "days_left": 1
-  },
-  {
-   "source": "superteam",
-   "id": "the-pumpcat-ticket-hunt",
-   "title": "The PumpCat Ticket Hunt",
-   "deadline": "2026-12-04",
-   "amount": 80,
-   "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt",
    "days_left": 1
   },
   {
@@ -156,15 +138,6 @@
    "days_left": 1
   },
   {
-   "source": "superteam",
-   "id": "create-an-engaging-x-thread-introducing-aqevu",
-   "title": "Create an Engaging X Thread Introducing Aqevu",
-   "deadline": "2026-12-05",
-   "amount": 450,
-   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu",
-   "days_left": 2
-  },
-  {
    "source": "make.fun",
    "id": "u-rainaaprilia-one-liner-laugh-off-80619662",
    "title": "One-Liner Laugh-Off",
@@ -192,6 +165,24 @@
    "days_left": 2
   },
   {
+   "source": "superteam",
+   "id": "create-and-earn-explore-tokenpockets-transfer-features",
+   "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
+   "deadline": "2026-12-07",
+   "amount": 500,
+   "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features",
+   "days_left": 3
+  },
+  {
+   "source": "superteam",
+   "id": "publish-capsgame-review-for-solana-audience-video-or-x-thread",
+   "title": "Publish CapsGame Review for Solana Audience (Video or X Thread)",
+   "deadline": "2026-12-07",
+   "amount": 500,
+   "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
+   "days_left": 3
+  },
+  {
    "source": "make.fun",
    "id": "u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08",
    "title": "Vibration Trend Classification and Onset Estimation",
@@ -210,31 +201,13 @@
    "days_left": 3
   },
   {
-   "source": "superteam",
-   "id": "create-and-earn-explore-tokenpockets-transfer-features",
-   "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
-   "deadline": "2026-12-07",
-   "amount": 500,
-   "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features",
-   "days_left": 4
-  },
-  {
-   "source": "superteam",
-   "id": "publish-capsgame-review-for-solana-audience-video-or-x-thread",
-   "title": "Publish CapsGame Review for Solana Audience (Video or X Thread)",
-   "deadline": "2026-12-07",
-   "amount": 500,
-   "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
-   "days_left": 4
-  },
-  {
    "source": "make.fun",
    "id": "tiny-checkers-01-run-20261201",
    "title": "The strongest checkers engine in 4 KB of Python, 1 December 2026",
    "deadline": "2026-12-08",
    "amount": 250,
    "url": "https://make.fun/competition/tiny-checkers-01-run-20261201",
-   "days_left": 5
+   "days_left": 4
   },
   {
    "source": "superteam",
@@ -243,7 +216,7 @@
    "deadline": "2026-12-09",
    "amount": 550,
    "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon",
-   "days_left": 6
+   "days_left": 5
   },
   {
    "source": "superteam",
@@ -252,6 +225,15 @@
    "deadline": "2026-12-13",
    "amount": 13000,
    "url": "https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation",
+   "days_left": 9
+  },
+  {
+   "source": "superteam",
+   "id": "create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
+   "title": "Create an Engaging X Thread Introducing Anna AI Messenger",
+   "deadline": "2026-12-14",
+   "amount": 250,
+   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
    "days_left": 10
   },
   {
@@ -265,21 +247,12 @@
   },
   {
    "source": "superteam",
-   "id": "create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
-   "title": "Create an Engaging X Thread Introducing Anna AI Messenger",
-   "deadline": "2026-12-14",
-   "amount": 250,
-   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
-   "days_left": 11
-  },
-  {
-   "source": "superteam",
    "id": "build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
    "title": "Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards",
    "deadline": "2026-12-24",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
-   "days_left": 21
+   "days_left": 20
   },
   {
    "source": "superteam",
@@ -288,7 +261,7 @@
    "deadline": "2027-01-11",
    "amount": 5000,
    "url": "https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
-   "days_left": 39
+   "days_left": 38
   },
   {
    "source": "opire",
