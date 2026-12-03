@@ -21,7 +21,7 @@ async function run() {
     radar.sort((a: any, b: any) => (b.tvl || 0) - (a.tvl || 0));
     
     // 4. Generate board.json (top 200)
-    const board = radar.slice(0, 200).map((p: any) => ({
+    const board = radar.slice(0, 200).map((p, i) => ({
         name: p.name,
         slug: p.slug,
         impliedValue: (p.tvl || 0) * 0.1, // 10% of TVL as implied airdrop/token value
@@ -57,7 +57,7 @@ async function run() {
     </html>`;
     fs.writeFileSync(path.join(outputPath, 'index.html'), html);
     
-    // 6. Dossier (required by vendor/makefun-board.ts)
+    # 6. Dossier (required by vendor/makefun-board.ts)
     const dossier = {
         title: "Hermes Token Radar v3",
         description: "Value-ranked pre-token board with TVL-weighted multiples and costed farm plans.",
