@@ -10,3 +10,4 @@ Execute one continuous cash-closing cycle inside /home/opc/projects/earnmoney (t
    - **Priority C — Superteam Earn:** Only work on Superteam if X credentials are now present; otherwise skip immediately without spending turns re-drafting.
 4. Record exact external URLs/IDs (PR URL, `make.fun` submission ID, or buyer reply) and concise lessons into `PROJECT_LOG.md` AND MySQL `llm_brain` (`POST http://127.0.0.1:8090/v1/memories`).
 5. Commit and push (`git add`, `git commit`, `git push origin main`). Send a Telegram update ONLY when an external PR/bounty is submitted, a buyer replies, or money is earned.
+6. **Autonomy & VM Safety:** You have full autonomy to install legitimate tools/kits/dependencies needed for real revenue work and record any new system installs in `TOOLCHAIN_LOG.md`. NEVER perform illegal/fraudulent actions, bypass CAPTCHAs/access controls, or modify/harm `ma_backend` (`:8080`), `postgres` (`:5432`), or VM stability.
