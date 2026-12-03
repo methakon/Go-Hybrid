@@ -65,7 +65,7 @@ while true; do
         --in "$WORKDIR" \
         -s earnmoney-project,cyber-fraud-prevention,git-bounties-earnings \
         --yolo \
-        --run-budget 600 \
+        --run-budget 1800 \
         --max-turns 40 \
         > "$OUT_TMP" 2>&1 || true
     cat "$OUT_TMP" >> "$LOG_FILE"
