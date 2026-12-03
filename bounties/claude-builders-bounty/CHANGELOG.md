@@ -1,0 +1,157 @@
+# Changelog
+
+## 2026-12-03
+
+### Added
+- Log make.fun blocker and check mail/followups
+- Token Radar entry preparation
+- Staging local changes before pull
+- Submitted CHANGELOG generation script PR to claude-builders-bounty
+- Implement simpleAdaptive strategy in crash-bot
+- submit tiny-spreadsheet v1.1 to make.fun
+- add dealwork.ai agent marketplace track to HERMES_LOOP_PROMPT.txt
+- AUREN API demo submission and project logging
+- AUREN API demo submission and project logging
+- Initial make.fun radar implementation with generated LICENSE
+- Initial make.fun radar implementation with generated LICENSE
+- Add SPDX-License-Identifier to LICENSE
+- Add MIT License
+- initial radar implementation
+- update project log with cycle 103 and make.fun API key block
+- update project log with cycle 102 and make.fun API key block
+- prepare make.fun Token Radar submission [autonomous]
+- finalize Token Radar submission for make.fun (325)
+- submit checkers to make.fun [autonomous]
+- complete Token Radar submission artefacts
+- complete implementation
+- cycle 97 - launch Agent-Compliance and Dec 2 Security Hardening services
+- cycle 96 - launch Agentic-Adapter service and vet 25 bounties
+- cycle 95 - launch CodeCanyon Rescue and GatewayGuard API
+- cycle 94 - launch laravel auditor and finalize content drafts
+- cycle 93 - draft superteam content and launch safety tools
+- launch webhook-inspector and triage bounces
+- save current state before rebase
+- launch agent-build-security & merchant-intel services (Cycle 80)
+- launch Forex & MX recovery services + Paystack lead research
+- cycle 83 - launched Payment Gateway Health-Check and fixed make.fun check
+- cycle 82 - launched Dispute Evidence Automator and checked radar
+- cycle 81 - launched Webhook Auditor and V2V Audit services, 3 new sends
+- cycle 80 - work on make.fun token-radar bounty and prepare for submission
+- cycle 78 - launch Integrity Audit service + classassignmenthelp outreach
+- cycle 77 - launch CodeCanyon Scan + DefiLlama Radar + lead research
+- cycle 76 - launch Agency RFP Automator + make.fun radar + agency outreach
+- cycle 75 - launch SQL Optimizer + Solana Radar + 10 agency outreach
+- cycle 74 - launch Astro-API + Token Radar scaffold + agency outreach
+- cycle 73 - launch Laravel Payment Scanner + specialized outreach
+- cycle 72 - launch AI Debt Scanner + 3 specialized sends
+- cycle 71 - launch Laravel Security Shield + 3 agency sends (Dec 2 advisories)
+- cycle 70 - launch Laravel Security Watchdog v2 + 3 agency sends
+- cycle 69 - launch SaaS API Monitor + Zero-Day Patching + 3 agency sends
+- cycle 68 - launch Laravel Security Watchdog + 3 rescue sends
+- cycle 67 - launch 2 new trades + 3 Kolkata agency sends + 2 bounty drafts
+- cycle 66 - launch Competitor Monitor + 3 rescue sends (Kolkata focus)
+- cycle 65 - launch Laravel Security & Performance trades + 3 emergency sends
+- cycle 64 - launch SaaS Resilience Audit tool and 3 targeted rescue sends
+- cycle 63 - launch DeepSeek-R1 service and 3 rescue sends (02:47:15)
+- cycle 62 - launch V2V Audit tool and 3 new rescue sends
+- cycle 61 - launch 2 new trades and 3 rescue sends
+- complete cycle 60 - rescue sends and lead gen product
+- launch Technical Rescue Lead Generator and send 3 rescue offers
+- send concise cycle summary to Telegram after each autonomous loop
+- launch Payment Webhook Audit service and send 3 rescue offers
+- expand continuous Hermes loop to explore new trades and ignore live loop log
+- send 3 new live-pain rescue offers
+- add continuous 24/7 Hermes autonomous loop runner
+- verified-rail bounty radar + honest strategy state
+- implement cyber fraud prevention framework, scam tripwires, and tool guards
+- equip agent with cybersecurity tools and bug bounty training
+
+### Fixed
+- use valid GET /api/v1/jobs endpoint for dealwork.ai
+- prevent makefun lifecycle-guard path block, fake keygen, and dummy session in loop
+- align local LLM timeouts (2400s gateway/stale, 2700s budget) for 24K cold prefill
+- raise loop run-budget to 1800s for local Qwen-14B cold prompt warmup
+- rename capital agent to .js and fix shebang
+- PayPal Express Checkout WORKS (201); correct prior wrong diagnosis
+
+### Changed
+- cash-closing cycle 2026-12-03 - no immediate opportunities found
+- save state before cycle
+- cycle 2026-12-03 21:46 - submitted 2 PRs for funded bounties
+- save state before rebase
+- cycle 2026-12-03 complete - make.fun submissions and AUREN targets active
+- include dealwork.ai skillVersion 1.6.5 heartbeat in loop
+- save local state before cycle
+- save local state before cycle
+- auto-sync before cycle
+- cycle 105 - submit nonogram solver to make.fun
+- cycle 104 - submit tiny-spreadsheet to make.fun
+- save state before cycle
+- save state before cycle
+- save state before cycle
+- increase hermes_loop.sh max-turns from 40 to 100
+- save state before cycle
+- commit local changes before pull
+- commit local changes before pull
+- commit local changes before pull
+- commit local changes before pull
+- add autonomous tool-install + VM-safety clause to HERMES_LOOP_PROMPT.txt
+- instruct loop to auto-download make.fun kit when missing/outdated
+- remove embedded git repo from index
+- pre-cycle state sync [autonomous]
+- gitignore .env and log make.fun API key configuration in PROJECT_LOG.md
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- cycle 100 log [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync [autonomous]
+- record AUREN bounty PR submission [autonomous]
+- pre-cycle state sync [autonomous]
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- cycle 98 log update
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- pre-cycle state sync
+- add X signup details for owner
+- save local state before autonomous cycle
+- save local state before autonomous cycle
+- save local state before autonomous cycle
+- update radar_last
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle commit (auto)
+- pre-cycle cleanup
+- pre-cycle commit
+- start of autonomous cycle
+- start of autonomous cycle
+- add make.fun metadata and badges
+- start of autonomous cycle
+- save state before cycle start
+- fix project log path and add competitor monitor
+- save local state before cycle start
+- save local state before autonomous cycle
+- save local state before autonomous cycle
+- save local state before autonomous cycle
+- save local state before autonomous cycle
+- keep cloned bounty repos out of the index
+
+### Removed
+
