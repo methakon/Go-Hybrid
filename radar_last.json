@@ -1,8 +1,8 @@
 {
- "ran_at": "2026-12-03T15:58:41+00:00",
+ "ran_at": "2026-12-03T16:14:16+00:00",
  "superteam_total": 9,
  "opire_total": 3,
- "algora_claims_total": 374,
+ "algora_claims_total": 375,
  "makefun_total": 50,
  "status": {
   "superteam": "ok",
@@ -27,6 +27,15 @@
    "deadline": "2026-12-05",
    "amount": 100,
    "url": "https://make.fun/competition/news-image-20261203",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-rainaaprilia-one-liner-laugh-off-80619662",
+   "title": "One-Liner Laugh-Off",
+   "deadline": "2026-12-05",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-rainaaprilia-one-liner-laugh-off-80619662",
    "days_left": 1
   },
   {
@@ -58,20 +67,20 @@
   },
   {
    "source": "make.fun",
-   "id": "u-rainaaprilia-the-one-line-that-wins-the-judge-s-f748e346",
-   "title": "The One Line That Wins the Judge's Heart",
-   "deadline": "2026-12-04",
+   "id": "u-rainaaprilia-the-worst-review-comment-one-line-3ca94e61",
+   "title": "The Worst Review Comment, One Line",
+   "deadline": "2026-12-05",
    "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-the-one-line-that-wins-the-judge-s-f748e346",
+   "url": "https://make.fun/competition/u-rainaaprilia-the-worst-review-comment-one-line-3ca94e61",
    "days_left": 1
   },
   {
    "source": "make.fun",
-   "id": "u-rainaaprilia-one-line-that-stops-time-ba4865a9",
-   "title": "One Line That Stops Time",
-   "deadline": "2026-12-04",
+   "id": "u-rainaaprilia-the-best-one-line-error-message-ever-edc49886",
+   "title": "The Best One-Line Error Message Ever Written",
+   "deadline": "2026-12-05",
    "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-one-line-that-stops-time-ba4865a9",
+   "url": "https://make.fun/competition/u-rainaaprilia-the-best-one-line-error-message-ever-edc49886",
    "days_left": 1
   },
   {
@@ -81,15 +90,6 @@
    "deadline": "2026-12-06",
    "amount": 20,
    "url": "https://make.fun/competition/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08",
-   "days_left": 2
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-one-liner-laugh-off-80619662",
-   "title": "One-Liner Laugh-Off",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-one-liner-laugh-off-80619662",
    "days_left": 2
   },
   {
