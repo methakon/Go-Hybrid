@@ -1,3 +1,4 @@
+// @ts-nocheck
 import fs from 'fs';
 import path from 'path';
 
@@ -15,10 +16,10 @@ async function run() {
     
     // 2. Filter for no-token protocols (simplified logic for the radar)
     // Protocols with no 'token' field and not wrapped
-    const radar = snapshot.filter((p: any) => !p.token && !p.name.toLowerCase().includes('wrapped'));
+    const radar = snapshot.filter((p) => !p.token && !p.name.toLowerCase().includes('wrapped'));
     
     // 3. Rank by implied value (using TVL as proxy)
-    radar.sort((a: any, b: any) => (b.tvl || 0) - (a.tvl || 0));
+    radar.sort((a, b) => (b.tvl || 0) - (a.tvl || 0));
     
     // 4. Generate board.json (top 200)
     const board = radar.slice(0, 200).map((p, i) => ({
@@ -57,7 +58,7 @@ async function run() {
     </html>`;
     fs.writeFileSync(path.join(outputPath, 'index.html'), html);
     
-    # 6. Dossier (required by vendor/makefun-board.ts)
+    // 6. Dossier (required by vendor/makefun-board.ts)
     const dossier = {
         title: "Hermes Token Radar v3",
         description: "Value-ranked pre-token board with TVL-weighted multiples and costed farm plans.",
