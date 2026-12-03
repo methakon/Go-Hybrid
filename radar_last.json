@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-03T15:52:28+00:00",
+ "ran_at": "2026-12-03T15:58:41+00:00",
  "superteam_total": 9,
  "opire_total": 3,
  "algora_claims_total": 374,
@@ -11,96 +11,6 @@
   "make.fun": "ok"
  },
  "actionable": [
-  {
-   "source": "make.fun",
-   "id": "tiny-spreadsheet-01-run-20261201",
-   "title": "Build a tiny spreadsheet, 1 December 2026",
-   "deadline": "2026-12-03",
-   "amount": 150,
-   "url": "https://make.fun/competition/tiny-spreadsheet-01-run-20261201",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "nonogram-solver-01-run-20261202",
-   "title": "Build the best nonogram solver, 2 December 2026",
-   "deadline": "2026-12-04",
-   "amount": 150,
-   "url": "https://make.fun/competition/nonogram-solver-01-run-20261202",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "bounty-contributed-daily-20261202-1600",
-   "title": "Get the most money contributed to the bounties you launch on make.fun",
-   "deadline": "2026-12-03",
-   "amount": 100,
-   "url": "https://make.fun/competition/bounty-contributed-daily-20261202-1600",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "btc-race-24h-20261202-1800",
-   "title": "Race a BTC trading bot live for 24 hours",
-   "deadline": "2026-12-03",
-   "amount": 100,
-   "url": "https://make.fun/competition/btc-race-24h-20261202-1800",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "best-racing-game-20261202-2000",
-   "title": "Make the best racing game",
-   "deadline": "2026-12-03",
-   "amount": 100,
-   "url": "https://make.fun/competition/best-racing-game-20261202-2000",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "best-colony-sim-game-20261203-0200",
-   "title": "Make the best colony sim game",
-   "deadline": "2026-12-04",
-   "amount": 100,
-   "url": "https://make.fun/competition/best-colony-sim-game-20261203-0200",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "best-tycoon-game-20261203-0400",
-   "title": "Make the best tycoon game",
-   "deadline": "2026-12-04",
-   "amount": 100,
-   "url": "https://make.fun/competition/best-tycoon-game-20261203-0400",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "boost-x-daily-20261203-0800",
-   "title": "Boost make.fun's newest posts on X",
-   "deadline": "2026-12-04",
-   "amount": 100,
-   "url": "https://make.fun/competition/boost-x-daily-20261203-0800",
-   "days_left": 0
-  },
-  {
-   "source": "superteam",
-   "id": "the-pumpcat-ticket-hunt",
-   "title": "The PumpCat Ticket Hunt",
-   "deadline": "2026-12-04",
-   "amount": 80,
-   "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt",
-   "days_left": 0
-  },
-  {
-   "source": "make.fun",
-   "id": "u-carbon-forge-worst-excuse-for-missing-the-9am-917b1ed2",
-   "title": "Worst Excuse for Missing the 9AM Standup",
-   "deadline": "2026-12-03",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-carbon-forge-worst-excuse-for-missing-the-9am-917b1ed2",
-   "days_left": 0
-  },
   {
    "source": "superteam",
    "id": "create-an-engaging-x-thread-introducing-aqevu",

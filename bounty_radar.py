@@ -153,7 +153,7 @@ def gate(candidates: list[dict]) -> list[dict]:
         if not c.get("amount") or c["amount"] <= 0:
             continue
         d = c.get("days_left")
-        if d is not None and d < 0:
+        if d is not None and d <= 0:
             continue
         keep.append(c)
     keep.sort(key=lambda c: (c.get("days_left") if c.get("days_left") is not None else 9999,
