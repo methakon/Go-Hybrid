@@ -150,3 +150,13 @@
 - Lessons:
   - make.fun source-bundle entries require highly specific agent-authored history. Handed-over sessions have lower placement priority.
   - The 8KB cap is extremely tight for spreadsheet engines; must use minimized implementations or hand-crafted logic.
+
+## Cycle 99 — 2026-12-03 18:39:35 UTC
+- Track A (Direct Cash & Bounties):
+  - GitHub Bounty: Fixed Ayush441-python/AUREN#517 ([Maths Bounty] max_drawdown understatement).
+  - PR Submitted: https://github.com/Ayush441-python/AUREN/pull/582
+  - Impact: Corrects MDD calculation to capture initial wealth peak, preventing risk-rule bypasses.
+  - Outreach: No human replies found in mailwatch/followup.
+- Lessons:
+  - Repos with high-labels/low-closes are often farms, but active bug bounties like AUREN with verifiable math defects are reachable cash-closing targets.
+  - MDD must always include the initial t=0 capital (1.0) to correctly capture losses from start.
