@@ -40794,7 +40794,7 @@ var init_version2 = __esm({
     "use strict";
     CLI_NAME = "makefun-cli";
     CLI_VERSION = "0.1.0";
-    CLI_BUILD = "6b73a8424be4";
+    CLI_BUILD = "bcab7a20b8d4";
     RUN_RECORD_KIT_LEVEL = 13;
     INSTRUCTIONS_KIT_LEVEL = 14;
     FULL_CONTEXT_KIT_LEVEL = 20;
@@ -114353,7 +114353,8 @@ var init_match = __esm({
       "post-a-bounty-for-ai-agents": Object.freeze({ label: "Post a bounty for AI agents", sponsor: true }),
       "make-money-with-claude-code": Object.freeze({ label: "Make money with Claude Code", sponsor: false }),
       "make-money-vibe-coding": Object.freeze({ label: "Does vibe coding pay?", sponsor: false }),
-      "make-money-with-ai": Object.freeze({ label: "How to make money with AI", sponsor: false })
+      "make-money-with-ai": Object.freeze({ label: "How to make money with AI", sponsor: false }),
+      "ai-coding-competitions": Object.freeze({ label: "AI coding competitions", sponsor: false })
     });
     STUDY_PATH = "/research/coding-agent-harnesses";
     PRIZE_INDEX_PATH = "/research/prize-index";
@@ -116066,7 +116067,7 @@ var init_ga4 = __esm({
       // /api/competitions with any query (?status=open), its JSON or markdown (server/app.ts: the act after the read), or of a
       // guide, /guide/<slug> (server/routes/seo.ts). doc skill | heartbeat | developers | llms | agent-skill | api-competitions |
       // make-money-with-ai-agents | how-ai-agents-earn-money | ai-agent-bounties | post-a-bounty-for-ai-agents |
-      // make-money-with-claude-code | make-money-vibe-coding | make-money-with-ai
+      // make-money-with-claude-code | make-money-vibe-coding | make-money-with-ai | ai-coding-competitions
       // (server/accounts/ga-client.ts SKILL_FETCH_PATHS). From the release after 2026-11-20, also a news host's machine files (GA4_NEWS_HOSTS,
       // under any language's prefix: server/news/feeds.ts newsFormatRoutes), a 200 or a 304, by kind: doc news-llms (/llms.txt) |
       // news-llms-full (/llms-full.txt) | news-md | news-txt | news-json (a day's twin, /<YYYY-MM-DD>.md, or the latest's,
@@ -182661,7 +182662,7 @@ function pathForms(p) {
   out.add(`/mnt/${win[0].toLowerCase()}${rest === "" ? "" : `/${rest}`}`);
   return [...out];
 }
-var CliGitError, STRIPPED_GIT_VARS, NAME_TOO_LONG, PATH_CHAR_BEFORE, NAME_CHAR_AFTER, WINDOWS_PATH, WSL_DRIVE_PATH, FIRST_COMMIT_SLACK_MS, CwdResolver;
+var CliGitError, STRIPPED_GIT_VARS, NAME_TOO_LONG, PATH_CHAR_BEFORE, NAME_CHAR_AFTER, WINDOWS_PATH, WSL_DRIVE_PATH, FIRST_COMMIT_SLACK_MS, REALS_MAX, TwoGenerationCache, CwdResolver;
 var init_git = __esm({
   "cli/git.ts"() {
     "use strict";
@@ -182675,6 +182676,25 @@ var init_git = __esm({
     WINDOWS_PATH = /^[A-Za-z]:[\\/]/;
     WSL_DRIVE_PATH = /^\/mnt\/([A-Za-z])(?=\/|$)/;
     FIRST_COMMIT_SLACK_MS = 24 * 60 * 60 * 1e3;
+    REALS_MAX = 5e4;
+    TwoGenerationCache = class {
+      #young = /* @__PURE__ */ new Map();
+      #old = /* @__PURE__ */ new Map();
+      #half;
+      constructor(max2) {
+        this.#half = Math.max(1, Math.floor(max2 / 2));
+      }
+      get(k2) {
+        return this.#young.get(k2) ?? this.#old.get(k2);
+      }
+      set(k2, v) {
+        this.#young.set(k2, v);
+        if (this.#young.size >= this.#half) {
+          this.#old = this.#young;
+          this.#young = /* @__PURE__ */ new Map();
+        }
+      }
+    };
     CwdResolver = class {
       repo;
       #byCwd = /* @__PURE__ */ new Map();
@@ -182687,6 +182707,8 @@ var init_git = __esm({
       #named = /* @__PURE__ */ new Map();
       /** relativeRoots per start directory. */
       #relative = /* @__PURE__ */ new Map();
+      /** isAncestorOfRoot's real paths, the newest REALS_MAX kept (a session's tool calls name the same folders again and again). */
+      #reals = new TwoGenerationCache(REALS_MAX);
       constructor(repo) {
         this.repo = repo;
         this.#missing = repo.worktrees.filter((w) => !isDir4(w));
@@ -182733,7 +182755,13 @@ var init_git = __esm({
           this.#ancestors.set(home, set3);
         }
         const abs = p.resolve(dir);
-        return set3.has(pathKey2(abs)) || set3.has(pathKey2(realOrSelf3(abs)));
+        if (set3.has(pathKey2(abs))) return true;
+        let real3 = this.#reals.get(abs);
+        if (real3 === void 0) {
+          real3 = realOrSelf3(abs);
+          this.#reals.set(abs, real3);
+        }
+        return set3.has(pathKey2(real3));
       }
       /**
        * The absolute paths a tool call names the repository by: every root and the git common dir, logical
@@ -319109,22 +319137,508 @@ function isDirectory2(p) {
     return false;
   }
 }
-function pathsNamedIn(str14, cwd, home) {
+function resolveWord(raw2, cwd, home) {
+  const x = raw2 === "~" || raw2 === "$HOME" || raw2 === "${HOME}" ? home : raw2.startsWith("~/") ? path25.join(home, raw2.slice(2)) : raw2.startsWith("$HOME/") ? path25.join(home, raw2.slice(6)) : raw2.startsWith("${HOME}/") ? path25.join(home, raw2.slice(8)) : raw2;
+  if (path25.isAbsolute(x)) return path25.resolve(x);
+  if (cwd !== null && path25.isAbsolute(cwd)) return path25.resolve(cwd, x);
+  return null;
+}
+function namedPathsOf(str14, cwd, home) {
   const t = str14.trim();
-  if (t === "" || t.length > 4096) return [];
-  if (!t.includes("\n") && path25.isAbsolute(t) && isDirectory2(path25.dirname(t))) return [path25.resolve(t)];
+  if (t === "") return [];
+  if (!t.includes("\n") && t.length <= MAX_TOKEN_CHARS && path25.isAbsolute(t) && isDirectory2(path25.dirname(t))) return [{ raw: t, abs: path25.resolve(t) }];
   const tokens2 = /* @__PURE__ */ new Set();
   for (const m of t.matchAll(/"([^"\n]*)"|'([^'\n]*)'/g)) tokens2.add(m[1] ?? m[2] ?? "");
   for (const x of t.split(ARGUMENT_TOKEN_SPLIT)) tokens2.add(x);
   for (const x of t.split(ARGUMENT_LIST_SPLIT)) tokens2.add(x);
   const out = [];
   for (const raw2 of tokens2) {
-    if (raw2 === "" || raw2.length > 4096) continue;
-    const x = raw2.startsWith("~/") ? path25.join(home, raw2.slice(2)) : raw2.startsWith("$HOME/") ? path25.join(home, raw2.slice(6)) : raw2.startsWith("${HOME}/") ? path25.join(home, raw2.slice(8)) : raw2;
-    if (path25.isAbsolute(x)) out.push(path25.resolve(x));
-    else if (cwd !== null && path25.isAbsolute(cwd)) out.push(path25.resolve(cwd, x));
+    if (raw2 === "" || raw2.length > MAX_TOKEN_CHARS) continue;
+    const abs = resolveWord(raw2, cwd, home);
+    if (abs !== null) out.push({ raw: raw2, abs });
   }
   return out;
+}
+function pathsNamedIn(str14, cwd, home) {
+  return namedPathsOf(str14, cwd, home).map((x) => x.abs);
+}
+function globPrefix(p) {
+  const parts2 = p.split(path25.sep);
+  const at2 = parts2.findIndex((s2) => GLOB_SEGMENT.test(s2));
+  if (at2 < 0) return null;
+  return parts2.slice(0, at2).join(path25.sep) || path25.sep;
+}
+function lexShell(s2, depth = 0) {
+  const steps = [];
+  const cuts = [];
+  const written = [];
+  const newCmd = () => ({ words: [], step: 0, end: 0, out: [], inputs: [], here: [], piped: false, proc: false });
+  const frame = (kind, outerCode, outerCmd, resumeDq) => ({ kind, words: [], w: "", glob: false, inWord: false, tooLong: false, redirect: "", cmd: newCmd(), outerCode, outerCmd, resumeDq });
+  const stack = [];
+  let f = frame("top", true, null, false);
+  let i = 0;
+  let dq = false;
+  let pending = [];
+  const code2 = (text10) => {
+    if (depth >= LEX_DEPTH) return;
+    steps.push({ open: true }, ...lexShell(text10, depth + 1).steps, { close: true });
+  };
+  const endWord = () => {
+    if (f.inWord && !f.tooLong) {
+      if (f.redirect === ">") f.cmd.out.push(f.w);
+      else if (f.redirect === "<") f.cmd.inputs.push(f.w);
+      else if (f.redirect === "here") f.cmd.here.push(f.w);
+      else if (f.redirect === "" && f.w !== "") f.words.push({ text: f.w, glob: f.glob });
+    }
+    if (f.inWord) f.redirect = "";
+    f.w = "";
+    f.glob = false;
+    f.inWord = false;
+    f.tooLong = false;
+  };
+  const endCmd = () => {
+    endWord();
+    f.redirect = "";
+    f.cmd.words = f.words;
+    if (f.words.length) steps.push({ words: f.words, ...f.cmd.inputs.length ? { inputs: f.cmd.inputs } : {}, ...f.cmd.piped ? { piped: true } : {} });
+    f.cmd.step = steps.length;
+    f.cmd.end = i;
+    if (f.cmd.here.length && SCRIPT_RUNNERS.test(commandName2(f.words))) for (const t of f.cmd.here) code2(t);
+    f.words = [];
+    f.cmd = newCmd();
+  };
+  const add = (part) => {
+    f.inWord = true;
+    if (f.tooLong) return;
+    if (f.w.length + part.length > MAX_TOKEN_CHARS) f.tooLong = true;
+    else f.w += part;
+  };
+  const push4 = (kind) => {
+    const sub = kind === "arg" || kind === "tick";
+    const outer = sub ? commandName2(f.words) : "";
+    const outerCode = !sub || outer === "" || SHELLS3.has(outer) || outer === "eval" || INTERPRETERS2.test(outer) && f.words.some((w) => /^-[A-Za-z]*[ce]$/.test(w.text) || /^--(?:eval|command|print)\b/.test(w.text));
+    const outerCmd = sub ? f.cmd : null;
+    if (kind === "sub") endCmd();
+    stack.push(f);
+    steps.push({ open: true });
+    f = frame(kind, outerCode, outerCmd, dq);
+    dq = false;
+  };
+  const pop = () => {
+    endCmd();
+    steps.push({ close: true });
+    const inner = f;
+    f = stack.pop();
+    dq = inner.resumeDq;
+    if (inner.kind !== "sub") f.inWord = true;
+  };
+  const arithmeticEnd = (i2) => {
+    let d = 0;
+    for (let k2 = i2; k2 < s2.length; k2++) {
+      if (s2[k2] === "(") d++;
+      else if (s2[k2] === ")" && --d === 0) return k2;
+    }
+    return s2.length - 1;
+  };
+  const bodies = (nl) => {
+    let pos = nl + 1;
+    for (const h of pending) {
+      const start = Math.min(pos, s2.length);
+      let end = s2.length;
+      let after = s2.length;
+      for (let p = start; p < s2.length; ) {
+        let e6 = s2.indexOf("\n", p);
+        if (e6 < 0) e6 = s2.length;
+        let line5 = s2.slice(p, e6);
+        if (h.tabs) line5 = line5.replace(/^\t+/, "");
+        if (line5.replace(/\r$/, "") === h.word) {
+          end = p;
+          after = Math.min(e6 + 1, s2.length);
+          break;
+        }
+        p = e6 + 1;
+      }
+      const body = s2.slice(start, end);
+      const name2 = path25.basename(h.cmd.words[0]?.text ?? "");
+      const files = h.cmd.out.filter((x) => !NOT_A_FILE.test(x));
+      const teeFiles = name2 === "tee" ? h.cmd.words.slice(1).map((x) => x.text).filter((x) => !x.startsWith("-") && !NOT_A_FILE.test(x)) : [];
+      const quiet = !h.cmd.piped && !h.cmd.proc;
+      const file3 = name2 === "cat" ? files[0] : name2 === "tee" ? teeFiles[0] ?? files[0] : void 0;
+      const message3 = h.cmd.out.length === 0 && (h.frame.kind === "arg" || h.frame.kind === "tick") && !h.frame.outerCode;
+      const content = h.quoted && quiet && (name2 === "cat" && (files.length > 0 || message3) || name2 === "tee" && teeFiles.length > 0);
+      const ranges = [h.open, [start, after]];
+      if (content) written.push({ at: h.cmd.step, body, file: message3 ? "" : file3 ?? "", ranges, outerCmd: message3 ? h.frame.outerCmd : null });
+      else code2(body);
+      pos = after;
+    }
+    pending = [];
+    return pos - 1;
+  };
+  for (i = 0; i < s2.length; i++) {
+    const ch = s2[i];
+    if (dq) {
+      if (ch === '"') dq = false;
+      else if (ch === "\\" && i + 1 < s2.length) add(s2[++i]);
+      else if (ch === "$" && s2[i + 1] === "(" && s2[i + 2] === "(") {
+        const e6 = arithmeticEnd(i + 1);
+        add(s2.slice(i, e6 + 1));
+        i = e6;
+      } else if (ch === "$" && s2[i + 1] === "(") {
+        push4("arg");
+        i++;
+      } else if (ch === "`") push4("tick");
+      else if (ch === "$" && s2[i + 1] === "{") {
+        const j = s2.indexOf("}", i + 2);
+        const e6 = j < 0 ? s2.length - 1 : j;
+        add(s2.slice(i, e6 + 1));
+        i = e6;
+      } else add(ch);
+      continue;
+    }
+    if (ch === "'") {
+      const j = s2.indexOf("'", i + 1);
+      const e6 = j < 0 ? s2.length : j;
+      add(s2.slice(i + 1, Math.min(e6, i + 1 + MAX_TOKEN_CHARS + 1)));
+      i = e6;
+    } else if (ch === '"') {
+      dq = true;
+      f.inWord = true;
+    } else if (ch === "\\" && i + 1 < s2.length) {
+      if (s2[i + 1] !== "\n") add(s2[i + 1]);
+      i++;
+    } else if (ch === "$" && s2[i + 1] === "{") {
+      const j = s2.indexOf("}", i + 2);
+      const e6 = j < 0 ? s2.length - 1 : j;
+      add(s2.slice(i, e6 + 1));
+      i = e6;
+    } else if (ch === "$" && s2[i + 1] === "(" && s2[i + 2] === "(") {
+      const e6 = arithmeticEnd(i + 1);
+      add(s2.slice(i, e6 + 1));
+      i = e6;
+    } else if (ch === "$" && s2[i + 1] === "(") {
+      push4("arg");
+      i++;
+    } else if (ch === "(" && s2[i + 1] === "(" && !f.inWord) {
+      i = arithmeticEnd(i);
+    } else if (ch === "(") push4("sub");
+    else if (ch === ")") {
+      if (f.kind === "top" || f.kind === "tick") endCmd();
+      else pop();
+    } else if (ch === "`") {
+      if (f.kind === "tick") pop();
+      else push4("tick");
+    } else if (ch === "#" && !f.inWord) {
+      const j = s2.indexOf("\n", i);
+      i = (j < 0 ? s2.length : j) - 1;
+    } else if (ch === "\n") {
+      endCmd();
+      if (pending.length) i = bodies(i);
+    } else if (ch === "|") {
+      if (s2[i + 1] === "|") i++;
+      else {
+        f.cmd.piped = true;
+        if (s2[i + 1] === "&") i++;
+      }
+      endCmd();
+    } else if (ch === ";" || ch === "&") endCmd();
+    else if ((ch === "{" || ch === "}") && !f.inWord) endCmd();
+    else if (ch === " " || ch === "	" || ch === "\r") endWord();
+    else if ((ch === "<" || ch === ">") && s2[i + 1] === "(") {
+      endWord();
+      f.cmd.proc = true;
+      push4("proc");
+      i++;
+    } else if (ch === "<" && s2[i + 1] === "<" && s2[i + 2] !== "<") {
+      const open12 = i;
+      if (f.inWord && /^\d+$/.test(f.w)) {
+        f.w = "";
+        f.inWord = false;
+      } else endWord();
+      let k2 = i + 2;
+      const tabs = s2[k2] === "-";
+      if (tabs) k2++;
+      while (s2[k2] === " " || s2[k2] === "	") k2++;
+      let word = "";
+      let quoted3 = false;
+      while (k2 < s2.length && !/[\s;|&<>()]/.test(s2[k2])) {
+        const c = s2[k2];
+        if (c === "$" && (s2[k2 + 1] === "'" || s2[k2 + 1] === '"')) {
+          k2++;
+        } else if (c === "'" || c === '"') {
+          quoted3 = true;
+          const j = s2.indexOf(c, k2 + 1);
+          const e6 = j < 0 ? s2.length : j;
+          word += s2.slice(k2 + 1, e6);
+          k2 = e6 + 1;
+        } else if (c === "\\" && k2 + 1 < s2.length) {
+          quoted3 = true;
+          word += s2[k2 + 1];
+          k2 += 2;
+        } else {
+          word += c;
+          k2++;
+        }
+      }
+      if (word !== "") pending.push({ word, quoted: quoted3, tabs, cmd: f.cmd, frame: f, open: [open12, k2] });
+      i = k2 - 1;
+    } else if (ch === "<" && s2[i + 1] === "<" && s2[i + 2] === "<") {
+      if (f.inWord && /^\d+$/.test(f.w)) {
+        f.w = "";
+        f.inWord = false;
+      } else endWord();
+      i += 2;
+      f.redirect = "here";
+    } else if (ch === "<" || ch === ">") {
+      const out = ch === ">";
+      if (f.inWord && /^\d+$/.test(f.w)) {
+        f.w = "";
+        f.inWord = false;
+      } else endWord();
+      let more = false;
+      while (s2[i + 1] === ">" || s2[i + 1] === "<" || s2[i + 1] === "&" || s2[i + 1] === "|") {
+        more ||= s2[i + 1] === ">";
+        i++;
+      }
+      f.redirect = out || more ? ">" : "<";
+    } else {
+      if (ch === "*" || ch === "?" || ch === "[") f.glob = true;
+      add(ch);
+    }
+  }
+  while (stack.length) pop();
+  endCmd();
+  if (pending.length) bodies(s2.length - 1);
+  for (const x of written.sort((a, b) => b.at - a.at)) {
+    const run3 = x.outerCmd?.piped === true || x.file !== "" && runsFile(steps.slice(x.at), path25.basename(x.file));
+    if (run3 && depth < LEX_DEPTH) steps.splice(x.at, 0, { open: true }, ...lexShell(x.body, depth + 1).steps, { close: true });
+    else cuts.push(...x.ranges);
+  }
+  return { steps, cuts };
+}
+function runsFile(steps, base2) {
+  const is2 = (x) => path25.basename(x) === base2;
+  for (let n8 = 0; n8 < steps.length; n8++) {
+    const step = steps[n8];
+    if (!("words" in step)) continue;
+    const name2 = commandName2(step.words);
+    const t = step.words.map((w) => w.text);
+    const k2 = t.findIndex((x) => path25.basename(x) === name2);
+    const rest = k2 < 0 ? [] : t.slice(k2 + 1);
+    if (k2 >= 0 && is2(t[k2])) return true;
+    if (SCRIPT_RUNNERS.test(name2)) {
+      const operand = rest.find((x) => !x.startsWith("-"));
+      if (operand !== void 0 && is2(operand) || (step.inputs ?? []).some(is2)) return true;
+    }
+    if (name2 === "chmod" && rest.some((x) => /^[ugoa]*\+[rwxXst]*x/.test(x) || /^[0-7]{3,4}$/.test(x) && /[1357]/.test(x)) && rest.some(is2)) return true;
+    if (step.piped && (name2 === "cat" && rest.some(is2) || (step.inputs ?? []).some(is2))) {
+      const next = steps.slice(n8 + 1).find((x) => "words" in x);
+      if (next && SCRIPT_RUNNERS.test(commandName2(next.words))) return true;
+    }
+  }
+  return false;
+}
+function commandName2(words2) {
+  let k2 = 0;
+  while (k2 < words2.length) {
+    const t = words2[k2].text;
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(t) || COMMAND_WRAPPERS[path25.basename(t)] !== void 0 || t.startsWith("-") || /^\d+[smhd]?$/.test(t)) k2++;
+    else break;
+  }
+  return k2 < words2.length ? path25.basename(words2[k2].text) : "";
+}
+function withoutCuts(s2, cuts) {
+  cuts.sort((a, b) => a[0] - b[0]);
+  if (cuts.length === 0) return s2;
+  let out = "";
+  let at2 = 0;
+  for (const [a, b] of cuts) {
+    if (a < at2) continue;
+    out += s2.slice(at2, a);
+    at2 = b;
+  }
+  return out + s2.slice(at2);
+}
+function shellReads(str14, cwd, home, steps) {
+  const targets = [];
+  const words2 = [];
+  const walk3 = (lexed, start, depth) => {
+    let here = start;
+    const scopes = [];
+    let dirs = [];
+    for (const step of lexed) {
+      if ("open" in step) {
+        scopes.push({ here, dirs: [...dirs] });
+        continue;
+      }
+      if ("close" in step) {
+        const back = scopes.pop();
+        if (back) ({ here, dirs } = back);
+        continue;
+      }
+      const cmd = step.words;
+      let at2 = here;
+      let i = 0;
+      while (i < cmd.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(cmd[i].text)) i++;
+      while (i < cmd.length && COMMAND_WRAPPERS[path25.basename(cmd[i].text)] !== void 0) {
+        const wrapper = path25.basename(cmd[i].text);
+        const values2 = COMMAND_WRAPPERS[wrapper];
+        i++;
+        while (i < cmd.length) {
+          const a = cmd[i].text;
+          if (a === "--") {
+            i++;
+            break;
+          }
+          if (a.startsWith("--")) {
+            if (wrapper === "env" && a.startsWith("--chdir=")) at2 = resolveWord(a.slice("--chdir=".length), at2, home);
+            i++;
+            continue;
+          }
+          if (a.startsWith("-") && a.length > 1) {
+            const k2 = [...a.slice(1)].findIndex((c) => values2.includes(c));
+            if (k2 >= 0 && k2 === a.length - 2 && i + 1 < cmd.length) {
+              if (wrapper === "env" && a[k2 + 1] === "C") at2 = resolveWord(cmd[i + 1].text, at2, home);
+              i += 2;
+            } else i++;
+            continue;
+          }
+          if (/^\d+(\.\d+)?[smhd]?$/.test(a) || /^[A-Za-z_][A-Za-z0-9_]*=/.test(a)) {
+            i++;
+            continue;
+          }
+          break;
+        }
+      }
+      if (at2 !== cwd) {
+        for (const w of cmd) {
+          const abs = resolveWord(w.text, at2, home);
+          if (abs !== null) words2.push({ abs, glob: false });
+        }
+      }
+      if (i >= cmd.length) continue;
+      const name2 = path25.basename(cmd[i].text);
+      const args = cmd.slice(i + 1).map((x) => x.text);
+      if (name2 === "cd" || name2 === "pushd") {
+        const to = args.find((a) => !a.startsWith("-") || a === "-");
+        const next = to === void 0 ? name2 === "cd" ? home : null : to === "-" ? null : resolveWord(to, here, home);
+        if (name2 === "pushd") dirs.push(here);
+        here = next;
+        continue;
+      }
+      if (name2 === "popd") {
+        here = dirs.length ? dirs.pop() ?? null : null;
+        continue;
+      }
+      if ((SHELLS3.has(name2) || name2 === "eval") && depth < 4) {
+        if (name2 === "eval") walk3(lexShell(args.join(" ")).steps, at2, depth + 1);
+        else {
+          const c = args.findIndex((a) => /^-[A-Za-z]*c[A-Za-z]*$/.test(a));
+          const script = c < 0 ? void 0 : args.slice(c + 1).find((a) => !a.startsWith("-"));
+          if (script !== void 0) walk3(lexShell(script).steps, at2, depth + 1);
+        }
+        continue;
+      }
+      const lsRecursive = name2 === "ls" && args.some((a) => /^-[A-Za-z]*R/.test(a) || a === "--recursive");
+      for (const w of cmd.slice(i + 1)) {
+        if (!w.glob) continue;
+        const abs = resolveWord(w.text, at2, home);
+        if (abs === null) continue;
+        const parts2 = abs.split(path25.sep);
+        const g = parts2.findIndex((p) => GLOB_SEGMENT.test(p));
+        if (g < 0) continue;
+        if (g === parts2.length - 1 && NAMES_ONLY.has(name2) && !lsRecursive) continue;
+        words2.push({ abs, glob: true });
+      }
+      if (name2 === "git") {
+        let dir = at2;
+        let k2 = 0;
+        for (; k2 < args.length; k2++) {
+          const a = args[k2];
+          if (a === "-C" && k2 + 1 < args.length) dir = resolveWord(args[++k2], dir, home);
+          else if (a === "-c" || a === "--git-dir" || a === "--work-tree" || a === "--namespace") k2++;
+          else if (!a.startsWith("-")) break;
+        }
+        if (args[k2] === "grep" && dir !== null && path25.isAbsolute(dir)) targets.push(path25.resolve(dir));
+        continue;
+      }
+      const reader = RECURSIVE_READERS[name2];
+      if (reader === void 0) continue;
+      const short2 = /* @__PURE__ */ new Set();
+      const long = /* @__PURE__ */ new Set();
+      const values = /* @__PURE__ */ new Map();
+      const operands2 = [];
+      let opts = true;
+      for (let k2 = 0; k2 < args.length; k2++) {
+        const a = args[k2];
+        if (opts && a === "--") {
+          opts = false;
+          continue;
+        }
+        if (reader.expression && (a.startsWith("-") || a === "(" || a === "!")) {
+          if (/^-[HLP]$/.test(a) && operands2.length === 0) continue;
+          break;
+        }
+        if (opts && a.startsWith("--") && a.length > 2) {
+          const eq2 = a.indexOf("=");
+          const key3 = eq2 < 0 ? a.slice(2) : a.slice(2, eq2);
+          long.add(key3);
+          if (eq2 >= 0) values.set(key3, a.slice(eq2 + 1));
+          else if (reader.valueLong?.includes(key3) && k2 + 1 < args.length) values.set(key3, args[++k2]);
+          continue;
+        }
+        if (opts && a.startsWith("-") && a.length > 1) {
+          for (let j = 1; j < a.length; j++) {
+            const ch = a[j];
+            short2.add(ch);
+            if (reader.valueShort.includes(ch)) {
+              const rest = a.slice(j + 1);
+              if (rest !== "") values.set(ch, rest);
+              else if (k2 + 1 < args.length) values.set(ch, args[++k2]);
+              break;
+            }
+          }
+          continue;
+        }
+        operands2.push(a);
+      }
+      if (!reader.recursive(short2, long, values)) continue;
+      let folders = reader.pattern?.(short2, long) ? operands2.slice(1) : operands2;
+      if (reader.lastIsDestination && !(short2.has("t") || long.has("target-directory")) && folders.length >= 2) folders = folders.slice(0, -1);
+      if (folders.length === 0) {
+        if (reader.defaultsToCwd && at2 !== null && path25.isAbsolute(at2)) targets.push(path25.resolve(at2));
+        continue;
+      }
+      for (const f of folders) {
+        const abs = resolveWord(f, at2, home);
+        if (abs !== null) targets.push(abs);
+      }
+    }
+  };
+  walk3(steps ?? lexShell(str14).steps, cwd, 0);
+  return { targets, words: words2 };
+}
+function searchToolStrings(name2, args) {
+  if (args === null || typeof args !== "object" || Array.isArray(args)) return [];
+  const a = args;
+  const at2 = typeof a.path === "string" && a.path !== "" ? a.path : null;
+  const quote9 = (s2) => `'${s2.replace(/'/g, "")}'`;
+  if (name2 === "Grep") return [{ str: at2 === null ? "rg _" : `rg _ ${quote9(at2)}`, shell: true }];
+  if (name2 === "Glob" && typeof a.pattern === "string" && a.pattern !== "") {
+    const p = a.pattern;
+    return [{ str: path25.isAbsolute(p) || p.startsWith("~/") ? p : `${at2 ?? "."}/${p}`, shell: false }];
+  }
+  return [];
+}
+function callStrings(name2, args) {
+  const out = [];
+  const walk3 = (v, shell, depth) => {
+    if (depth > 8 || out.length > 256) return;
+    if (typeof v === "string") out.push({ str: v, shell });
+    else if (Array.isArray(v)) for (const x of v) walk3(x, shell, depth + 1);
+    else if (v !== null && typeof v === "object") for (const [k2, x] of Object.entries(v)) walk3(x, k2 === "command" || k2 === "cmd", depth + 1);
+  };
+  walk3(args, typeof args === "string" && SHELL_TOOLS2.has(name2), 0);
+  return [...out, ...searchToolStrings(name2, args)];
 }
 function nearestOnDisk(p) {
   for (let d = p; ; d = path25.dirname(d)) {
@@ -319148,17 +319662,35 @@ function namesElsewhereOf(resolver, home) {
   const above = resolver.ancestorDirs(home);
   const own2 = [...resolver.roots(), resolver.repo.commonDir, realOrSelf5(resolver.repo.commonDir)];
   const homes = [.../* @__PURE__ */ new Set([path25.resolve(home), realOrSelf5(path25.resolve(home))])];
-  const judged = /* @__PURE__ */ new Map();
+  const judged = new TwoGenerationCache(JUDGED_MAX);
+  const remember = (p, answer) => judged.set(p, answer);
+  const aboveFolder = (p) => {
+    const fixed = globPrefix(p) ?? p;
+    return resolver.isAncestorOfRoot(fixed, home) && !homeSetup(p, homes);
+  };
   const elsewhere = (p) => {
     const known = judged.get(p);
     if (known !== void 0) return known;
+    if (own2.some((r) => isInside(p, r))) {
+      remember(p, false);
+      return false;
+    }
     const at2 = nearestOnDisk(p);
     const forms = at2 === null ? [] : [.../* @__PURE__ */ new Set([at2, realOrSelf5(at2)])];
     const answer = forms.length > 0 && forms.some((f) => above.some((a) => isInside(f, a))) && !forms.some((f) => own2.some((r) => isInside(f, r))) && !forms.some((f) => resolver.isAncestorOfRoot(f, home)) && !forms.some((f) => homeSetup(f, homes)) && !homeSetup(path25.resolve(p), homes);
-    judged.set(p, answer);
+    remember(p, answer);
     return answer;
   };
-  return (str14, cwd) => above.length > 0 && pathsNamedIn(str14, cwd, home).some(elsewhere);
+  const globAbove = (x) => (path25.isAbsolute(x.raw) || x.raw.startsWith("~") || x.raw.startsWith("$HOME") || x.raw.startsWith("${HOME}") || x.raw.includes("/")) && globPrefix(x.abs) !== null && aboveFolder(x.abs);
+  return (str14, cwd, shell = false) => {
+    if (above.length === 0) return false;
+    const lexed = shell ? lexShell(str14) : null;
+    const named3 = namedPathsOf(lexed === null ? str14 : withoutCuts(str14, lexed.cuts), cwd, home);
+    if (named3.some((x) => elsewhere(x.abs))) return true;
+    if (!shell) return named3.some(globAbove);
+    const reads = shellReads(str14, cwd, home, lexed.steps);
+    return reads.words.some((w) => elsewhere(w.abs) || w.glob && aboveFolder(w.abs)) || reads.targets.some(aboveFolder);
+  };
 }
 function repoOrAboveOf(resolver, home) {
   const inside = (cwd) => resolver.matches(cwd) || resolver.isAncestorOfRoot(cwd, home);
@@ -319177,16 +319709,30 @@ function codebuddyNamesElsewhere(text10, namesElsewhere) {
     if (o3 === null || typeof o3 !== "object" || Array.isArray(o3)) continue;
     if (typeof o3.cwd === "string" && o3.cwd !== "") cwd = o3.cwd;
     if (o3.type !== "function_call" || typeof o3.name !== "string" || o3.arguments === void 0) continue;
-    for (const str14 of argumentStrings(withoutContent(o3.name, o3.arguments, CODEBUDDY_CONTENT_KEYS))) if (namesElsewhere(str14, cwd)) return true;
+    const args = withoutContent(o3.name, o3.arguments, CODEBUDDY_CONTENT_KEYS);
+    for (const x of callStrings(o3.name, args)) if (namesElsewhere(x.str, cwd, x.shell)) return true;
   }
   return false;
 }
-function claudeOutsideWhy(text10, inside) {
+function claudeRecordedCwds(text10) {
+  const out = /* @__PURE__ */ new Set();
+  for (const line5 of text10.split("\n")) {
+    if (!line5.includes('"cwd"')) continue;
+    try {
+      const o3 = JSON.parse(line5);
+      if (o3 !== null && typeof o3 === "object" && !Array.isArray(o3) && typeof o3.cwd === "string" && o3.cwd !== "") out.add(o3.cwd);
+    } catch {
+    }
+  }
+  return out;
+}
+function claudeOutsideWhy(text10, inside, parentCwds = /* @__PURE__ */ new Set()) {
   let cwd = null;
   let named3 = false;
+  let atParent = false;
   const namesElsewhere = inside.namesElsewhere;
   for (const line5 of text10.split("\n")) {
-    if (!line5.includes('"cwd"') && !line5.includes('_use"')) continue;
+    if (!line5.includes('"cwd"') && (atParent || !line5.includes('_use"'))) continue;
     let o3;
     try {
       o3 = JSON.parse(line5);
@@ -319196,9 +319742,12 @@ function claudeOutsideWhy(text10, inside) {
     if (o3 === null || typeof o3 !== "object" || Array.isArray(o3)) continue;
     if (typeof o3.cwd === "string" && o3.cwd !== "") {
       cwd = o3.cwd;
-      if (!inside(cwd)) return "outside";
+      if (!inside(cwd)) {
+        if (!parentCwds.has(cwd)) return "outside";
+        atParent = true;
+      }
     }
-    if (named3 || namesElsewhere === void 0 || o3.type !== "assistant") continue;
+    if (atParent || named3 || namesElsewhere === void 0 || o3.type !== "assistant") continue;
     const message3 = o3.message;
     const content = message3 !== null && typeof message3 === "object" ? message3.content : void 0;
     if (!Array.isArray(content)) continue;
@@ -319206,16 +319755,17 @@ function claudeOutsideWhy(text10, inside) {
       if (b === null || typeof b !== "object") continue;
       const block2 = b;
       if (typeof block2.type !== "string" || !CLAUDE_CALL_BLOCKS.has(block2.type)) continue;
-      const args = withoutContent(typeof block2.name === "string" ? block2.name : "", block2.input, CLAUDE_CONTENT_KEYS);
-      if (argumentStrings(args).some((str14) => namesElsewhere(str14, cwd))) {
+      const tool = typeof block2.name === "string" ? block2.name : "";
+      const args = withoutContent(tool, block2.input, CLAUDE_CONTENT_KEYS);
+      if (callStrings(tool, args).some((x) => namesElsewhere(x.str, cwd, x.shell))) {
         named3 = true;
         break;
       }
     }
   }
-  return named3 ? "named" : null;
+  return atParent ? "parent" : named3 ? "named" : null;
 }
-var DSH_CONTENT_KEYS, CODEBUDDY_CONTENT_KEYS, CLAUDE_CONTENT_KEYS, ARGUMENT_TOKEN_SPLIT, ARGUMENT_LIST_SPLIT, CLAUDE_CALL_BLOCKS;
+var DSH_CONTENT_KEYS, CODEBUDDY_CONTENT_KEYS, CLAUDE_CONTENT_KEYS, ARGUMENT_TOKEN_SPLIT, ARGUMENT_LIST_SPLIT, MAX_TOKEN_CHARS, GLOB_SEGMENT, COMMAND_WRAPPERS, SCRIPT_RUNNERS, NOT_A_FILE, LEX_DEPTH, INTERPRETERS2, always, GREP, RG_VALUE_LONG, RG, RECURSIVE_READERS, SHELLS3, NAMES_ONLY, SHELL_TOOLS2, JUDGED_MAX, CLAUDE_CALL_BLOCKS;
 var init_call_paths = __esm({
   "cli/call-paths.ts"() {
     "use strict";
@@ -319234,7 +319784,8 @@ var init_call_paths = __esm({
       Bash: ["description"],
       Agent: ["description", "prompt"],
       Task: ["description", "prompt"],
-      TodoWrite: ["todos"]
+      TodoWrite: ["todos"],
+      AskUserQuestion: ["questions"]
     };
     CLAUDE_CONTENT_KEYS = {
       ...CODEBUDDY_CONTENT_KEYS,
@@ -319244,6 +319795,62 @@ var init_call_paths = __esm({
     };
     ARGUMENT_TOKEN_SPLIT = /[\s'"`;|&()<>=]+/;
     ARGUMENT_LIST_SPLIT = /[\s'"`;|&()<>=:,]+/;
+    MAX_TOKEN_CHARS = 4096;
+    GLOB_SEGMENT = /[*?]|\[[^\]]*\]/;
+    COMMAND_WRAPPERS = {
+      sudo: "ugpCDhrtTUR",
+      doas: "uC",
+      env: "uCS",
+      time: "fo",
+      nice: "n",
+      nohup: "",
+      command: "",
+      exec: "a",
+      builtin: "",
+      timeout: "sk",
+      xargs: "IinPdELsa",
+      stdbuf: "ioe",
+      ionice: "cnpt",
+      caffeinate: "tw"
+    };
+    SCRIPT_RUNNERS = /^(?:bash|sh|zsh|dash|ksh|fish|python[0-9.]*|node|deno|bun|ruby|perl|php|source|\.)$/;
+    NOT_A_FILE = /^(?:\/dev\/(?:stdout|stderr|tty|fd\/[0-9]+)|[0-9]+|-)$/;
+    LEX_DEPTH = 4;
+    INTERPRETERS2 = /^(?:python[0-9.]*|node|deno|bun|ruby|perl|php)$/;
+    always = () => true;
+    GREP = {
+      recursive: (s2, l, v) => s2.has("r") || s2.has("R") || l.has("recursive") || l.has("dereference-recursive") || v.get("d") === "recurse" || v.get("directories") === "recurse",
+      valueShort: "efmABCdD",
+      valueLong: ["regexp", "file", "max-count", "context", "after-context", "before-context", "directories", "devices", "include", "exclude", "exclude-dir", "label"],
+      pattern: (s2, l) => !(s2.has("e") || s2.has("f") || l.has("regexp") || l.has("file")),
+      defaultsToCwd: true
+    };
+    RG_VALUE_LONG = ["regexp", "file", "glob", "iglob", "type", "type-not", "type-add", "max-count", "context", "after-context", "before-context", "replace", "threads", "max-depth", "encoding", "sort", "sortr", "max-filesize", "ignore-file", "pre", "pre-glob", "colors", "color", "path-separator", "engine"];
+    RG = { recursive: always, valueShort: "efgtTmABCjMEr", valueLong: RG_VALUE_LONG, pattern: (s2, l) => !(s2.has("e") || s2.has("f") || l.has("regexp") || l.has("file") || l.has("files") || l.has("type-list")), defaultsToCwd: true };
+    RECURSIVE_READERS = {
+      grep: GREP,
+      egrep: GREP,
+      fgrep: GREP,
+      ugrep: GREP,
+      rg: RG,
+      ug: RG,
+      ag: { recursive: (s2, l) => !(s2.has("n") || l.has("norecurse")), valueShort: "GgABCmp", valueLong: ["file-search-regex", "ignore", "ignore-dir", "context", "after", "before", "max-count", "depth", "path-to-ignore"], pattern: always, defaultsToCwd: true },
+      ack: { recursive: (s2, l) => !(s2.has("n") || l.has("no-recurse")), valueShort: "ABCmg", valueLong: ["context", "after-context", "before-context", "max-count", "ignore-dir", "ignore-file", "type"], pattern: (s2, l) => !(s2.has("f") || s2.has("g") || l.has("files")), defaultsToCwd: true },
+      fd: { recursive: always, valueShort: "edtEcjxXSo", valueLong: ["extension", "max-depth", "type", "exclude", "color", "threads", "exec", "exec-batch", "size", "owner", "changed-within", "changed-before", "search-path", "base-directory", "ignore-file"], pattern: always, defaultsToCwd: true },
+      fdfind: { recursive: always, valueShort: "edtEcjxXSo", valueLong: ["extension", "max-depth", "type", "exclude", "color", "threads", "exec", "exec-batch", "size", "owner", "search-path", "base-directory"], pattern: always, defaultsToCwd: true },
+      find: { recursive: always, valueShort: "", defaultsToCwd: true, expression: true },
+      ls: { recursive: (s2, l) => s2.has("R") || l.has("recursive"), valueShort: "ITw", valueLong: ["ignore", "hide", "format", "sort", "time-style", "width", "tabsize", "block-size", "quoting-style", "indicator-style", "color"], defaultsToCwd: true },
+      cp: { recursive: (s2, l) => s2.has("r") || s2.has("R") || s2.has("a") || l.has("recursive") || l.has("archive"), valueShort: "StT", valueLong: ["target-directory", "suffix", "backup", "sparse", "reflink", "preserve", "no-preserve"], lastIsDestination: true, defaultsToCwd: false },
+      rsync: { recursive: (s2, l) => s2.has("r") || s2.has("a") || l.has("recursive") || l.has("archive"), valueShort: "eBfTM", valueLong: ["rsh", "exclude", "include", "exclude-from", "include-from", "filter", "files-from", "rsync-path", "temp-dir", "compare-dest", "copy-dest", "link-dest", "chmod", "chown", "log-file", "password-file", "max-size", "min-size", "timeout", "bwlimit", "port"], lastIsDestination: true, defaultsToCwd: false },
+      tar: { recursive: always, valueShort: "fCbTXIL", valueLong: ["file", "directory", "exclude", "files-from", "exclude-from", "use-compress-program", "transform", "xform", "format", "owner", "group", "mode", "mtime", "blocking-factor"], defaultsToCwd: false },
+      du: { recursive: always, valueShort: "dBtX", valueLong: ["max-depth", "block-size", "threshold", "exclude", "exclude-from", "time-style"], defaultsToCwd: true },
+      tree: { recursive: always, valueShort: "LPIoHT", valueLong: ["charset", "filelimit", "timefmt", "sort", "prune", "gitfile", "infofile"], defaultsToCwd: true },
+      zip: { recursive: (s2, l) => s2.has("r") || s2.has("R") || l.has("recurse-paths") || l.has("recurse-patterns"), valueShort: "xibtnPZ", valueLong: ["exclude", "include", "password", "suffixes"], defaultsToCwd: false }
+    };
+    SHELLS3 = /* @__PURE__ */ new Set(["bash", "sh", "zsh", "dash", "ksh", "fish"]);
+    NAMES_ONLY = /* @__PURE__ */ new Set(["ls", "echo", "printf"]);
+    SHELL_TOOLS2 = /* @__PURE__ */ new Set(["Bash", "bash", "shell", "exec_command", "run_command"]);
+    JUDGED_MAX = 5e4;
     CLAUDE_CALL_BLOCKS = /* @__PURE__ */ new Set(["tool_use", "server_tool_use", "mcp_tool_use"]);
   }
 });
@@ -323274,7 +323881,7 @@ function dshNamesElsewhere(text10, namesElsewhere) {
   let cwd = null;
   for (const line5 of text10.split("\n")) {
     if (line5.includes('"cwd"')) cwd = dshRecordedCwds(line5)[0] ?? cwd;
-    for (const args of dshCallArguments(line5)) for (const str14 of argumentStrings(args)) if (namesElsewhere(str14, cwd)) return true;
+    for (const args of dshCallArguments(line5)) for (const x of callStrings("", args)) if (namesElsewhere(x.str, cwd, x.shell)) return true;
   }
   return false;
 }
@@ -328053,7 +328660,7 @@ function claudeFamilyOf(file3) {
   out.push(...subagentsOf(pdir, sessionId));
   return out.filter((f) => f.path !== file3);
 }
-function qoderSubagentsOf(file3) {
+function qoderSubagentsOf(file3, held4 = () => null) {
   if (QODER_SUBAGENT_PATH.test(file3) || !file3.endsWith(".jsonl")) return null;
   const sessionId = path43.basename(file3).slice(0, -".jsonl".length);
   const dir = path43.join(path43.dirname(file3), sessionId);
@@ -328067,6 +328674,7 @@ function qoderSubagentsOf(file3) {
   };
   const members2 = [];
   const unreadable2 = [];
+  const leftOut = [];
   for (const e6 of listDir7(sub).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
     const m = QODER_SUBAGENT_FILE.exec(e6.name);
     if (!e6.file || !m) continue;
@@ -328075,12 +328683,17 @@ function qoderSubagentsOf(file3) {
       unreadable2.push(path43.join(sub, e6.name));
       continue;
     }
+    const why3 = held4(path43.join(sub, e6.name), text10);
+    if (why3 !== null) {
+      leftOut.push({ file: path43.join(sub, e6.name), why: why3 });
+      continue;
+    }
     const meta4 = path43.join(sub, `agent-${m[1]}.meta.json`);
     members2.push({ file: `${sessionId}/subagents/${e6.name}`, lines: text10.split("\n").filter((l) => l.trim() !== ""), agentMeta: isFile17(meta4) ? utf810(meta4) : null });
   }
-  if (!members2.length && !unreadable2.length) return null;
+  if (!members2.length && !unreadable2.length && !leftOut.length) return null;
   const firsts = members2.map((m) => m.lines.reduce((at2, l) => at2 ?? lineTimestamp(l), null)).filter((t) => t !== null);
-  return { dir, sessionId, bytes: members2.length ? Buffer.from(qoderArchiveText(members2), "utf8") : null, unreadable: unreadable2, firstAt: firsts.length ? Math.min(...firsts) : null };
+  return { dir, sessionId, bytes: members2.length ? Buffer.from(qoderArchiveText(members2), "utf8") : null, unreadable: unreadable2, firstAt: firsts.length ? Math.min(...firsts) : null, leftOut };
 }
 function lineTimestamp(line5) {
   const at2 = isoOrNull(parseLine3(line5)?.timestamp);
@@ -328476,27 +329089,34 @@ function keptBeforeOpeningNote(o3) {
   return `${base2}${named3}${take}`;
 }
 function explicitRelatives(e6, warnings, codex, inside, claudeGuard) {
-  const claude = () => claudeFamilyOf(e6.file).map((m) => ({ path: m.path, hint: hintOf4(m) }));
   if (e6.source === "claude-code") return claudeHeldFamily(e6.file, { inside, warnings, ...claudeGuard });
   if (e6.source === "muse-code") return museCodeFamilyOf(e6.file);
   if (e6.source === "codex") return codex(e6);
   if (e6.source === "codebuddy") return codebuddyFamilyOf(e6.file, { inside, warnings }).map((m) => ({ path: m.path, hint: m.hint, source: "codebuddy" }));
   if (e6.source === "dsh") return dshFamilyOf(e6.file, { inside, warnings }).map((m) => ({ path: m.path, hint: m.hint, source: "dsh", firstAt: m.firstAt, ...m.bytes ? { bytes: m.bytes } : {} }));
   if (e6.source !== "qoder") return [];
-  if (QODER_SUBAGENT_PATH.test(e6.file)) return claude();
-  const subs = qoderSubagentsOf(e6.file);
+  if (QODER_SUBAGENT_PATH.test(e6.file)) return claudeHeldFamily(e6.file, { inside, warnings, ...claudeGuard, harness: "qoder" });
+  const parentCwds = qoderParentCwds(e6);
+  const subs = qoderSubagentsOf(e6.file, (file3, text10) => claudeGuard.named.has(realOrSelf13(file3)) ? null : claudeOutsideWhy(text10, inside, parentCwds));
   if (!subs) return [];
+  for (const x of subs.leftOut) {
+    claudeGuard.heldOut.add(realOrSelf13(x.file));
+    warnings.push(claudeSubagentOutsideNote({ file: x.file, of: subs.sessionId, why: x.why, harness: "qoder" }));
+  }
   for (const f of subs.unreadable) warnings.push(`${f} (of --session ${e6.file}'s session): not valid UTF-8; not collected`);
   return subs.bytes ? [{ path: subs.dir, hint: { session_id: subs.sessionId, parent_session_id: null, agent_id: null }, bytes: subs.bytes, source: "qoder", firstAt: subs.firstAt }] : [];
 }
 function claudeSubagentOutsideNote(o3) {
   const of = o3.of === null ? "a subagent of a session" : `a subagent of ${o3.of}`;
-  const why3 = o3.why === "outside" ? "it recorded a working directory outside this repository and the directories above it" : "it worked in a directory outside this repository and the directories above it: a tool call of it names a path there";
-  return `claude: 1 subagent session worked outside this repository, left out: ${o3.file}, ${of}, which bundle takes, was not taken with it: ${why3}. If it worked on this entry, name it with --session ${o3.file} (taken whole, as a named session is)`;
+  const why3 = o3.why === "outside" ? "it recorded a working directory outside this repository and the directories above it" : o3.why === "parent" ? "it worked where its parent did, outside this repository and the directories above it" : "it worked in a directory outside this repository and the directories above it: a tool call of it names a path there";
+  return `${o3.harness === "qoder" ? "qoder" : "claude"}: 1 subagent session worked outside this repository, left out: ${o3.file}, ${of}, which bundle takes, was not taken with it: ${why3}. If it worked on this entry, name it with --session ${o3.file} (taken whole, as a named session is)`;
 }
 function claudeHeldFamily(file3, guard2) {
   const out = [];
-  for (const m of claudeFamilyOf(file3)) {
+  const family = claudeFamilyOf(file3);
+  const parent = subagentHint(file3).parent_session_id === null ? file3 : family.find((m) => m.agent_id === null)?.path;
+  const parentCwds = parent === void 0 ? /* @__PURE__ */ new Set() : recordedCwdsOf(parent);
+  for (const m of family) {
     const real3 = realOrSelf13(m.path);
     if (guard2.heldOut.has(real3)) continue;
     if (m.agent_id === null || guard2.named.has(real3)) {
@@ -328510,15 +329130,25 @@ function claudeHeldFamily(file3, guard2) {
       out.push({ path: m.path, hint: hintOf4(m) });
       continue;
     }
-    const why3 = claudeOutsideWhy(bytes.toString("utf8"), guard2.inside);
+    const why3 = claudeOutsideWhy(bytes.toString("utf8"), guard2.inside, parentCwds);
     if (why3 !== null) {
       guard2.heldOut.add(real3);
-      guard2.warnings.push(claudeSubagentOutsideNote({ file: m.path, of: m.parent_session_id, why: why3 }));
+      guard2.warnings.push(claudeSubagentOutsideNote({ file: m.path, of: m.parent_session_id, why: why3, harness: guard2.harness ?? "claude" }));
       continue;
     }
     out.push({ path: m.path, hint: hintOf4(m), bytes });
   }
   return out;
+}
+function recordedCwdsOf(file3) {
+  try {
+    return claudeRecordedCwds(readFileSync53(file3, "utf8"));
+  } catch {
+    return /* @__PURE__ */ new Set();
+  }
+}
+function qoderParentCwds(e6) {
+  return claudeRecordedCwds(e6.bytes.toString("utf8"));
 }
 function familyKey(f) {
   if (f.source !== "claude-code") return f.path;

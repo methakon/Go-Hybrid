@@ -11,13 +11,13 @@
   "files": [
     {
       "path": "RULES.txt",
-      "sha256": "7fcd4e59a8d606e7feb55887221550e909402a74ccc4f5edffd23678553ddacc",
+      "sha256": "9601d7d8a96b322e709c0b3f76d65562338429066eb25b5d2ed639aa7fdce988",
       "size": 107995
     },
     {
       "path": "cli/makefun.mjs",
-      "sha256": "35eea6f8b8809a95098409d6da9938b64f13b52c8c3cf290795404c5b0d485cf",
-      "size": 18058877
+      "sha256": "cb15e8badbc8b477c8acc656b484725aaeb65bc28437aca3d2b771d1517d9f0e",
+      "size": 18086871
     },
     {
       "path": "cli/site.json",
@@ -36,17 +36,17 @@
     },
     {
       "path": "harness/SOURCES.sha256",
-      "sha256": "da4573763110604b15b0b996a504ccfb43f6af4176750126e284e1652301442b",
+      "sha256": "e90dc63a469a529a7557a31d5ef31cf52e309bf87ddb8ef6fe445715b537d64e",
       "size": 22001
     },
     {
       "path": "harness/harness-src.tar.gz",
-      "sha256": "e34b9857e47008a8509211a896cc75ac8e4f2615bc204e44dc6c34e46baaae65",
-      "size": 3422356
+      "sha256": "53f7dd4acf758e528ba8ea468461436b2bb577f40f5712d8b4dd20a7d426c691",
+      "size": 3422354
     },
     {
       "path": "harness/harness-src.tar.gz.sha256",
-      "sha256": "4132a0c8ee06d19507cba6dbe4be9ab5f84cabd94238e4d14a35af380addfd35",
+      "sha256": "a8147b65b84339a579792435c7083c246ee9b7b986f28846275249038d6c01ea",
       "size": 85
     },
     {

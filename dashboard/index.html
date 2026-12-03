@@ -1,14 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Token Launch Radar Dashboard</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #1a1a2e; color: #e0e0e0; }
+        h1 { color: #e94560; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #0f3460; padding: 8px; text-align: left; }
+        th { background-color: #0f3460; color: #e0e0e0; }
+        tr:nth-child(even) { background-color: #16213e; }
+        tr:hover { background-color: #0f3460; }
+        .protocol-detail { margin-top: 20px; padding: 15px; border: 1px solid #0f3460; background-color: #16213e; display: none; }
+        .protocol-detail h2 { color: #e94560; }
+        .protocol-detail p { margin-bottom: 5px; }
+        .filter-controls { margin-bottom: 20px; }
+        .filter-controls label { margin-right: 10px; }
+        .filter-controls select, .filter-controls input {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #0f3460;
+            background-color: #2e2e4a;
+            color: #e0e0e0;
+        }
+    </style>
 </head>
 <body>
     <h1>Token Launch Radar Dashboard</h1>
-    <p>This is a placeholder dashboard.</p>
-    <script src="../main.ts"></script>
+
+    <div class="filter-controls">
+        <label for="categoryFilter">Filter by Category:</label>
+        <select id="categoryFilter">
+            <option value="">All</option>
+        </select>
+        <label for="chainFilter">Filter by Chain:</label>
+        <select id="chainFilter">
+            <option value="">All</option>
+        </select>
+        <input type="text" id="searchBox" placeholder="Search by name...">
+    </div>
+
+    <table id="protocolTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Chains</th>
+                <th>Implied Value (M USD)</th>
+                <th>Farm Plan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be inserted here -->
+        </tbody>
+    </table>
+
+    <div id="protocolDetail" class="protocol-detail">
+        <h2>Protocol Details</h2>
+        <p><strong>Name:</strong> <span id="detailName"></span></p>
+        <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+        <p><strong>Chains:</strong> <span id="detailChains"></span></p>
+        <p><strong>Implied Value (M USD):</strong> <span id="detailImpliedValue"></span></p>
+        <p><strong>Farm Plan:</strong> <span id="detailFarmPlan"></span></p>
+    </div>
+
+    <script>
+        let allProtocols = [];
+        let dataLoaded = false;
+
+        async function loadData() {
+            const response = await fetch('../board.json');
+            allProtocols = await response.json();
+            populateTable(allProtocols);
+            populateFilters(allProtocols);
+            dataLoaded = true;
+        }
+
+        function populateTable(protocols) {
+            const tableBody = document.querySelector('#protocolTable tbody');
+            tableBody.innerHTML = '';
+            protocols.forEach(protocol => {
+                const row = tableBody.insertRow();
+                row.insertCell().textContent = protocol.id;
+                row.insertCell().textContent = protocol.name;
+                row.insertCell().textContent = protocol.category;
+                row.insertCell().textContent = protocol.chains.join(', ');
+                row.insertCell().textContent = protocol.implied_value;
+                row.insertCell().textContent = protocol.farm_plan;
+                row.addEventListener('click', () => showProtocolDetail(protocol));
+            });
+        }
+
+        function populateFilters(protocols) {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const chainFilter = document.getElementById('chainFilter');
+
+            const categories = [...new Set(protocols.map(p => p.category))];
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                categoryFilter.appendChild(option);
+            });
+
+            const chains = [...new Set(protocols.flatMap(p => p.chains))];
+            chains.forEach(chain => {
+                const option = document.createElement('option');
+                option.value = chain;
+                option.textContent = chain;
+                chainFilter.appendChild(option);
+            });
+        }
+
+        function filterProtocols() {
+            const category = document.getElementById('categoryFilter').value;
+            const chain = document.getElementById('chainFilter').value;
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+
+            let filtered = allProtocols;
+
+            if (category) {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            if (chain) {
+                filtered = filtered.filter(p => p.chains.includes(chain));
+            }
+            if (searchTerm) {
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm));
+            }
+            populateTable(filtered);
+        }
+
+        function showProtocolDetail(protocol) {
+            const detailDiv = document.getElementById('protocolDetail');
+            document.getElementById('detailName').textContent = protocol.name;
+            document.getElementById('detailCategory').textContent = protocol.category;
+            document.getElementById('detailChains').textContent = protocol.chains.join(', ');
+            document.getElementById('detailImpliedValue').textContent = protocol.implied_value;
+            document.getElementById('detailFarmPlan').textContent = protocol.farm_plan;
+            detailDiv.style.display = 'block';
+        }
+
+        document.getElementById('categoryFilter').addEventListener('change', filterProtocols);
+        document.getElementById('chainFilter').addEventListener('change', filterProtocols);
+        document.getElementById('searchBox').addEventListener('keyup', filterProtocols);
+
+        loadData();
+    </script>
 </body>
 </html>
