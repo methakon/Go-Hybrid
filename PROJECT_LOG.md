@@ -202,3 +202,11 @@
 
 ## Owner Update — make.fun API Key Configured
 - `MAKEFUN_API_KEY` added to project `.env` (gitignored) and `~/.hermes/.env` (`chmod 600`) for automated `make.fun` bounty submissions.
+
+## 2026-12-03 20:35 UTC
+- Action: Submitted 'Elegant Lens v2' to make.fun token-radar-01 ($1325 pool).
+- Submission ID: 01a23d9b-d7b4-7075-9200-8783c1aaf22a
+- Claim Code: AF-7R8K6-WMTX2-12XB1-0G55D
+- Status: Passed initial checks. Target payout Dec 14.
+- Lesson: makefun bundle needs absolute paths and real session DB (state.db) for full transcript credit.
+- Lesson: makefun submit --source needs repository started with 'init' and beacon root.
