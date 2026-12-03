@@ -1,0 +1,12 @@
+[
+  {"protocol": "Lido", "category": "Liquid Staking", "implied_value": "already_trades", "farm_plan": "Protocol already has a token (LDO)."},
+  {"protocol": "EigenLayer", "category": "Restaking", "implied_value": "12000000000", "farm_plan": "Restake ETH or LSTs to earn Eigen points for potential future incentives."},
+  {"protocol": "Ether.fi", "category": "Liquid Restaking", "implied_value": "already_trades", "farm_plan": "Protocol already has a token (ETHFI)."},
+  {"protocol": "Puffer Finance", "category": "Liquid Restaking", "implied_value": "2000000000", "farm_plan": "Stake ETH or stETH to earn Puffer points (Puffies)."},
+  {"protocol": "Karak", "category": "Restaking", "implied_value": "1000000000", "farm_plan": "Restake assets to earn Karak XP."},
+  {"protocol": "Symbiotic", "category": "Restaking", "implied_value": "1500000000", "farm_plan": "Deposit supported assets into Symbiotic restaking vaults."},
+  {"protocol": "ZetaChain", "category": "L1", "implied_value": "already_trades", "farm_plan": "Protocol already has a token (ZETA)."},
+  {"protocol": "LayerZero", "category": "Interoperability", "implied_value": "already_trades", "farm_plan": "Protocol already has a token (ZRO)."},
+  {"protocol": "Berachain", "category": "L1", "implied_value": "5000000000", "farm_plan": "Participate in testnet bArtio by swapping, providing liquidity, and minting HONEY."},
+  {"protocol": "Monad", "category": "L1", "implied_value": "10000000000", "farm_plan": "Engage with the community and wait for testnet launch to participate."}
+]
