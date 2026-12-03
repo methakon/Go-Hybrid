@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
-WORKDIR="/home/ubuntu/projects/earnmoney"
-HERMES_BIN="/home/ubuntu/.local/bin/hermes"
+WORKDIR="$HOME/projects/earnmoney"
+HERMES_BIN="$HOME/.local/bin/hermes"
 LOG_FILE="$WORKDIR/logs/hermes_loop.log"
 OUT_TMP="/tmp/hermes_last_cycle.txt"
 mkdir -p "$WORKDIR/logs"
@@ -75,7 +75,11 @@ while true; do
         send_telegram "[EarnMoney Cycle #$cycle | $ts_end]
 $summary" >> "$LOG_FILE" 2>&1
     fi
-    echo "[$ts_end] === Cycle #$cycle finished; sleeping 45s ===" >> "$LOG_FILE"
+    sleep_sec=45
+    if grep -qiE "all fallback providers failed|rate.?limit|429|quota|no response|api.?error|connection.?error" "$OUT_TMP" 2>/dev/null && ! grep -q "☤ Hermes" "$OUT_TMP" 2>/dev/null; then
+        sleep_sec=300
+    fi
+    echo "[$ts_end] === Cycle #$cycle finished; sleeping ${sleep_sec}s ===" >> "$LOG_FILE"
     cycle=$((cycle + 1))
-    sleep 45
+    sleep "$sleep_sec"
 done
