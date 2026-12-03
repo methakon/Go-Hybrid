@@ -1,0 +1,10 @@
+{
+  "name": "agentic-adapter",
+  "version": "1.0.0",
+  "description": "Bridge legacy APIs to AI-agent friendly Tool-Call formats",
+  "main": "adapter.js",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2"
+  }
+}
