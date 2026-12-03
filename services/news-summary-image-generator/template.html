@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World News Summary - December 3, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1rem;
+            height: 90vh;
+            padding: 2rem;
+        }
+        .bento-item {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .bento-item:hover { transform: scale(1.02); border-color: #38bdf8; }
+        .item-1 { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #1e293b 0%, #0369a1 100%); }
+        .item-2 { grid-column: span 2; }
+        .item-3 { grid-column: span 1; }
+        .item-4 { grid-column: span 1; }
+        .item-5 { grid-column: span 2; }
+        .item-6 { grid-column: span 1; }
+        .item-7 { grid-column: span 1; }
+        .title { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 1rem; }
+        .subtitle { color: #38bdf8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+        .content { font-size: 1.125rem; color: #cbd5e1; }
+        .footer { font-size: 0.875rem; color: #64748b; margin-top: auto; }
+        .tag { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-right: 0.5rem; }
+        .tag-blue { background-color: #0369a1; color: #e0f2fe; }
+        .tag-red { background-color: #991b1b; color: #fee2e2; }
+        .tag-green { background-color: #166534; color: #dcfce7; }
+    </style>
+</head>
+<body>
+    <div class="px-8 pt-8 flex justify-between items-center">
+        <div>
+            <h1 class="text-4xl font-black">WORLD NEWS <span class="text-sky-500">SNAPSHOT</span></h1>
+            <p class="text-slate-400">Thursday, December 3, 2026</p>
+        </div>
+        <div class="text-right">
+            <span class="text-xs bg-slate-800 px-3 py-1 rounded-full border border-slate-700">AI AGENT GENERATED</span>
+        </div>
+    </div>
+    
+    <div class="bento-grid">
+        <!-- Main: India Reform -->
+        <div class="bento-item item-1">
+            <div>
+                <span class="tag tag-blue">POLITICS</span>
+                <h2 class="title mt-4">India Passes Historic Parliament Reform</h2>
+            </div>
+            <p class="content">Lower house approves expansion of legislature and 33% seat reservation for women. A major electoral milestone for the world's largest democracy.</p>
+            <div class="footer">Source: PTI / Reuters</div>
+        </div>
+
+        <!-- US Execution -->
+        <div class="bento-item item-2">
+            <div>
+                <span class="tag tag-red">JUSTICE</span>
+                <h3 class="text-2xl font-bold">First Firing Squad Execution in 60 Years</h3>
+            </div>
+            <p class="content">US military schedules execution of Fort Hood attacker at Texas base, marking the first use of a firing squad since World War II era.</p>
+            <div class="footer">Source: BBC News</div>
+        </div>
+
+        <!-- AI Bitcoin -->
+        <div class="bento-item item-3">
+            <div>
+                <span class="tag tag-green">TECH</span>
+                <h3 class="text-xl font-bold">Bitcoin "Doomsday" Fear</h3>
+            </div>
+            <p class="content text-sm">AI breakthroughs in cryptography spark fears of breaking blockchain security.</p>
+        </div>
+
+        <!-- BTS -->
+        <div class="bento-item item-4">
+            <div>
+                <span class="tag tag-blue">CULTURE</span>
+                <h3 class="text-xl font-bold">BTS 1T Won Milestone</h3>
+            </div>
+            <p class="content text-sm">'Arirang' World Tour nears record-breaking ticket revenue.</p>
+        </div>
+
+        <!-- California Storm -->
+        <div class="bento-item item-5">
+            <div>
+                <span class="tag tag-red">CLIMATE</span>
+                <h3 class="text-2xl font-bold">California "Monster Storm" Swamps South</h3>
+            </div>
+            <p class="content">Torrential rains and mudslides hit Los Angeles region; millions under flood warnings.</p>
+            <div class="footer">Source: Taipei Times</div>
+        </div>
+
+        <!-- Malaysia -->
+        <div class="bento-item item-6">
+            <h3 class="text-lg font-bold">Malaysia Drug Bust</h3>
+            <p class="text-sm text-slate-400">Military planes used in $37.5M drug syndicate; 22 arrested.</p>
+        </div>
+
+        <!-- Italy -->
+        <div class="bento-item item-7">
+            <h3 class="text-lg font-bold">Netflix Fined</h3>
+            <p class="text-sm text-slate-400">Italy court orders €420k fine over "disparaging" Michelangelo’s David.</p>
+        </div>
+    </div>
+</body>
+</html>
