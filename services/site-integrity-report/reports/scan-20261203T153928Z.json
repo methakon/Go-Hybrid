@@ -1,0 +1,1307 @@
+{
+ "scanned_at": "20261203T153928Z",
+ "results": [
+  {
+   "domain": "99digitalservice.in",
+   "dns": {
+    "a": [
+     "97.74.83.219"
+    ],
+    "mx": [
+     "0 mail.\f"
+    ],
+    "ns": [
+     "ns10.domaincontrol.com",
+     "ns09.6"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://99digitalservice.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 66,
+    "cert_cn": "webmail.99digitalservice.in",
+    "http_redirect": null,
+    "title": "Best Digital Marketing Agency in Kolkata | 99Digital Service",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "accenflair.com",
+   "dns": {
+    "a": [
+     "139.59.18.6"
+    ],
+    "mx": [
+     "10 mailstore1.secureserver.net",
+     "0 smtp.9"
+    ],
+    "ns": [
+     "ns09.domaincontrol.\u0017",
+     "ns10.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://accenflair.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 32,
+    "cert_cn": "accenflair.com",
+    "http_redirect": null,
+    "title": "Accenflair IT Solutions \u2014 AI Agents & Intelligent Software",
+    "server": "nginx/1.18.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "aswebmarketings.com",
+   "dns": {
+    "a": [
+     "178.16.136.234"
+    ],
+    "mx": [
+     "1 smtp.google.\u001c"
+    ],
+    "ns": [
+     "ns01.domaincontrol.\u001c",
+     "ns02.6"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://aswebmarketings.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 43,
+    "cert_cn": "aswebmarketings.com",
+    "http_redirect": null,
+    "title": "Website Design Company in Kolkata | Affordable Web Development",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "bhavitra.com",
+   "dns": {
+    "a": [
+     "164.52.217.158"
+    ],
+    "mx": [
+     "1 aspmx.l.google.\u0015",
+     "10 alt3.,",
+     "10 alt4.,",
+     "5 alt1.,",
+     "5 alt2.,"
+    ],
+    "ns": [
+     "bruce.ns.cloudflare.\u0015",
+     "lana.0"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://bhavitra.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 87,
+    "cert_cn": "www.bhavitra.com",
+    "http_redirect": null,
+    "title": "Web Design Company in India | Website development agency India",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "buildbyravirai.com",
+   "dns": {
+    "a": [
+     "216.198.79.1"
+    ],
+    "mx": [
+     "10 mx2.hostinger.\u001b",
+     "5 mx1.6"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u001b",
+     "ns2.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://buildbyravirai.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 51,
+    "cert_cn": "buildbyravirai.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "cartcoders.com",
+   "dns": {
+    "a": [
+     "104.26.10.95",
+     "172.67.73.75",
+     "104.26.11.95"
+    ],
+    "mx": [
+     "10 mxb.mailgun.org",
+     "5 alt1.aspmx.l.google.\u0017",
+     "5 alt2.R",
+     "1 R",
+     "1 shops.myshopify.\u0017",
+     "10 alt3.aspmx.l.googlemail.\u0017",
+     "10 alt4.\ufffd",
+     "10 mxa.2"
+    ],
+    "ns": [
+     "cloe.ns.cloudflare.\u0017",
+     "jaxson.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://cartcoders.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 82,
+    "cert_cn": "cartcoders.com",
+    "http_redirect": null,
+    "title": "Shopify Development Company &amp; Agency for eCommerce Stores",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "classassignmenthelp.com",
+   "dns": {
+    "a": [
+     "88.222.243.58",
+     "147.79.69.66"
+    ],
+    "mx": [
+     "10 mx2.hostinger. ",
+     "5 mx1.;"
+    ],
+    "ns": [
+     "ns2.dns-parking. ",
+     "ns1.9"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://classassignmenthelp.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 65,
+    "cert_cn": "classassignmenthelp.com",
+    "http_redirect": null,
+    "title": "Professional Academic Writing &amp; Editing Services | Class Assignment Help",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "cloudifyapps.com",
+   "dns": {
+    "a": [
+     "172.67.197.146",
+     "104.21.49.245"
+    ],
+    "mx": [
+     "1 smtp.google.\u0019"
+    ],
+    "ns": [
+     "louis.ns.cloudflare.\u0019",
+     "aryanna.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.cloudifyapps.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 77,
+    "cert_cn": "cloudifyapps.com",
+    "http_redirect": null,
+    "title": "Cloudifyapps \u2013 Custom Mobile and Web Development Services for Startups",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "devstudio360.com",
+   "dns": {
+    "a": [
+     "88.222.243.127",
+     "91.108.106.78"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\u0019",
+     "10 mx2.4"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u0019",
+     "ns2.2"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://devstudio360.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 73,
+    "cert_cn": "devstudio360.com",
+    "http_redirect": null,
+    "title": "DevStudio360 &#8211; Solution Dev Team",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "dollopinfotech.com",
+   "dns": {
+    "a": [
+     "69.197.178.250"
+    ],
+    "mx": [
+     "0 dollopinfotech-com.mail.protection.outlook.\u001b"
+    ],
+    "ns": [
+     "ns53.domaincontrol.\u001b",
+     "ns54.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://dollopinfotech.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 73,
+    "cert_cn": "dollopinfotech.com",
+    "http_redirect": null,
+    "title": "Custom Software, Mobile App &amp; Web Development Company in Indore | Dollop InfoTech",
+    "server": "nginx/1.18.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "dotsquares.com",
+   "dns": {
+    "a": [
+     "35.176.240.34"
+    ],
+    "mx": [
+     "0 mail.\f"
+    ],
+    "ns": [
+     "ns-690.awsdns-22.net",
+     "ns-1316.awsdns-36.org",
+     "ns-1878.awsdns-42.co.uk",
+     "ns-425.awsdns-53.\u0017"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.dotsquares.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 106,
+    "cert_cn": "*.dotsquares.com",
+    "http_redirect": null,
+    "title": "Software, AI &amp; Digital Transformation Solutions | Dotsquares",
+    "server": "nginx",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "famous.ai",
+   "dns": {
+    "a": [
+     "76.76.21.21"
+    ],
+    "mx": [
+     "1 smtp.google.com"
+    ],
+    "ns": [
+     "emely.ns.cloudflare.com",
+     "kellen.-"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://famous.ai/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 59,
+    "cert_cn": "famous.ai",
+    "http_redirect": null,
+    "title": null,
+    "server": "Vercel",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "fixnhour.com",
+   "dns": {
+    "a": [
+     "38.109.10.78"
+    ],
+    "mx": [
+     "10 mx.zoho.in",
+     "20 mx2./",
+     "50 mx3./"
+    ],
+    "ns": [
+     "ns52.domaincontrol.\u0015",
+     "ns51./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://fixnhour.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "fixnhour.com",
+    "http_redirect": null,
+    "title": "The Marketplace for Technology Companies &amp; Digital Agencies",
+    "server": "Microsoft-IIS/10.0",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "foduu.com",
+   "dns": {
+    "a": [
+     "172.67.183.92",
+     "104.21.32.50"
+    ],
+    "mx": [
+     "10 alt3.aspmx.l.google.\u0012",
+     "10 alt4..",
+     "5 alt1..",
+     "5 alt2..",
+     "1 ."
+    ],
+    "ns": [
+     "lee.ns.cloudflare.\u0012",
+     "dawn.+"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.foduu.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 83,
+    "cert_cn": "foduu.com",
+    "http_redirect": null,
+    "title": "Website Design Company in India at \u20b92999 or $49 | Web Designers",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "fxliquidityhub.com",
+   "dns": {
+    "a": [
+     "145.79.25.173"
+    ],
+    "mx": [
+     "10 mx2.hostinger.\u001b",
+     "5 mx1.6"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u001b",
+     "ns2.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://fxliquidityhub.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "fxliquidityhub.com",
+    "http_redirect": null,
+    "title": "Advanced Forex Technical Analysis | FXLiquidityHub",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "hohtechlabs.com",
+   "dns": {
+    "a": [
+     "103.180.163.89"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "ns1.\f",
+     "ns2.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://hohtechlabs.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 60,
+    "cert_cn": "*.hohtechlabs.com",
+    "http_redirect": null,
+    "title": "Web Design Development Company, Best Digital Marketing Agency across India, HOH TechLabs",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "homeeasemart.com",
+   "dns": {
+    "a": [
+     "23.227.38.65"
+    ],
+    "mx": [
+     "10 mail.lakennetwork.\u0019"
+    ],
+    "ns": [
+     "ns2.dnsowl.\u0019",
+     "ns3.2",
+     "ns1.2"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://homeeasemart.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 77,
+    "cert_cn": "homeeasemart.com",
+    "http_redirect": null,
+    "title": "My Store",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "howeasybooking.com",
+   "dns": {
+    "a": [],
+    "mx": [],
+    "ns": [
+     "ns36.domaincontrol.\u001b",
+     "ns35.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": null,
+    "cert_cn": null,
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: URLError",
+     "http: URLError",
+     "cert: gaierror"
+    ]
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no A record at apex",
+    "homepage unreachable"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "indiacoders.com",
+   "dns": {
+    "a": [
+     "76.223.54.146",
+     "13.248.169.48"
+    ],
+    "mx": [
+     "0 ."
+    ],
+    "ns": [
+     "ns2.afternic.\u0018",
+     "ns1.1"
+    ],
+    "errors": [],
+    "null_mx": true
+   },
+   "web": {
+    "url": "https://indiacoders.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 52,
+    "cert_cn": "indiacoders.com",
+    "http_redirect": null,
+    "title": null,
+    "server": "",
+    "errors": []
+   },
+   "findings": [
+    "null MX (RFC 7505): domain refuses ALL email"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "indusnet.co.in",
+   "dns": {
+    "a": [
+     "209.59.178.204"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.com",
+     "10 alt4.3",
+     "10 alt3.3",
+     "1 3",
+     "5 alt1.3"
+    ],
+    "ns": [
+     "ns17.domaincontrol.com",
+     "ns18.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://intglobal.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 76,
+    "cert_cn": "indusnet.co.in",
+    "http_redirect": null,
+    "title": "INT Global | Digital Transformation &amp; Technology Solutions",
+    "server": "Apache/2.4.58 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "inspireuplift.com",
+   "dns": {
+    "a": [
+     "172.66.43.90",
+     "172.66.40.166"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.\u001a",
+     "1 6",
+     "10 alt3.6",
+     "10 alt4.6",
+     "5 alt1.6"
+    ],
+    "ns": [
+     "ns1.\f",
+     "ns2.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://inspireuplift.com/",
+    "status": 403,
+    "tls_ok": null,
+    "cert_days_left": 65,
+    "cert_cn": "inspireuplift.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "intellectoutsource.com",
+   "dns": {
+    "a": [
+     "172.67.73.238",
+     "104.26.7.182",
+     "104.26.6.182"
+    ],
+    "mx": [
+     "0 smtp.secureserver.net",
+     "10 mailstore1.;"
+    ],
+    "ns": [
+     "julio.ns.cloudflare.\u001f",
+     "josephine.:"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.intellectoutsource.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 76,
+    "cert_cn": "intellectoutsource.com",
+    "http_redirect": null,
+    "title": "Ecommerce Outsourcing Services From $4/Hour | Intellect Outsource",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "jencysoftware.com",
+   "dns": {
+    "a": [
+     "104.21.49.210",
+     "172.67.193.140"
+    ],
+    "mx": [
+     "20 mx2.zoho.in",
+     "50 mx3.5",
+     "10 mx.5"
+    ],
+    "ns": [
+     "holly.ns.cloudflare.\u001a",
+     "guss.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": 52,
+    "cert_cn": "jencysoftware.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: timeout",
+     "http: timeout"
+    ]
+   },
+   "findings": [
+    "homepage unreachable"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "medibookhome.com",
+   "dns": {
+    "a": [
+     "76.76.21.21"
+    ],
+    "mx": [
+     "0 smtp.secureserver.net",
+     "10 mailstore1.5"
+    ],
+    "ns": [
+     "vivienne.ns.cloudflare.\u0019",
+     "razvan.7"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://medibookhome.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 37,
+    "cert_cn": "medibookhome.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "networkhandlers.ai",
+   "dns": {
+    "a": [
+     "13.248.213.45",
+     "76.223.67.189"
+    ],
+    "mx": [],
+    "ns": [
+     "ns39.domaincontrol.com",
+     "ns40.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://networkhandlers.ai/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 193,
+    "cert_cn": "networkhandlers.ai",
+    "http_redirect": null,
+    "title": null,
+    "server": "",
+    "errors": []
+   },
+   "findings": [
+    "no MX record: cannot receive email"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "nextinera.com",
+   "dns": {
+    "a": [
+     "147.79.69.236",
+     "91.108.106.175"
+    ],
+    "mx": [
+     "1 SMTP.GOOGLE.\u0016"
+    ],
+    "ns": [
+     "ns2.dns-parking.\u0016",
+     "ns1./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://nextinera.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 46,
+    "cert_cn": "nextinera.com",
+    "http_redirect": null,
+    "title": "Software Development Company in India | Nextinera",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "physicsassignmenthelp.com",
+   "dns": {
+    "a": [
+     "172.67.155.191",
+     "104.21.40.175"
+    ],
+    "mx": [
+     "10 mx2.hostinger.\"",
+     "5 mx1.="
+    ],
+    "ns": [
+     "donald.ns.cloudflare.\"",
+     "tina.>"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.physicsassignmenthelp.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 64,
+    "cert_cn": "physicsassignmenthelp.com",
+    "http_redirect": null,
+    "title": "Expert Physics Assignment Help Available 24x7",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "prettifycreative.com",
+   "dns": {
+    "a": [
+     "157.20.51.178"
+    ],
+    "mx": [
+     "1 ASPMX.L.GOOGLE.\u001d",
+     "5 ALT1.4",
+     "1 smtp.<",
+     "10 ALT4.4",
+     "5 ALT2.4",
+     "10 ALT3.4"
+    ],
+    "ns": [
+     "ns2.\f",
+     "ns1.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.prettifycreative.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 51,
+    "cert_cn": "*.prettifycreative.com",
+    "http_redirect": null,
+    "title": "Creative Web Design & Development Agency in Gurgaon, India",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "prilient.com",
+   "dns": {
+    "a": [
+     "104.21.39.139",
+     "172.67.146.25"
+    ],
+    "mx": [
+     "0 prilient-com.mail.protection.outlook.\u0015"
+    ],
+    "ns": [
+     "rick.ns.cloudflare.\u0015",
+     "tia./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://prilient.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 58,
+    "cert_cn": "prilient.com",
+    "http_redirect": null,
+    "title": "AI Agent Development Company | Prilient Technologies",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "properwebtechnologies.com",
+   "dns": {
+    "a": [
+     "147.79.69.204",
+     "88.222.243.158"
+    ],
+    "mx": [
+     "5 ALT2.ASPMX.L.GOOGLE.\"",
+     "1 >",
+     "10 ALT4.>",
+     "10 ALT3.>",
+     "5 ALT1.>"
+    ],
+    "ns": [
+     "apollo.dns-parking.\"",
+     "athena.>"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://properwebtechnologies.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 79,
+    "cert_cn": "properwebtechnologies.com",
+    "http_redirect": null,
+    "title": "PWT - Web Development &amp; Digital Marketing Experts for Website",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "qalbit.com",
+   "dns": {
+    "a": [
+     "172.67.130.127",
+     "104.21.3.83"
+    ],
+    "mx": [
+     "5 alt1.aspmx.l.google.\u0013",
+     "5 alt2./",
+     "1 /",
+     "10 4./",
+     "10 alt3./"
+    ],
+    "ns": [
+     "augustus.ns.cloudflare.\u0013",
+     "annabel.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://qalbit.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 87,
+    "cert_cn": "qalbit.com",
+    "http_redirect": null,
+    "title": "Software Development Company: Internal Tools &amp; CRM | QalbIT",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "rankcrest.com",
+   "dns": {
+    "a": [
+     "108.160.156.25"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "cp4.privatesystems.net",
+     "cp2./",
+     "cp3./",
+     "cp1./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.rankcrest.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 35,
+    "cert_cn": "whm.rankcrest.com",
+    "http_redirect": null,
+    "title": "Web Development Company | Digital Marketing Rank Crest",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "red-sag.com",
+   "dns": {
+    "a": [
+     "3.174.255.110",
+     "3.174.255.15",
+     "3.174.255.96",
+     "3.174.255.17"
+    ],
+    "mx": [
+     "4 route2.mx.cloudflare.net",
+     "70 route1.2",
+     "77 route3.2"
+    ],
+    "ns": [
+     "eric.ns.cloudflare.\u0014",
+     "sonia.."
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://red-sag.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 150,
+    "cert_cn": "red-sag.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "samanthatechnologies.com",
+   "dns": {
+    "a": [
+     "91.204.209.35"
+    ],
+    "mx": [
+     "10 alt3.aspmx.l.google.!",
+     "5 alt2.=",
+     "5 alt1.=",
+     "1 =",
+     "10 alt4.="
+    ],
+    "ns": [
+     "ns12.domaincontrol.!",
+     "ns11.;"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.samanthatechnologies.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 52,
+    "cert_cn": "www.samanthatechnologies.com",
+    "http_redirect": null,
+    "title": "Web Designing Company in Coimbatore | Samantha Technologies",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "sfscredit.com",
+   "dns": {
+    "a": [
+     "178.62.27.111"
+    ],
+    "mx": [
+     "0 sfscredit-com.mail.protection.outlook.\u0016"
+    ],
+    "ns": [
+     "ns48.domaincontrol.\u0016",
+     "ns47.0"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://sfscredit.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "sfscredit.com",
+    "http_redirect": null,
+    "title": "SFSCredit",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "shirsendu.com",
+   "dns": {
+    "a": [
+     "209.42.31.43"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.\u0016",
+     "1 2",
+     "10 alt4.2",
+     "10 alt3.2",
+     "5 alt1.2"
+    ],
+    "ns": [
+     "ns4.mysecurecloudhost.\u0016",
+     "ns3./",
+     "ns2./",
+     "ns1./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://shirsendu.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 60,
+    "cert_cn": "webmail.shirsendu.com",
+    "http_redirect": null,
+    "title": "Website Development & SEO Solutions in Kolkata | Shirsendu & Team",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "svcsm.org",
+   "dns": {
+    "a": [
+     "141.95.33.215"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "om2.genxwhosting.com",
+     "om1.+"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://svcsm.org/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 66,
+    "cert_cn": "mail.svcsm.org",
+    "http_redirect": null,
+    "title": "Swami Viveka Nand Computer Saksharta Mission | svcsm.org , Swami Viveka Nand Computer Saks",
+    "server": "Apache/2",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "tarnpublishing.com",
+   "dns": {
+    "a": [],
+    "mx": [],
+    "ns": [],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": null,
+    "cert_cn": null,
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: URLError",
+     "http: URLError",
+     "cert: gaierror"
+    ]
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no A record at apex",
+    "homepage unreachable"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "vibidsoft.com",
+   "dns": {
+    "a": [
+     "172.67.133.180",
+     "104.21.5.182"
+    ],
+    "mx": [
+     "0 vibidsoft-com.mail.protection.outlook.\u0016"
+    ],
+    "ns": [
+     "adaline.ns.cloudflare.\u0016",
+     "kolton.3"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://www.vibidsoft.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 59,
+    "cert_cn": "vibidsoft.com",
+    "http_redirect": null,
+    "title": "Vibidsoft | AI, LMS, Custom Software &amp; Fintech Development",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "webguru-india.com",
+   "dns": {
+    "a": [
+     "192.124.249.140"
+    ],
+    "mx": [
+     "10 alt4.aspmx.l.google.\u001a",
+     "1 6",
+     "5 alt1.6",
+     "5 alt2.6",
+     "10 alt3.6"
+    ],
+    "ns": [
+     "ns38.domaincontrol.\u001a",
+     "ns37.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "web": {
+    "url": "https://webguru-india.com/",
+    "status": 307,
+    "tls_ok": null,
+    "cert_days_left": 41,
+    "cert_cn": "webguru-india.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  }
+ ]
+}

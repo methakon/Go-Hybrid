@@ -1,0 +1,1782 @@
+{
+ "scanned_at": "20261203T154034Z",
+ "results": [
+  {
+   "domain": "99digitalservice.in",
+   "dns": {
+    "a": [
+     "97.74.83.219"
+    ],
+    "mx": [
+     "0 mail.\f"
+    ],
+    "ns": [
+     "ns09.domaincontrol.com",
+     "ns10.6"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 +ip4:97.74.83.219 +include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://99digitalservice.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 66,
+    "cert_cn": "webmail.99digitalservice.in",
+    "http_redirect": null,
+    "title": "Best Digital Marketing Agency in Kolkata | 99Digital Service",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "accenflair.com",
+   "dns": {
+    "a": [
+     "139.59.18.6"
+    ],
+    "mx": [
+     "0 smtp.secureserver.net",
+     "10 mailstore1.3"
+    ],
+    "ns": [
+     "ns09.domaincontrol.\u0017",
+     "ns10.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; rua=mailto:dmarc_rua@onsecureserver.net; adkim=r; aspf=r;",
+    "dmarc_policy": "reject",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://accenflair.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 32,
+    "cert_cn": "accenflair.com",
+    "http_redirect": null,
+    "title": "Accenflair IT Solutions \u2014 AI Agents & Intelligent Software",
+    "server": "nginx/1.18.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "aswebmarketings.com",
+   "dns": {
+    "a": [
+     "178.16.136.234"
+    ],
+    "mx": [
+     "1 smtp.google.\u001c"
+    ],
+    "ns": [
+     "ns02.domaincontrol.\u001c",
+     "ns01.6"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://aswebmarketings.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 43,
+    "cert_cn": "aswebmarketings.com",
+    "http_redirect": null,
+    "title": "Website Design Company in Kolkata | Affordable Web Development",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "bhavitra.com",
+   "dns": {
+    "a": [
+     "164.52.217.158"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.\u0015",
+     "1 1",
+     "10 alt3.1",
+     "10 alt4.1",
+     "5 alt1.1"
+    ],
+    "ns": [
+     "bruce.ns.cloudflare.\u0015",
+     "lana.0"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://bhavitra.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 87,
+    "cert_cn": "www.bhavitra.com",
+    "http_redirect": null,
+    "title": "Web Design Company in India | Website development agency India",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "buildbyravirai.com",
+   "dns": {
+    "a": [
+     "216.198.79.1"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\u001b",
+     "10 mx2.6"
+    ],
+    "ns": [
+     "ns2.dns-parking.\u001b",
+     "ns1.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://buildbyravirai.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 51,
+    "cert_cn": "buildbyravirai.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "cartcoders.com",
+   "dns": {
+    "a": [
+     "104.26.10.95",
+     "172.67.73.75",
+     "104.26.11.95"
+    ],
+    "mx": [
+     "10 mxa.mailgun.org",
+     "10 mxb.2",
+     "5 alt1.aspmx.l.google.\u0017",
+     "5 alt2.f",
+     "1 f",
+     "1 shops.myshopify.\u0017",
+     "10 alt3.aspmx.l.googlemail.\u0017",
+     "10 alt4.\ufffd"
+    ],
+    "ns": [
+     "cloe.ns.cloudflare.\u0017",
+     "jaxson.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:mailgun.org include:_spf.google.com -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:dff10bf@dmarc.mailgun.org,mailto:d774428d@inbox.ondmarc.com; ruf=mailto:dff10bf@dmarc.mailgun.org,mailto:d774428d@inbox.ondmarc.com;",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://cartcoders.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 82,
+    "cert_cn": "cartcoders.com",
+    "http_redirect": null,
+    "title": "Shopify Development Company &amp; Agency for eCommerce Stores",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "classassignmenthelp.com",
+   "dns": {
+    "a": [
+     "93.127.173.242",
+     "88.222.243.120"
+    ],
+    "mx": [
+     "5 mx1.hostinger. ",
+     "10 mx2.;"
+    ],
+    "ns": [
+     "ns2.dns-parking. ",
+     "ns1.9"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://classassignmenthelp.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 65,
+    "cert_cn": "classassignmenthelp.com",
+    "http_redirect": null,
+    "title": "Professional Academic Writing &amp; Editing Services | Class Assignment Help",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "cloudifyapps.com",
+   "dns": {
+    "a": [
+     "104.21.49.245",
+     "172.67.197.146"
+    ],
+    "mx": [
+     "1 smtp.google.\u0019"
+    ],
+    "ns": [
+     "aryanna.ns.cloudflare.\u0019",
+     "louis.6"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com include:sender.zohoinvoice.com -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; rua=mailto:dmarc@cloudifyapps.com; fo=1",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "google",
+     "mail"
+    ]
+   },
+   "web": {
+    "url": "https://www.cloudifyapps.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 77,
+    "cert_cn": "cloudifyapps.com",
+    "http_redirect": null,
+    "title": "Cloudifyapps \u2013 Custom Mobile and Web Development Services for Startups",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "devstudio360.com",
+   "dns": {
+    "a": [
+     "91.108.106.201",
+     "88.222.243.3"
+    ],
+    "mx": [
+     "10 mx2.hostinger.\u0019",
+     "5 mx1.4"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u0019",
+     "ns2.2"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://devstudio360.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 73,
+    "cert_cn": "devstudio360.com",
+    "http_redirect": null,
+    "title": "DevStudio360 &#8211; Solution Dev Team",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "dollopinfotech.com",
+   "dns": {
+    "a": [
+     "69.197.178.250"
+    ],
+    "mx": [
+     "0 dollopinfotech-com.mail.protection.outlook.\u001b"
+    ],
+    "ns": [
+     "ns54.domaincontrol.\u001b",
+     "ns53.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:spf.protection.outlook.com -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://dollopinfotech.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 73,
+    "cert_cn": "dollopinfotech.com",
+    "http_redirect": null,
+    "title": "Custom Software, Mobile App &amp; Web Development Company in Indore | Dollop InfoTech",
+    "server": "nginx/1.18.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "dotsquares.com",
+   "dns": {
+    "a": [
+     "35.176.240.34"
+    ],
+    "mx": [
+     "0 mail.\f"
+    ],
+    "ns": [
+     "ns-1316.awsdns-36.org",
+     "ns-1878.awsdns-42.co.uk",
+     "ns-425.awsdns-53.\u0017",
+     "ns-690.awsdns-22.net"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; rua=mailto:logswatchds@gmail.com",
+    "dmarc_policy": "reject",
+    "dkim_selectors": [
+     "default",
+     "k1"
+    ]
+   },
+   "web": {
+    "url": "https://www.dotsquares.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 106,
+    "cert_cn": "*.dotsquares.com",
+    "http_redirect": null,
+    "title": "Software, AI &amp; Digital Transformation Solutions | Dotsquares",
+    "server": "nginx",
+    "errors": []
+   },
+   "findings": [
+    "no SPF record: mail can be spoofed in the sender's name"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "famous.ai",
+   "dns": {
+    "a": [
+     "76.76.21.21"
+    ],
+    "mx": [
+     "1 smtp.google.com"
+    ],
+    "ns": [
+     "kellen.ns.cloudflare.com",
+     "emely.."
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com include:mailgun.org ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:e7080ff5@dmarc.mailgun.org,mailto:5006fbfc@inbox.ondmarc.com; ruf=mailto:e7080ff5@dmarc.mailgun.org,mailto:5006fbfc@inbox.ondmarc.com;",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://famous.ai/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 59,
+    "cert_cn": "famous.ai",
+    "http_redirect": null,
+    "title": null,
+    "server": "Vercel",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "fixnhour.com",
+   "dns": {
+    "a": [
+     "38.109.10.78"
+    ],
+    "mx": [
+     "20 mx2.zoho.in",
+     "50 mx3.0",
+     "10 mx.0"
+    ],
+    "ns": [
+     "ns52.domaincontrol.\u0015",
+     "ns51./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:zoho.in ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": [
+     "s2"
+    ]
+   },
+   "web": {
+    "url": "https://fixnhour.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "fixnhour.com",
+    "http_redirect": null,
+    "title": "The Marketplace for Technology Companies &amp; Digital Agencies",
+    "server": "Microsoft-IIS/10.0",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DMARC record: no policy, no reporting, weak deliverability"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "foduu.com",
+   "dns": {
+    "a": [
+     "104.21.32.50",
+     "172.67.183.92"
+    ],
+    "mx": [
+     "10 alt4.aspmx.l.google.\u0012",
+     "5 alt1..",
+     "5 alt2..",
+     "1 .",
+     "10 alt3.."
+    ],
+    "ns": [
+     "dawn.ns.cloudflare.\u0012",
+     "lee.,"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://www.foduu.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 83,
+    "cert_cn": "foduu.com",
+    "http_redirect": null,
+    "title": "Website Design Company in India at \u20b92999 or $49 | Web Designers",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DMARC record: no policy, no reporting, weak deliverability"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "fxliquidityhub.com",
+   "dns": {
+    "a": [
+     "145.79.25.173"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\u001b",
+     "10 mx2.6"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u001b",
+     "ns2.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://fxliquidityhub.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "fxliquidityhub.com",
+    "http_redirect": null,
+    "title": "Advanced Forex Technical Analysis | FXLiquidityHub",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "hohtechlabs.com",
+   "dns": {
+    "a": [
+     "103.180.163.89"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "ns2.\f",
+     "ns1.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 +a +mx +ip4:103.180.163.89 ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://hohtechlabs.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 60,
+    "cert_cn": "*.hohtechlabs.com",
+    "http_redirect": null,
+    "title": "Web Design Development Company, Best Digital Marketing Agency across India, HOH TechLabs",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "homeeasemart.com",
+   "dns": {
+    "a": [
+     "23.227.38.65"
+    ],
+    "mx": [
+     "10 mail.lakennetwork.\u0019"
+    ],
+    "ns": [
+     "ns3.dnsowl.\u0019",
+     "ns1.2",
+     "ns2.2"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 ip4:97.64.83.121 -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "dkim"
+    ]
+   },
+   "web": {
+    "url": "https://homeeasemart.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 77,
+    "cert_cn": "homeeasemart.com",
+    "http_redirect": null,
+    "title": "My Store",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "howeasybooking.com",
+   "dns": {
+    "a": [],
+    "mx": [],
+    "ns": [
+     "ns36.domaincontrol.\u001b",
+     "ns35.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": null,
+    "cert_cn": null,
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: URLError",
+     "http: URLError",
+     "cert: gaierror"
+    ]
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no A record at apex",
+    "homepage unreachable",
+    "no SPF record: mail can be spoofed in the sender's name",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 5
+  },
+  {
+   "domain": "indiacoders.com",
+   "dns": {
+    "a": [
+     "13.248.169.48",
+     "76.223.54.146"
+    ],
+    "mx": [
+     "0 "
+    ],
+    "ns": [
+     "ns2.afternic.\u0018",
+     "ns1.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://indiacoders.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 52,
+    "cert_cn": "indiacoders.com",
+    "http_redirect": null,
+    "title": null,
+    "server": "",
+    "errors": []
+   },
+   "findings": [
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "indusnet.co.in",
+   "dns": {
+    "a": [
+     "209.59.178.204"
+    ],
+    "mx": [
+     "1 aspmx.l.google.com",
+     "5 alt1..",
+     "5 alt2..",
+     "10 alt4..",
+     "10 alt3.."
+    ],
+    "ns": [
+     "ns17.domaincontrol.com",
+     "ns18.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 mx a include:_spf.google.com include:_spf.freshsales.io include:one.zoho.in ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; rua=mailto:dmarc-reports@indusnet.co.in",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default",
+     "google",
+     "s2"
+    ]
+   },
+   "web": {
+    "url": "https://intglobal.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 76,
+    "cert_cn": "indusnet.co.in",
+    "http_redirect": null,
+    "title": "INT Global | Digital Transformation &amp; Technology Solutions",
+    "server": "Apache/2.4.58 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "inspireuplift.com",
+   "dns": {
+    "a": [
+     "172.66.40.166",
+     "172.66.43.90"
+    ],
+    "mx": [
+     "1 aspmx.l.google.\u001a",
+     "10 alt3.1",
+     "10 alt4.1",
+     "5 alt1.1",
+     "5 alt2.1"
+    ],
+    "ns": [
+     "ns2.\f",
+     "ns1.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; aspf=r; adkim=r; rua=mailto:48af2844@mxtoolbox.dmarc-report.com,mailto:my_dmarc_report@inspireuplift.com; ruf=mailto:48af2844@forensics.dmarc-report.com",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "selector1",
+     "s2"
+    ]
+   },
+   "web": {
+    "url": "https://inspireuplift.com/",
+    "status": 403,
+    "tls_ok": null,
+    "cert_days_left": 65,
+    "cert_cn": "inspireuplift.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "no SPF record: mail can be spoofed in the sender's name"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "intellectoutsource.com",
+   "dns": {
+    "a": [
+     "172.67.73.238",
+     "104.26.7.182",
+     "104.26.6.182"
+    ],
+    "mx": [
+     "10 mailstore1.secureserver.net",
+     "0 smtp.A"
+    ],
+    "ns": [
+     "julio.ns.cloudflare.\u001f",
+     "josephine.:"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a mx include:_spf.elasticemail.com include:secureserver.net ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; rua=mailto:postmaster@intellectoutsource.com; ruf=mailto:postmaster@intellectoutsource.com; pct=100;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://www.intellectoutsource.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 76,
+    "cert_cn": "intellectoutsource.com",
+    "http_redirect": null,
+    "title": "Ecommerce Outsourcing Services From $4/Hour | Intellect Outsource",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "jencysoftware.com",
+   "dns": {
+    "a": [
+     "172.67.193.140",
+     "104.21.49.210"
+    ],
+    "mx": [
+     "20 mx2.zoho.in",
+     "50 mx3.5",
+     "10 mx.5"
+    ],
+    "ns": [
+     "holly.ns.cloudflare.\u001a",
+     "guss.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:zoho.in ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": 52,
+    "cert_cn": "jencysoftware.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: timeout",
+     "http: timeout"
+    ]
+   },
+   "findings": [
+    "homepage unreachable",
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 4
+  },
+  {
+   "domain": "medibookhome.com",
+   "dns": {
+    "a": [
+     "76.76.21.21"
+    ],
+    "mx": [
+     "0 smtp.secureserver.net",
+     "10 mailstore1.5"
+    ],
+    "ns": [
+     "razvan.ns.cloudflare.\u0019",
+     "vivienne.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://medibookhome.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 37,
+    "cert_cn": "medibookhome.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "networkhandlers.ai",
+   "dns": {
+    "a": [
+     "76.223.67.189",
+     "13.248.213.45"
+    ],
+    "mx": [],
+    "ns": [
+     "ns40.domaincontrol.com",
+     "ns39.5"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://networkhandlers.ai/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 193,
+    "cert_cn": "networkhandlers.ai",
+    "http_redirect": null,
+    "title": null,
+    "server": "",
+    "errors": []
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no SPF record: mail can be spoofed in the sender's name",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "nextinera.com",
+   "dns": {
+    "a": [
+     "147.79.69.71",
+     "91.108.106.171"
+    ],
+    "mx": [
+     "1 SMTP.GOOGLE.\u0016"
+    ],
+    "ns": [
+     "ns2.dns-parking.\u0016",
+     "ns1./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://nextinera.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 46,
+    "cert_cn": "nextinera.com",
+    "http_redirect": null,
+    "title": "Software Development Company in India | Nextinera",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "physicsassignmenthelp.com",
+   "dns": {
+    "a": [
+     "104.21.40.175",
+     "172.67.155.191"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\"",
+     "10 mx2.="
+    ],
+    "ns": [
+     "tina.ns.cloudflare.\"",
+     "donald.<"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://www.physicsassignmenthelp.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 64,
+    "cert_cn": "physicsassignmenthelp.com",
+    "http_redirect": null,
+    "title": "Expert Physics Assignment Help Available 24x7",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "prettifycreative.com",
+   "dns": {
+    "a": [
+     "157.20.51.178"
+    ],
+    "mx": [
+     "1 ASPMX.L.GOOGLE.\u001d",
+     "10 ALT4.4",
+     "5 ALT2.4",
+     "1 smtp.<",
+     "10 ALT3.4",
+     "5 ALT1.4"
+    ],
+    "ns": [
+     "ns1.\f",
+     "ns2.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 +ip4:157.20.51.178 +include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; rua=mailto:postmaster@prettifycreative.com, mailto:dmarc@prettifycreative.com; pct=100; adkim=s; aspf=s",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://www.prettifycreative.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 51,
+    "cert_cn": "*.prettifycreative.com",
+    "http_redirect": null,
+    "title": "Creative Web Design & Development Agency in Gurgaon, India",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "prilient.com",
+   "dns": {
+    "a": [
+     "172.67.146.25",
+     "104.21.39.139"
+    ],
+    "mx": [
+     "0 prilient-com.mail.protection.outlook.\u0015"
+    ],
+    "ns": [
+     "rick.ns.cloudflare.\u0015",
+     "tia./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; rua=mailto:95aa62c8aea24ecbb119841fb120d939@dmarc-reports.cloudflare.net,mailto:dmarc@smtp.mailtrap.live; ruf=mailto:dmarc@smtp.mailtrap.live; rf=afrf; pct=100",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "default",
+     "resend"
+    ]
+   },
+   "web": {
+    "url": "https://prilient.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 58,
+    "cert_cn": "prilient.com",
+    "http_redirect": null,
+    "title": "AI Agent Development Company | Prilient Technologies",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "no SPF record: mail can be spoofed in the sender's name"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "properwebtechnologies.com",
+   "dns": {
+    "a": [
+     "147.79.69.201",
+     "93.127.173.220"
+    ],
+    "mx": [
+     "5 ALT2.ASPMX.L.GOOGLE.\"",
+     "1 >",
+     "10 ALT4.>",
+     "10 ALT3.>",
+     "5 ALT1.>"
+    ],
+    "ns": [
+     "apollo.dns-parking.\"",
+     "athena.>"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://properwebtechnologies.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 79,
+    "cert_cn": "properwebtechnologies.com",
+    "http_redirect": null,
+    "title": "PWT - Web Development &amp; Digital Marketing Experts for Website",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "qalbit.com",
+   "dns": {
+    "a": [
+     "104.21.3.83",
+     "172.67.130.127"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.\u0013",
+     "1 /",
+     "10 4./",
+     "10 alt3./",
+     "5 alt1./"
+    ],
+    "ns": [
+     "augustus.ns.cloudflare.\u0013",
+     "annabel.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a mx include:_spf.google.com include:_spf.mlsend.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://qalbit.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 87,
+    "cert_cn": "qalbit.com",
+    "http_redirect": null,
+    "title": "Software Development Company: Internal Tools &amp; CRM | QalbIT",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "rankcrest.com",
+   "dns": {
+    "a": [
+     "108.160.156.25"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "cp1.privatesystems.net",
+     "cp4./",
+     "cp3./",
+     "cp2./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 ip4:108.160.156.25 +a +mx ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://www.rankcrest.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 35,
+    "cert_cn": "whm.rankcrest.com",
+    "http_redirect": null,
+    "title": "Web Development Company | Digital Marketing Rank Crest",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "red-sag.com",
+   "dns": {
+    "a": [
+     "13.224.245.2",
+     "13.224.245.79",
+     "13.224.245.40",
+     "13.224.245.63"
+    ],
+    "mx": [
+     "4 route2.mx.cloudflare.net",
+     "70 route1.2",
+     "77 route3.2"
+    ],
+    "ns": [
+     "sonia.ns.cloudflare.\u0014",
+     "eric./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mx.cloudflare.net ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://red-sag.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 150,
+    "cert_cn": "red-sag.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "samanthatechnologies.com",
+   "dns": {
+    "a": [
+     "91.204.209.35"
+    ],
+    "mx": [
+     "10 alt3.aspmx.l.google.!",
+     "5 alt2.=",
+     "5 alt1.=",
+     "1 =",
+     "10 alt4.="
+    ],
+    "ns": [
+     "ns12.domaincontrol.!",
+     "ns11.;"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a mx include:spf.hostns.io include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; sp=reject; adkim=r; aspf=r; pct=100; fo=0; rf=afrf; ri=86400",
+    "dmarc_policy": "reject",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://www.samanthatechnologies.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 52,
+    "cert_cn": "www.samanthatechnologies.com",
+    "http_redirect": null,
+    "title": "Web Designing Company in Coimbatore | Samantha Technologies",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "sfscredit.com",
+   "dns": {
+    "a": [
+     "178.62.27.111"
+    ],
+    "mx": [
+     "0 sfscredit-com.mail.protection.outlook.\u0016"
+    ],
+    "ns": [
+     "ns48.domaincontrol.\u0016",
+     "ns47.0"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; sp=quarantine; rua=mailto:no-reply@sfscredit.com; ruf=mailto:no-reply@sfscredit.com; fo=1;",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://sfscredit.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "sfscredit.com",
+    "http_redirect": null,
+    "title": "SFSCredit",
+    "server": "nginx/1.24.0 (Ubuntu)",
+    "errors": []
+   },
+   "findings": [
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "shirsendu.com",
+   "dns": {
+    "a": [
+     "209.42.31.43"
+    ],
+    "mx": [
+     "1 aspmx.l.google.\u0016",
+     "10 alt4.-",
+     "10 alt3.-",
+     "5 alt1.-",
+     "5 alt2.-"
+    ],
+    "ns": [
+     "ns4.mysecurecloudhost.\u0016",
+     "ns3./",
+     "ns2./",
+     "ns1./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 +a +mx +ip4:209.42.31.43 include:spf.mysecurecloudhost.com +ip4:107.178.111.178 +ip4:192.110.165.154 +include:relay.mailchannels.net ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default",
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://shirsendu.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 60,
+    "cert_cn": "webmail.shirsendu.com",
+    "http_redirect": null,
+    "title": "Website Development & SEO Solutions in Kolkata | Shirsendu & Team",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "svcsm.org",
+   "dns": {
+    "a": [
+     "141.95.33.215"
+    ],
+    "mx": [
+     "0 \f"
+    ],
+    "ns": [
+     "om1.genxwhosting.com",
+     "om2.+"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a mx ip4:141.95.33.215 ip6:2001:41d0:700:56d7:0:0:0:1 ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://svcsm.org/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 66,
+    "cert_cn": "mail.svcsm.org",
+    "http_redirect": null,
+    "title": "Swami Viveka Nand Computer Saksharta Mission | svcsm.org , Swami Viveka Nand Computer Saks",
+    "server": "Apache/2",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "tarnpublishing.com",
+   "dns": {
+    "a": [],
+    "mx": [],
+    "ns": [],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": null,
+    "status": null,
+    "tls_ok": null,
+    "cert_days_left": null,
+    "cert_cn": null,
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": [
+     "https: URLError",
+     "http: URLError",
+     "cert: gaierror"
+    ]
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no A record at apex",
+    "homepage unreachable",
+    "no SPF record: mail can be spoofed in the sender's name",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 6
+  },
+  {
+   "domain": "vibidsoft.com",
+   "dns": {
+    "a": [
+     "104.21.5.182",
+     "172.67.133.180"
+    ],
+    "mx": [
+     "0 vibidsoft-com.mail.protection.outlook.\u0016"
+    ],
+    "ns": [
+     "adaline.ns.cloudflare.\u0016",
+     "kolton.3"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 ip4:50.6.197.188 include:spf.protection.outlook.com -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; sp=reject; pct=100; ri=86400; rua=mailto:info@vibidsoft.us",
+    "dmarc_policy": "reject",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://www.vibidsoft.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 59,
+    "cert_cn": "vibidsoft.com",
+    "http_redirect": null,
+    "title": "Vibidsoft | AI, LMS, Custom Software &amp; Fintech Development",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "webguru-india.com",
+   "dns": {
+    "a": [
+     "192.124.249.140"
+    ],
+    "mx": [
+     "5 alt2.aspmx.l.google.\u001a",
+     "10 alt3.6",
+     "10 alt4.6",
+     "1 6",
+     "5 alt1.6"
+    ],
+    "ns": [
+     "ns37.domaincontrol.\u001a",
+     "ns38.4"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com include:zcsend.in ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1;p=reject;sp=reject;pct=100;ri=86400;aspf=s;adkim=s;fo=1",
+    "dmarc_policy": "reject",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://webguru-india.com/",
+    "status": 307,
+    "tls_ok": null,
+    "cert_days_left": 41,
+    "cert_cn": "webguru-india.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)"
+   ],
+   "signal": 1
+  }
+ ]
+}
