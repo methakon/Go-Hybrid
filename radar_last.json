@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-03T18:04:49+00:00",
+ "ran_at": "2026-12-03T18:08:48+00:00",
  "superteam_total": 9,
  "opire_total": 3,
  "algora_claims_total": 375,
@@ -45,6 +45,15 @@
    "deadline": "2026-12-05",
    "amount": 2,
    "url": "https://make.fun/competition/u-rainaaprilia-one-liner-laugh-off-80619662",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
+   "title": "The Funniest Thing Your Fridge Would Say",
+   "deadline": "2026-12-05",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
    "days_left": 1
   },
   {
@@ -99,15 +108,6 @@
    "deadline": "2026-12-06",
    "amount": 20,
    "url": "https://make.fun/competition/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08",
-   "days_left": 2
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
-   "title": "The Funniest Thing Your Fridge Would Say",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
    "days_left": 2
   },
   {
