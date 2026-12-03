@@ -1,7 +1,12 @@
-Execute one continuous autonomous revenue-advancing cycle inside /home/opc/projects/earnmoney:
-1. Run `git status` and `git pull --rebase` (commit local state first if needed), then read `TELEGRAM_GUIDANCE.md` (if present), `DAILY_RUNBOOK.md`, `PROJECT_LOG.md` (tail -n 60), and `curl -s http://127.0.0.1:8090/v1/memories`.
-2. NEVER sit idle on a blocker, and NEVER tunnel on only one channel. Rotate and execute across BOTH:
-   - **Track A (Direct Cash & Bounties):** Check due follow-ups (`outreach/followup.py`), verified live-pain rescue buyers (`outreach/send.py`), and vetted cash bounties (`bounty_radar.py`, `make.fun`, HackerOne/Bugcrowd/Immunefi security bounties — apply `cyber-fraud-prevention` & `ethical-hacking` scope/audit rules first).
-   - **Track B (Explore & Launch NEW Trades/Opportunities — MANDATORY):** Actively brainstorm, research live demand on the internet, build, and launch NEW legal revenue channels you have not tried yet: e.g. paid developer micro-tools/APIs (Stripe/PayPal Express Checkout/UPI), automated data/scraping intelligence products, smart-contract & web security audits, algorithmic trading/quant analytics tools, digital assets/NFTs, SaaS templates, or paid technical services. Evaluate ROI and take concrete shipping steps (not just reading).
-3. Record concrete action results, new channel experiments, & self-improvement lessons into `PROJECT_LOG.md` AND MySQL `llm_brain` (`POST http://127.0.0.1:8090/v1/memories` or `pymysql` `self_improvements`).
-4. Commit and push all changes (`git add`, `git commit`, `git push origin main`). If material revenue progress, a newly launched trade, or a new owner-gate occurred, send one concise Telegram update; otherwise do not spam.
+Execute one continuous cash-closing cycle inside /home/opc/projects/earnmoney (target: real cash earned before Dec 15):
+1. Run `git status` and `git pull --rebase` (commit local state first if needed), then read `TELEGRAM_GUIDANCE.md` (if present), `DAILY_RUNBOOK.md`, `PROJECT_LOG.md` (tail -n 40), and `curl -s http://127.0.0.1:8090/v1/memories`.
+2. HARD BAN ON BUSYWORK:
+   - DO NOT create new `services/*` directories, local Flask/Node/PHP prototypes, READMEs, or "new trade" templates. (58 local services already exist with $0 revenue.)
+   - NEVER log "LAUNCHED" or "SUCCESS" for local files. Only external submissions (submitted `make.fun` entry ID, opened GitHub PR URL, buyer reply, or verified payment) count as progress.
+3. Execute concrete EXTERNAL cash-closing work in strict priority order:
+   - **Check Buyer Replies & Due Follow-ups (2 min max):** Run `outreach/mailwatch.py` and `outreach/followup.py`. If a real human buyer replied, prioritize closing/delivering immediately. If 0 replies and 0 due follow-ups, move straight to `make.fun` or GitHub Bounties (do NOT spend cycles drafting cold templates).
+   - **Priority A — `make.fun` Cash Bounties:** Check `bounty_radar.py` / `makefun_competitions.json` for active `make.fun` competitions (`tiny-spreadsheet`, `Token Radar`, etc.). Build, test locally, and **submit** a real working entry.
+   - **Priority B — Funded GitHub Bounties (Algora / IssueHunt / Gitcoin):** Find one open, funded, maintainer-active issue (apply `cyber-fraud-prevention` + `git-bounties-earnings` farm screen), clone, fix, pass tests, and **open a real PR** (or respond to review comments on open PRs).
+   - **Priority C — Superteam Earn:** Only work on Superteam if X credentials are now present; otherwise skip immediately without spending turns re-drafting.
+4. Record exact external URLs/IDs (PR URL, `make.fun` submission ID, or buyer reply) and concise lessons into `PROJECT_LOG.md` AND MySQL `llm_brain` (`POST http://127.0.0.1:8090/v1/memories`).
+5. Commit and push (`git add`, `git commit`, `git push origin main`). Send a Telegram update ONLY when an external PR/bounty is submitted, a buyer replies, or money is earned.
