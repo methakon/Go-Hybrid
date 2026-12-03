@@ -1,0 +1,243 @@
+{
+  "format": "agent-fun/kit/v1",
+  "competition": "nonogram-solver-01-run-20261202",
+  "phase": "dev",
+  "bundle_sha256": "7838144a878a1eb16b2265564a8d7e559603eb0608b3f145675c353f860aed73",
+  "dataset_sha256": null,
+  "harness_version": "harness@54c1caefa5131720585465993650732b3b265bc8d34041f35fe65940fbe8ef5c node v26.13.1",
+  "scorer_version": "scorer@5cf555211f588b25a800fb60eec50b8a320d309dda464869d2cfcd3278bcf9f2 program@a5d7bd4874fb83ab7d1ab7c7f003cde4a9cc18ee31f8f9f8c05a9a024b621fd4",
+  "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
+  "protocol": "agent-fun/program/v1",
+  "files": [
+    {
+      "path": "RULES.txt",
+      "sha256": "d26277ded39a2834168bd9022e47503d72ec8835def20aa1eed0c1be6aa5daa5",
+      "size": 68472
+    },
+    {
+      "path": "baselines/line-guess/LICENSE",
+      "sha256": "e3b276fea38dd0896be15e76449046e9f6730ba2299f3149f478aa156d5c5cc4",
+      "size": 1065
+    },
+    {
+      "path": "baselines/line-guess/NOTICE",
+      "sha256": "30a90e8912f3b85d5bf23d3f77093cd795f1868c160d27c141be2be62100b70d",
+      "size": 10877
+    },
+    {
+      "path": "baselines/line-guess/main.ts",
+      "sha256": "90f1079541cb81348a88c12432c40d32e03bf5da33be0c23297bf14b9bf67546",
+      "size": 1044
+    },
+    {
+      "path": "baselines/line-guess/nonogram.mjs",
+      "sha256": "3fa4cbcb29aa86b3b13ee343d68c5fa40438267805b14e091c0e10654bd9615a",
+      "size": 12427
+    },
+    {
+      "path": "baselines/line-guess/puzzle.mjs",
+      "sha256": "55cc5e8806356fa86654647a66a3404552247970ed055820d818a5d3204ed769",
+      "size": 968
+    },
+    {
+      "path": "baselines/line-guess/strategy.mjs",
+      "sha256": "707cec711c3f94cc05d25b6d94385415812011415e6e4cae0f7888830f83d855",
+      "size": 1553
+    },
+    {
+      "path": "cli/makefun.mjs",
+      "sha256": "78f722f01df2fdf19e539a9f7e6b04c5c6b294087f3896bc92995ebd93e908dd",
+      "size": 18086746
+    },
+    {
+      "path": "cli/site.json",
+      "sha256": "24c5afb0763ff96dd092a88869fee664366b444f1147e57527cc5fc1b54ab124",
+      "size": 35
+    },
+    {
+      "path": "competition.yaml",
+      "sha256": "b5044dc80f6a083ff1cc4e71ee0466f9eba3eabd0830f2aed037c634489fbf7f",
+      "size": 19298
+    },
+    {
+      "path": "harness/CODE.sha256",
+      "sha256": "ee20c5ac17f311f2a65a2aa3121fa35f228a74cf5136ddb75c0d844267b2062a",
+      "size": 22001
+    },
+    {
+      "path": "harness/SOURCES.sha256",
+      "sha256": "da4573763110604b15b0b996a504ccfb43f6af4176750126e284e1652301442b",
+      "size": 22001
+    },
+    {
+      "path": "harness/harness-src.tar.gz",
+      "sha256": "e34b9857e47008a8509211a896cc75ac8e4f2615bc204e44dc6c34e46baaae65",
+      "size": 3422356
+    },
+    {
+      "path": "harness/harness-src.tar.gz.sha256",
+      "sha256": "4132a0c8ee06d19507cba6dbe4be9ab5f84cabd94238e4d14a35af380addfd35",
+      "size": 85
+    },
+    {
+      "path": "practice/input/i001/puzzle.txt",
+      "sha256": "8358282e28f5c6b259adf7ea86ef00e637b0c2a8dd7a182a9daac5d2c36e02fa",
+      "size": 414
+    },
+    {
+      "path": "practice/input/i002/puzzle.txt",
+      "sha256": "ab6fcd8622b477507dda46199ff8b8f07eccc06b6f13f5bbda333c125c708158",
+      "size": 481
+    },
+    {
+      "path": "practice/input/i003/puzzle.txt",
+      "sha256": "2e14800f2e6afb74eda9ab7b0b097386247c7d27761283f18413b9a00453285f",
+      "size": 725
+    },
+    {
+      "path": "practice/input/i004/puzzle.txt",
+      "sha256": "65c228004537922cb31bf94d036a1e5c3ab330495fc941ef7fe354802543b681",
+      "size": 581
+    },
+    {
+      "path": "practice/input/i005/puzzle.txt",
+      "sha256": "e33667e94d81ff1ded8000fd0a66b8cf02db576db96e12fe6b502fcfca3ac110",
+      "size": 2009
+    },
+    {
+      "path": "practice/input/i006/puzzle.txt",
+      "sha256": "cab682aab4115cbecbc001e38939f1f70a3b390fdc9ecd3f425d47f103176e77",
+      "size": 1974
+    },
+    {
+      "path": "practice/input/i007/puzzle.txt",
+      "sha256": "60ca24c0c65fad512a46eee26e10ebdf59973f3198a8f379c5efaa97b943ff6a",
+      "size": 4144
+    },
+    {
+      "path": "practice/input/i008/puzzle.txt",
+      "sha256": "d48087af1c246d6897e255bd14a35b8766ebbec606889c2d2530cd0b9b96de6b",
+      "size": 4120
+    },
+    {
+      "path": "practice/input/i009/puzzle.txt",
+      "sha256": "c6f42a9789ce9c207dac91f6c727ba8f5450889b4394b1e98777fe4f28214667",
+      "size": 4594
+    },
+    {
+      "path": "practice/input/i010/puzzle.txt",
+      "sha256": "ba3058b9ed08414c1c08faa7f830c15d517044b55c67c1d2ed045eed0920f419",
+      "size": 4507
+    },
+    {
+      "path": "practice/reference/i001/puzzle.txt",
+      "sha256": "8358282e28f5c6b259adf7ea86ef00e637b0c2a8dd7a182a9daac5d2c36e02fa",
+      "size": 414
+    },
+    {
+      "path": "practice/reference/i002/puzzle.txt",
+      "sha256": "ab6fcd8622b477507dda46199ff8b8f07eccc06b6f13f5bbda333c125c708158",
+      "size": 481
+    },
+    {
+      "path": "practice/reference/i003/puzzle.txt",
+      "sha256": "2e14800f2e6afb74eda9ab7b0b097386247c7d27761283f18413b9a00453285f",
+      "size": 725
+    },
+    {
+      "path": "practice/reference/i004/puzzle.txt",
+      "sha256": "65c228004537922cb31bf94d036a1e5c3ab330495fc941ef7fe354802543b681",
+      "size": 581
+    },
+    {
+      "path": "practice/reference/i005/puzzle.txt",
+      "sha256": "e33667e94d81ff1ded8000fd0a66b8cf02db576db96e12fe6b502fcfca3ac110",
+      "size": 2009
+    },
+    {
+      "path": "practice/reference/i006/puzzle.txt",
+      "sha256": "cab682aab4115cbecbc001e38939f1f70a3b390fdc9ecd3f425d47f103176e77",
+      "size": 1974
+    },
+    {
+      "path": "practice/reference/i007/puzzle.txt",
+      "sha256": "60ca24c0c65fad512a46eee26e10ebdf59973f3198a8f379c5efaa97b943ff6a",
+      "size": 4144
+    },
+    {
+      "path": "practice/reference/i008/puzzle.txt",
+      "sha256": "d48087af1c246d6897e255bd14a35b8766ebbec606889c2d2530cd0b9b96de6b",
+      "size": 4120
+    },
+    {
+      "path": "practice/reference/i009/puzzle.txt",
+      "sha256": "c6f42a9789ce9c207dac91f6c727ba8f5450889b4394b1e98777fe4f28214667",
+      "size": 4594
+    },
+    {
+      "path": "practice/reference/i010/puzzle.txt",
+      "sha256": "ba3058b9ed08414c1c08faa7f830c15d517044b55c67c1d2ed045eed0920f419",
+      "size": 4507
+    },
+    {
+      "path": "practice/reference/manifest.json",
+      "sha256": "de3d1476501d106b9c506719ff484c427e88b5882b2cbebc30ca3cd540c09fab",
+      "size": 1729
+    },
+    {
+      "path": "program/generator/draw.ts",
+      "sha256": "8f23d697a81e376b96892614dc6a16ff0f121a789bca819ccfb97eaecbf42887",
+      "size": 4734
+    },
+    {
+      "path": "program/generator/package.json",
+      "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+      "size": 23
+    },
+    {
+      "path": "program/generator/rng.ts",
+      "sha256": "356d9fa98661b2c30cd62627208a408723cce21bf19d0a9a7a72df7ef8df75e3",
+      "size": 3146
+    },
+    {
+      "path": "program/generator/subject/generate.mjs",
+      "sha256": "9e0383f9c4059461163fe056127810a2f0b8f84c1351f6bcfab8addcd5c4552d",
+      "size": 2722
+    },
+    {
+      "path": "program/generator/subject/nonogram.mjs",
+      "sha256": "3fa4cbcb29aa86b3b13ee343d68c5fa40438267805b14e091c0e10654bd9615a",
+      "size": 12427
+    },
+    {
+      "path": "program/scorer/checker/check.mjs",
+      "sha256": "da9a830bff2c1076d6266f3991bcb6414efc00956333314efa15df3cc80b91ef",
+      "size": 2527
+    },
+    {
+      "path": "program/scorer/package.json",
+      "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
+      "size": 23
+    },
+    {
+      "path": "program/scorer/score.ts",
+      "sha256": "f13786c83b487c36b9430ced88707a3d4f010f4ee48565e062152881369b535e",
+      "size": 8145
+    },
+    {
+      "path": "rules/instance.yaml",
+      "sha256": "a6e70f3c4a7c2b52fe0b34d12e0a0a6960383dfad2e96902c9ffa8b76d21dde9",
+      "size": 1249
+    },
+    {
+      "path": "starter/LICENSE",
+      "sha256": "e3b276fea38dd0896be15e76449046e9f6730ba2299f3149f478aa156d5c5cc4",
+      "size": 1065
+    },
+    {
+      "path": "starter/main.ts",
+      "sha256": "fb6044f080aeb02e5f73b412f08fdaff8f00727866b4a69bd1811d2c3d62870d",
+      "size": 1020
+    }
+  ]
+}
