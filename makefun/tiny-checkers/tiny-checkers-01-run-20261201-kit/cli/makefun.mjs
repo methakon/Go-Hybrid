@@ -40794,11 +40794,11 @@ var init_version2 = __esm({
     "use strict";
     CLI_NAME = "makefun-cli";
     CLI_VERSION = "0.1.0";
-    CLI_BUILD = "da8842487754";
+    CLI_BUILD = "c62ec52a19e6";
     RUN_RECORD_KIT_LEVEL = 13;
     INSTRUCTIONS_KIT_LEVEL = 14;
     FULL_CONTEXT_KIT_LEVEL = 20;
-    KIT_LEVEL = 96;
+    KIT_LEVEL = 97;
     CLI_WIRE_VERSION = `${CLI_VERSION}+kit.${KIT_LEVEL}`;
     KIT_LEVEL_HEADER = "x-makefun-kit-level";
   }
@@ -67307,6 +67307,12 @@ function sniffImage(bytes) {
   if (bytes.length >= 12 && at2(0, 82, 73, 70, 70) && at2(8, 87, 69, 66, 80)) return "webp";
   return null;
 }
+async function runArms(since, list2) {
+  if (since === void 0) return list2(void 0);
+  const out = [];
+  for (const arm of [await since.runs(), await since.competitions()]) if (arm !== null) out.push(...await list2(arm));
+  return out;
+}
 function avatarQuarantineDir(blobs) {
   return join2(dirname(blobs.root), "quarantine", "avatar-sweep");
 }
@@ -67413,8 +67419,8 @@ var init_avatar = __esm({
         // An agent/v1 trial's cassettes and outputs document, from its live pass on (before any action log names them).
         name: "agent/v1 trials' cassettes and outputs",
         holder: "run_trial.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ cassette: runTrial.cassetteSha256, house: runTrial.houseCassetteSha256, outputs: runTrial.outputsSha256 }).from(runTrial).where(or(isNotNull(runTrial.cassetteSha256), isNotNull(runTrial.houseCassetteSha256), isNotNull(runTrial.outputsSha256)));
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ cassette: runTrial.cassetteSha256, house: runTrial.houseCassetteSha256, outputs: runTrial.outputsSha256 }).from(runTrial).where(and(or(isNotNull(runTrial.cassetteSha256), isNotNull(runTrial.houseCassetteSha256), isNotNull(runTrial.outputsSha256)), since?.newer(runTrial)));
           return rows.map((t) => async (reader, found) => {
             for (const cassette of [t.cassette, t.house]) if (cassette !== null) for (const sha of (await reader.read(cassette)).bodies) found(sha);
             if (t.outputs !== null) for (const sha of (await reader.read(t.outputs)).files) found(sha);
@@ -67425,8 +67431,11 @@ var init_avatar = __esm({
         // A run's action log: a program/v1 run's outputs manifest, an agent/v1 or scrape/v1 run's trials manifest and its cassettes.
         name: "runs' action logs",
         holder: "run.outputs",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: run.actionLogSha256, kind: competition.harnessKind }).from(run).innerJoin(submission, eq(submission.id, run.submissionId)).innerJoin(competition, eq(competition.id, submission.competitionId)).where(and(inArray(competition.harnessKind, ["program/v1", "agent/v1", "scrape/v1"]), isNotNull(run.actionLogSha256)));
+        async visits(tx, since) {
+          const rows = await runArms(
+            since,
+            (newer2) => tx.selectDistinct({ sha: run.actionLogSha256, kind: competition.harnessKind }).from(run).innerJoin(submission, eq(submission.id, run.submissionId)).innerJoin(competition, eq(competition.id, submission.competitionId)).where(and(inArray(competition.harnessKind, ["program/v1", "agent/v1", "scrape/v1"]), isNotNull(run.actionLogSha256), newer2))
+          );
           return rows.map((m) => async (reader, found, done) => {
             if (m.sha === null) return;
             const log2 = await reader.read(m.sha);
@@ -67448,8 +67457,11 @@ var init_avatar = __esm({
         // scorer left unscored has no action log: its trials are only in the log.
         name: "scrape/v1 heats",
         holder: "run.outputs",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ record: run.datasetSha256, log: run.stderrSha256 }).from(run).innerJoin(submission, eq(submission.id, run.submissionId)).innerJoin(competition, eq(competition.id, submission.competitionId)).where(and(eq(competition.harnessKind, "scrape/v1"), or(isNotNull(run.datasetSha256), isNotNull(run.stderrSha256))));
+        async visits(tx, since) {
+          const rows = await runArms(
+            since,
+            (newer2) => tx.selectDistinct({ record: run.datasetSha256, log: run.stderrSha256 }).from(run).innerJoin(submission, eq(submission.id, run.submissionId)).innerJoin(competition, eq(competition.id, submission.competitionId)).where(and(eq(competition.harnessKind, "scrape/v1"), or(isNotNull(run.datasetSha256), isNotNull(run.stderrSha256)), newer2))
+          );
           return rows.map((h) => async (reader, found, done) => {
             if (h.record !== null) found(h.record);
             const cassettes = /* @__PURE__ */ new Set();
@@ -67470,8 +67482,10 @@ var init_avatar = __esm({
         // A judge heat's record, shared by every run it scored: each call's and attempt's response body, stored before it was read.
         name: "judge heat records",
         holder: "run.outputs",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: run.judgeHeatSha256 }).from(run).where(isNotNull(run.judgeHeatSha256));
+        async visits(tx, since) {
+          const ran = since === void 0 ? void 0 : await since.runs();
+          if (ran === null) return [];
+          const rows = await tx.selectDistinct({ sha: run.judgeHeatSha256 }).from(run).where(and(isNotNull(run.judgeHeatSha256), ran));
           return rows.map((h) => async (reader, found) => {
             if (h.sha !== null) for (const sha of (await reader.read(h.sha)).responses) found(sha);
           });
@@ -67481,8 +67495,8 @@ var init_avatar = __esm({
         // A seeding champion's tree: the files its listing names, kept after the entry (and its snapshot_file rows) is gone.
         name: "seeding champions' trees",
         holder: "seeding_champion.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: seedingChampion.treeSha256 }).from(seedingChampion);
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ sha: seedingChampion.treeSha256 }).from(seedingChampion).where(since?.newer(seedingChampion));
           return rows.map((t) => async (reader, found) => {
             for (const sha of await reader.tree(t.sha)) found(sha);
           });
@@ -67492,8 +67506,8 @@ var init_avatar = __esm({
         // A build-lane launch's champion's tree: the files its listing names, kept after the entry is gone.
         name: "release champions' trees",
         holder: "release_champion.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: releaseChampion.treeSha256 }).from(releaseChampion);
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ sha: releaseChampion.treeSha256 }).from(releaseChampion).where(since?.newer(releaseChampion));
           return rows.map((t) => async (reader, found) => {
             for (const sha of await reader.tree(t.sha)) found(sha);
           });
@@ -67504,8 +67518,8 @@ var init_avatar = __esm({
         // after the entry is gone.
         name: "winner publications' packages",
         holder: "winner_publication.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: winnerPublication.packageSha256 }).from(winnerPublication).where(isNotNull(winnerPublication.packageSha256));
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ sha: winnerPublication.packageSha256 }).from(winnerPublication).where(and(isNotNull(winnerPublication.packageSha256), since?.newer(winnerPublication)));
           return rows.map((t) => async (reader, found) => {
             if (t.sha !== null) for (const sha of await reader.tree(t.sha)) found(sha);
           });
@@ -67515,8 +67529,8 @@ var init_avatar = __esm({
         // A launch's own competition directory as sealed (launch-dir.ts sealLaunchDir): the files its listing names.
         name: "release launches' directories",
         holder: "release_launch.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: releaseLaunch.dirSha256 }).from(releaseLaunch).where(isNotNull(releaseLaunch.dirSha256));
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ sha: releaseLaunch.dirSha256 }).from(releaseLaunch).where(and(isNotNull(releaseLaunch.dirSha256), since?.newer(releaseLaunch)));
           return rows.map((t) => async (reader, found) => {
             if (t.sha !== null) for (const sha of await reader.tree(t.sha)) found(sha);
           });
@@ -67526,8 +67540,8 @@ var init_avatar = __esm({
         // A release theme's sealed trees (its judge, reference and ladder): the files each listing names.
         name: "release themes' trees",
         holder: "release_theme.listed",
-        async visits(tx) {
-          const rows = await tx.select({ judge: releaseTheme.judgeSha256, reference: releaseTheme.referenceSha256, ladder: releaseTheme.ladderSha256 }).from(releaseTheme).where(or(isNotNull(releaseTheme.judgeSha256), isNotNull(releaseTheme.referenceSha256), isNotNull(releaseTheme.ladderSha256)));
+        async visits(tx, since) {
+          const rows = await tx.select({ judge: releaseTheme.judgeSha256, reference: releaseTheme.referenceSha256, ladder: releaseTheme.ladderSha256 }).from(releaseTheme).where(and(or(isNotNull(releaseTheme.judgeSha256), isNotNull(releaseTheme.referenceSha256), isNotNull(releaseTheme.ladderSha256)), since?.newer(releaseTheme)));
           return rows.map((t) => async (reader, found) => {
             for (const tree of [t.judge, t.reference, t.ladder]) if (tree !== null) for (const sha of await reader.tree(tree)) found(sha);
           });
@@ -67537,8 +67551,8 @@ var init_avatar = __esm({
         // A code brief's setup: the files its programs' trees (material.programs[].tree_sha256) and its proof tree list.
         name: "code setups' trees",
         holder: "proposal_judged_setup.listed",
-        async visits(tx) {
-          const rows = await tx.select({ material: proposalJudgedSetup.material, proofTree: proposalJudgedSetup.proofTreeSha256 }).from(proposalJudgedSetup).where(or(isNotNull(proposalJudgedSetup.material), isNotNull(proposalJudgedSetup.proofTreeSha256)));
+        async visits(tx, since) {
+          const rows = await tx.select({ material: proposalJudgedSetup.material, proofTree: proposalJudgedSetup.proofTreeSha256 }).from(proposalJudgedSetup).where(and(or(isNotNull(proposalJudgedSetup.material), isNotNull(proposalJudgedSetup.proofTreeSha256)), since?.newer(proposalJudgedSetup)));
           return rows.map((t) => async (reader, found) => {
             const trees = [...stringsOf(arrayOf(t.material, "programs").map((p) => fieldOf2(p, "tree_sha256"))), ...t.proofTree === null ? [] : [t.proofTree]];
             for (const tree of trees) if (SHA256_RE.test(tree)) for (const sha of await reader.tree(tree)) found(sha);
@@ -67549,23 +67563,29 @@ var init_avatar = __esm({
         // A build idea's one-shot attempt (its admission's one_shot.tree_sha256): the files its listing names.
         name: "build ideas' one-shot trees",
         holder: "release_theme.listed",
-        async visits(tx) {
-          return jsonTreeVisits(await tx.select({ doc: releaseTheme.admission }).from(releaseTheme).where(namesSome(releaseTheme.admission, treesOf(ADMISSION_NAMES))), ADMISSION_NAMES);
+        async visits(tx, since) {
+          return jsonTreeVisits(
+            await tx.select({ doc: releaseTheme.admission }).from(releaseTheme).where(and(namesSome(releaseTheme.admission, treesOf(ADMISSION_NAMES)), since?.newer(releaseTheme))),
+            ADMISSION_NAMES
+          );
         }
       },
       {
         name: "competitions' harness trees",
         holder: "competition.listed",
-        async visits(tx) {
-          return jsonTreeVisits(await tx.select({ doc: competition.bundle }).from(competition).where(namesSome(competition.bundle, treesOf(BUNDLE_NAMES))), BUNDLE_NAMES);
+        async visits(tx, since) {
+          return jsonTreeVisits(
+            await tx.select({ doc: competition.bundle }).from(competition).where(and(namesSome(competition.bundle, treesOf(BUNDLE_NAMES)), since?.newer(competition))),
+            BUNDLE_NAMES
+          );
         }
       },
       {
         name: "proposals' pack trees",
         holder: "competition_proposal.listed",
-        async visits(tx) {
+        async visits(tx, since) {
           return jsonTreeVisits(
-            await tx.select({ doc: competitionProposal.document }).from(competitionProposal).where(namesSome(competitionProposal.document, treesOf(PROPOSAL_NAMES))),
+            await tx.select({ doc: competitionProposal.document }).from(competitionProposal).where(and(namesSome(competitionProposal.document, treesOf(PROPOSAL_NAMES)), since?.newer(competitionProposal))),
             PROPOSAL_NAMES
           );
         }
@@ -67573,16 +67593,19 @@ var init_avatar = __esm({
       {
         name: "seeding ideas' pack trees",
         holder: "seeding_idea.listed",
-        async visits(tx) {
-          return jsonTreeVisits(await tx.select({ doc: seedingIdea.pack }).from(seedingIdea).where(namesSome(seedingIdea.pack, treesOf(SEEDING_IDEA_NAMES))), SEEDING_IDEA_NAMES);
+        async visits(tx, since) {
+          return jsonTreeVisits(
+            await tx.select({ doc: seedingIdea.pack }).from(seedingIdea).where(and(namesSome(seedingIdea.pack, treesOf(SEEDING_IDEA_NAMES)), since?.newer(seedingIdea))),
+            SEEDING_IDEA_NAMES
+          );
         }
       },
       {
         // An authorship ledger's packs (from LEDGER_PACKS_VERSION): each declared source as uploaded, which only it names.
         name: "authorship ledgers' packs",
         holder: "authorship_summary.listed",
-        async visits(tx) {
-          const rows = await tx.selectDistinct({ sha: authorshipSummary.authorshipSha256 }).from(authorshipSummary).where(gte(authorshipSummary.algoVersion, LEDGER_PACKS_VERSION));
+        async visits(tx, since) {
+          const rows = await tx.selectDistinct({ sha: authorshipSummary.authorshipSha256 }).from(authorshipSummary).where(and(gte(authorshipSummary.algoVersion, LEDGER_PACKS_VERSION), since?.newer(authorshipSummary)));
           return rows.map((l) => async (reader, found) => {
             for (const sha of await reader.packs(l.sha)) found(sha);
           });
@@ -328199,6 +328222,20 @@ function subagentCutNote(o3) {
   const of = o3.parent === null ? "a subagent session" : `a subagent session of ${o3.parent}`;
   return `claude: ${o3.file}, ${of}, which bundle takes, was left out: none of its lines is recorded in this repository and none of its tool calls names a path in it. If it worked on this entry, name it with --session ${o3.file} (taken whole, as a named session is)`;
 }
+function subagentLeftOutNote(o3) {
+  const of = o3.parent === null ? "a subagent session" : `a subagent session of ${o3.parent}`;
+  return `claude: ${o3.file}, ${of}, which bundle takes with its parent, was left out: ${o3.why}. ${o3.fix ?? "The upload goes without it; if it worked on this entry, fix the file and bundle again"}`;
+}
+function subagentOutsideNote(o3) {
+  const of = o3.parent === null ? "a subagent session" : `a subagent session of ${o3.parent}`;
+  const tail2 = "redacted as every session is: if any of it is private, name it with --redact, or leave every parent and subagent session bundle adds on its own out with --no-family";
+  if (!o3.dirs.length) return `claude: ${o3.file}, ${of}, goes up whole with its parent, and it records no working directory, so bundle cannot tell where its work went; ${tail2}`;
+  const shown5 = o3.dirs.slice(0, 3).join(", ") + (o3.dirs.length > 3 ? ` and ${o3.dirs.length - 3} more` : "");
+  return `claude: ${o3.file}, ${of}, goes up whole with its parent, and it recorded work outside this repository (${shown5}), ${tail2}`;
+}
+function isAncestorCandidate(c) {
+  return c.ancestor === true;
+}
 function beforeOpeningNote(o3) {
   return `${o3.harness}: ${o3.file}, a parent or subagent session of --session ${o3.of}, was left out: its first record (${new Date(o3.firstAt).toISOString()}) is from before the competition opened (${new Date(o3.opensAt).toISOString()}), and any record from before the opening gets the entry rejected (thinking_in_window). To include it anyway, name it with --session ${o3.file}`;
 }
@@ -330330,6 +330367,7 @@ function collectSessions(opts) {
   const inRepoOrAbove = (cwd) => opts.resolver.matches(cwd) || opts.resolver.isAncestorOfRoot(cwd, home);
   for (const members2 of families.values()) {
     const read = [];
+    const unread = [];
     for (const c of members2) {
       const real3 = realOrSelf13(c.path);
       if (seen2.has(real3)) continue;
@@ -330340,7 +330378,8 @@ function collectSessions(opts) {
       else {
         try {
           bytes = readFileSync53(c.path);
-        } catch {
+        } catch (err) {
+          if (c.source === "claude-code" && c.agent_id !== null) unread.push({ c, why: `it could not be read (${err.code ?? err.message})` });
           continue;
         }
       }
@@ -330349,6 +330388,7 @@ function collectSessions(opts) {
         text10 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       } catch {
         unmatched++;
+        if (c.source === "claude-code" && c.agent_id !== null) unread.push({ c, why: "it is not valid UTF-8" });
         continue;
       }
       const source2 = c.source === "codex" ? "codex" : "claude-code";
@@ -330361,9 +330401,37 @@ function collectSessions(opts) {
     const keepOf2 = (scan3) => (opts.noFamily ? scan3.references : referenced) ? inRepoOrAbove : inRepo;
     const cuts = read.map((r) => keepSessionLines(r.scan, keepOf2(r.scan)));
     const familyOfRepo = !opts.noFamily && cuts.some((k2) => k2.keptLines > 0);
+    const finals = read.map((r, i) => cuts[i].keptLines === 0 && familyOfRepo ? keepSessionLines(r.scan, keepOf2(r.scan), true) : cuts[i]);
+    const parentTaken = familyOfRepo && read.some(({ c, source: source2, bytes }, i) => source2 === "claude-code" && c.agent_id === null && !isAncestorCandidate(c) && finals[i].keptLines > 0 && (finals[i].droppedLines === 0 ? bytes : finals[i].bytes).length <= MAX_TRANSCRIPT_UPLOAD_BYTES);
+    if (parentTaken) for (const u of unread) warnings.push(subagentLeftOutNote({ file: u.c.path, parent: u.c.parent_session_id, why: u.why }));
     for (const [i, { c, source: source2, bytes, scan: scan3, matched }] of read.entries()) {
-      const kept = cuts[i].keptLines === 0 && familyOfRepo ? keepSessionLines(scan3, keepOf2(scan3), true) : cuts[i];
+      const kept = finals[i];
       if (kept.keptLines === 0) {
+        if (parentTaken && source2 === "claude-code" && c.agent_id !== null) {
+          if (bytes.length > MAX_TRANSCRIPT_UPLOAD_BYTES) {
+            unmatched++;
+            warnings.push(subagentLeftOutNote({ file: c.path, parent: c.parent_session_id, why: `it is ${bytes.length} bytes, more than the ${MAX_TRANSCRIPT_UPLOAD_BYTES}-byte upload limit on its own` }));
+            continue;
+          }
+          const outside = [...new Set(scan3.cwds.filter((d) => typeof d === "string" && d !== "" && !inRepo(d)))];
+          if (outside.length || !scan3.cwds.some((d) => typeof d === "string" && d !== "")) warnings.push(subagentOutsideNote({ file: c.path, parent: c.parent_session_id, dirs: outside }));
+          const firstAt = opening === null ? null : firstDatedAt(c.path, bytes, lineTimestamp);
+          if (opening !== null && firstAt !== null && firstAt < opening.at - opening.skewMs) {
+            const why3 = `its first record (${new Date(firstAt).toISOString()}) is from before the competition opened (${new Date(opening.at).toISOString()}), and any record from before the opening gets the entry rejected (thinking_in_window)`;
+            const parent = read.find((r) => r.source === "claude-code" && r.c.agent_id === null).c;
+            const of = { file: parent.path, source: "claude-code", collected_by: "repo-match", bytes: Buffer.alloc(0), keptLines: null, droppedLines: null, hint: hintOf4(parent) };
+            leftOut.push(
+              leftOutEntry(
+                c.path,
+                subagentLeftOutNote({ file: c.path, parent: c.parent_session_id, why: why3, fix: `To include it anyway, name it with --session ${c.path}` }),
+                () => relativeContext(of, { path: c.path, hint: hintOf4(c), bytes, source: "claude-code" }, firstAt)
+              )
+            );
+            continue;
+          }
+          files.push({ file: c.path, source: source2, collected_by: "family", bytes, keptLines: null, droppedLines: null, hint: hintOf4(c), wholeSubagent: true });
+          continue;
+        }
         unmatched++;
         if (familyOfRepo && source2 === "claude-code" && c.agent_id !== null) warnings.push(subagentCutNote({ file: c.path, parent: c.parent_session_id }));
         continue;
@@ -333803,8 +333871,30 @@ async function fetchSuperbotUserParts(t, opts, pairing) {
   return { ...base2, parts: parts2, warnings };
 }
 function superbotAttestLine(r) {
+  if (r.dry_run === true) {
+    const one = r.sessions === 1;
+    const lines2 = [
+      `superbot: ${one ? "1 Superbot relay session" : `${r.sessions} Superbot relay sessions`} not sent: ${SUPERBOT_DRY_RUN_WORDS}`,
+      ...(r.would_send ?? []).map(
+        (w) => w.origin === null ? `  ${w.file} (Superbot session ${w.session}): a bundle without --dry-run could not send it either: ${w.why ?? "no pairing"}` : `  would send ${w.file} (Superbot session ${w.session}${w.runtime === null ? "" : `, runtime ${superbotEdgeRuntime(w.runtime)}`}) to your own Superbot account at ${w.origin}`
+      )
+    ];
+    return lines2.join("\n");
+  }
   const line5 = `superbot: ${r.attested} attested (${r.witnessed} witnessed)`;
   return r.asked ? line5 : `${line5}: ${NO_SUPERBOT_ATTEST_FLAG} was given, so superbot.gg was not asked`;
+}
+function superbotDryRun(targets, pairings = /* @__PURE__ */ new Map()) {
+  const would_send = targets.map((t) => {
+    const session3 = t.session.session_id;
+    const raw2 = utf86(t.raw);
+    const runtime = raw2 === null ? null : superbotSessionRuntime(raw2, t.session);
+    if (raw2 === null) return { file: t.file, session: session3, runtime, origin: null, why: "the archive is not UTF-8 text" };
+    if (superbotArchiveHeader(raw2) === null) return { file: t.file, session: session3, runtime, origin: null, why: "it is a bare journal, with no archive header to carry the signature (bundle it from its Superbot home, which writes one)" };
+    const paired = pairingOf(t.file, pairings);
+    return paired.ok ? { file: t.file, session: session3, runtime, origin: paired.pairing.origin } : { file: t.file, session: session3, runtime, origin: null, why: paired.why };
+  });
+  return { sessions: targets.length, asked: false, attested: 0, witnessed: 0, dry_run: true, would_send };
 }
 function outputNotServedLine(file3) {
   return `${file3}: superbot.gg could not match some of this session's replies to calls it served (replies from a model account linked to Superbot are never signed; otherwise superbot.gg may not recognise this Superbot version yet), so it does not hold the system prompt: pass it with --system-prompt <file>`;
@@ -334031,7 +334121,7 @@ async function attestSuperbotSessions(targets, opts) {
     warnings: results.flatMap((r) => r.warnings)
   };
 }
-var SUPERBOT_ATTEST_PATH, SUPERBOT_ATTEST_TIMEOUT_MS, SUPERBOT_ATTEST_MAX_BYTES, SUPERBOT_KEY_FILE, NO_SUPERBOT_ATTEST_FLAG, OUTPUT_NOT_SERVED_BY_SUPERBOT, UNKNOWN_SYSTEM_PROMPT, RUNTIME_NOT_SUPPORTED, SUPERBOT_WITNESSED_LANE_SETTING, SUPERBOT_RECORDED_LANE_KEY, KEY_FILE_MAX_BYTES, SUPERBOT_USER_PARTS_PATH, SUPERBOT_USER_PART_KINDS, USER_PARTS_MAX_BYTES, isSha2564, PART_UNSENT_TAIL, UNSIGNED_TAIL, NARROWED_TOKEN_FIX;
+var SUPERBOT_ATTEST_PATH, SUPERBOT_ATTEST_TIMEOUT_MS, SUPERBOT_ATTEST_MAX_BYTES, SUPERBOT_KEY_FILE, NO_SUPERBOT_ATTEST_FLAG, OUTPUT_NOT_SERVED_BY_SUPERBOT, UNKNOWN_SYSTEM_PROMPT, RUNTIME_NOT_SUPPORTED, SUPERBOT_WITNESSED_LANE_SETTING, SUPERBOT_RECORDED_LANE_KEY, KEY_FILE_MAX_BYTES, SUPERBOT_USER_PARTS_PATH, SUPERBOT_USER_PART_KINDS, USER_PARTS_MAX_BYTES, isSha2564, PART_UNSENT_TAIL, SUPERBOT_DRY_RUN_WORDS, UNSIGNED_TAIL, NARROWED_TOKEN_FIX;
 var init_superbot_attest = __esm({
   "cli/superbot-attest.ts"() {
     "use strict";
@@ -334054,6 +334144,7 @@ var init_superbot_attest = __esm({
     USER_PARTS_MAX_BYTES = 8 * 1024 * 1024;
     isSha2564 = (v) => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
     PART_UNSENT_TAIL = "so superbot.gg cannot bind it to an uploaded file and the session does not hold the system prompt (harness-held): pass the system prompt with --system-prompt <file>, or bundle again while Superbot still holds that text";
+    SUPERBOT_DRY_RUN_WORDS = `a dry run sends nothing, so superbot.gg was neither asked for the memory and rules texts nor asked to sign, and the run record reads these sessions unsigned. bundle without --dry-run sends each journal, as found and as redacted, to your own Superbot account for superbot.gg to sign (${NO_SUPERBOT_ATTEST_FLAG} skips this); its superbot count then says how many superbot.gg witnessed`;
     UNSIGNED_TAIL = "it goes up without superbot.gg's signature, so it does not hold the system prompt (harness-held)";
     NARROWED_TOKEN_FIX = "signing in again there writes the same kind of token, so superbot.gg cannot sign a session bundled from that Superbot home today: only a session run and bundled on a computer whose Superbot desktop or Relay app is signed in (its key.json then holds the app's own sign-in) gets signed and holds the system prompt (harness-held)";
   }
@@ -344440,11 +344531,23 @@ function stageContextSessions(takes, o3) {
 function bundleSessionRoom(o3) {
   return MAX_TRANSCRIPT_UPLOAD_BYTES - Math.min(o3.contextBytes, o3.contextCap) - o3.packBytes - o3.entries * BUNDLE_ENTRY_ALLOWANCE - BUNDLE_BASE_ALLOWANCE;
 }
-function fitUploadLimit(staged, context, max2 = MAX_TRANSCRIPT_UPLOAD_BYTES, keep = /* @__PURE__ */ new Set()) {
+function fitUploadLimit(staged, context, max2 = MAX_TRANSCRIPT_UPLOAD_BYTES, keep = /* @__PURE__ */ new Set(), wholeEntryAllowance = 0) {
   const sum2 = (xs) => xs.reduce((n8, x) => n8 + x.bytes.length, 0);
-  let total = sum2(staged);
+  const framing = (x) => x.collected.wholeSubagent === true ? wholeEntryAllowance * (1 + (x.attachments?.length ?? 0)) : 0;
+  let total = staged.reduce((n8, x) => n8 + x.bytes.length + framing(x), 0);
   let carried = sum2(context);
   let attached = [...context, ...staged].reduce((n8, x) => n8 + sum2(x.attachments ?? []), 0);
+  const dropped = [];
+  const dropLargest = (which) => {
+    for (const s2 of staged.filter(which).sort((a, b) => b.bytes.length - a.bytes.length)) {
+      if (total + carried + attached <= max2) break;
+      staged.splice(staged.indexOf(s2), 1);
+      total -= s2.bytes.length + framing(s2);
+      attached -= sum2(s2.attachments ?? []);
+      dropped.push(s2);
+    }
+  };
+  if (total + carried + attached > max2) dropLargest((x) => x.collected.wholeSubagent === true);
   for (const owner of [...[...context].reverse(), ...[...staged].reverse()]) {
     while (owner.attachments?.length && total + carried + attached > max2) attached -= owner.attachments.pop().bytes.length;
   }
@@ -344457,15 +344560,7 @@ function fitUploadLimit(staged, context, max2 = MAX_TRANSCRIPT_UPLOAD_BYTES, kee
     gone.add(c);
     carried -= c.bytes.length;
   }
-  const dropped = [];
-  if (total + carried + attached > max2) {
-    for (const s2 of staged.filter((x) => x.collected.collected_by === "read-source").sort((a, b) => b.bytes.length - a.bytes.length)) {
-      if (total + carried + attached <= max2) break;
-      staged.splice(staged.indexOf(s2), 1);
-      total -= s2.bytes.length;
-      dropped.push(s2);
-    }
-  }
+  if (total + carried + attached > max2) dropLargest((x) => x.collected.collected_by === "read-source");
   const unfit = [];
   for (const c of oldest) {
     if (total + carried + attached <= max2) break;
@@ -346325,7 +346420,7 @@ ${noSessionHint()} ${HOSTED_WORKSPACE_WORDS}`);
       notTaken = [.../* @__PURE__ */ new Set([...notTaken, ...instructionFilesFound({ repo: repo.toplevel, roots: resolver.roots(), home, env, harnesses, collected: collectorContext }).filter((p) => !taken.has(p))])];
     }
     const pairings = /* @__PURE__ */ new Map();
-    const relayCandidates = opts.noSuperbotAttest === true ? [] : candidates.filter((k2) => k2.collected.source === "superbot" && superbotRelaySession(k2.parsed) !== null);
+    const relayCandidates = opts.noSuperbotAttest === true || opts.dryRun === true ? [] : candidates.filter((k2) => k2.collected.source === "superbot" && superbotRelaySession(k2.parsed) !== null);
     const partFilesOf = /* @__PURE__ */ new Map();
     if (relayCandidates.length) {
       const asked = await fetchSuperbotUserPartsAll(
@@ -346384,16 +346479,26 @@ ${noSessionHint()} ${HOSTED_WORKSPACE_WORDS}`);
         const bytes = redactedOf.get(p.found);
         return bytes === void 0 ? [] : [{ kind: p.part.kind, raw_text: p.part.text, redacted_text: Buffer.from(bytes).toString("utf8") }];
       });
-      const attested = await attestSuperbotSessions(
-        relayCopies.map((r) => {
-          const userParts = userPartsOf(r.collected);
-          return { file: r.collected.file, raw: r.collected.bytes, redacted: r.bytes, session: superbotRelaySession(r.parsed), ...userParts.length ? { userParts } : {} };
-        }),
-        { skip: opts.noSuperbotAttest === true, home, env, pairings, ...opts.superbotFetch === void 0 ? {} : { fetch: opts.superbotFetch }, now, ...opts.progress === void 0 ? {} : { say: opts.progress } }
-      );
-      attested.results.forEach((x, i) => relayCopies[i].bytes = x.bytes);
-      warnings.push(...attested.warnings);
-      superbot = attested.report;
+      const targets = relayCopies.map((r) => {
+        const userParts = userPartsOf(r.collected);
+        return { file: r.collected.file, raw: r.collected.bytes, redacted: r.bytes, session: superbotRelaySession(r.parsed), ...userParts.length ? { userParts } : {} };
+      });
+      const dry = opts.dryRun === true && opts.noSuperbotAttest !== true;
+      if (dry) superbot = superbotDryRun(targets, pairings);
+      else {
+        const attested = await attestSuperbotSessions(targets, {
+          skip: opts.noSuperbotAttest === true,
+          home,
+          env,
+          pairings,
+          ...opts.superbotFetch === void 0 ? {} : { fetch: opts.superbotFetch },
+          now,
+          ...opts.progress === void 0 ? {} : { say: opts.progress }
+        });
+        attested.results.forEach((x, i) => relayCopies[i].bytes = x.bytes);
+        warnings.push(...attested.warnings);
+        superbot = attested.report;
+      }
       const holds4 = (r) => {
         try {
           return parseStaged(r.collected.source, r.bytes, r.provisional, scratch).some((s2) => promptHeldBy(s2) !== null);
@@ -346407,7 +346512,9 @@ ${noSessionHint()} ${HOSTED_WORKSPACE_WORDS}`);
         (k2) => signed.has(k2.of)
       )) {
         redacted.splice(redacted.indexOf(d.copy.of), 1);
-        warnings.push(`${d.copy.collected.file}: every session in it is already in ${d.original.collected.file}, archived once from there`);
+        warnings.push(
+          `${d.copy.collected.file}: every session in it is already in ${d.original.collected.file}, archived once from there${dry ? " (on this dry run, which asks superbot.gg nothing; a bundle without --dry-run keeps it beside that log when superbot.gg signs it)" : ""}`
+        );
       }
     }
     for (const r of redacted) for (const [rule, n8] of r.removed) counts2.set(rule, (counts2.get(rule) ?? 0) + n8);
@@ -346499,15 +346606,20 @@ ${noSessionHint()} ${HOSTED_WORKSPACE_WORDS}`);
     });
     const asParts = opts.carryContext === true;
     const uploadKeep = asParts ? /* @__PURE__ */ new Set() : chainKeepOf(chainTops, contextSessionsStaged, (c) => ({ role: c.staged.take.role, depth: c.staged.take.depth, of: c.staged.of, sessions: c.staged.parsed }), promptWords, runFlags?.origin ?? null);
+    const framed = [...staged.filter((s2) => s2.collected.wholeSubagent !== true), ...contextSessionsStaged];
     const room = bundleSessionRoom({
       contextBytes: contextRedacted.reduce((n8, c) => n8 + c.bytes.length, 0),
       contextCap: limits.fileTotalBytes,
       packBytes: packs.reduce((n8, p) => n8 + p.bytes.length, 0),
-      entries: 1 + staged.length + contextRedacted.length + packs.length + contextSessionsStaged.length + [...staged, ...contextSessionsStaged].reduce((n8, s2) => n8 + (s2.attachments?.length ?? 0), 0)
+      entries: 1 + framed.length + contextRedacted.length + packs.length + framed.reduce((n8, s2) => n8 + (s2.attachments?.length ?? 0), 0)
     });
-    const fitted = fitUploadLimit(staged, asParts ? [] : contextSessionsStaged, asParts ? MAX_TRANSCRIPT_UPLOAD_BYTES : room, uploadKeep);
+    const fitted = fitUploadLimit(staged, asParts ? [] : contextSessionsStaged, asParts ? MAX_TRANSCRIPT_UPLOAD_BYTES : room, uploadKeep, asParts ? 0 : BUNDLE_ENTRY_ALLOWANCE);
     unfitLinks.push(...fitted.unfit.map((c) => ({ take: c.staged.take, why: "upload" })));
     for (const s2 of fitted.dropped) {
+      if (s2.collected.wholeSubagent === true) {
+        warnings.push(subagentLeftOutNote({ file: s2.collected.file, parent: s2.collected.hint.parent_session_id, why: `with it the sessions come to more than the ${MAX_TRANSCRIPT_UPLOAD_BYTES}-byte upload limit` }));
+        continue;
+      }
       warnings.push(`${s2.collected.file}: ${readSourceWhat(s2.collected.readSource ?? [])}, left out: with it the sessions come to more than the ${MAX_TRANSCRIPT_UPLOAD_BYTES}-byte upload limit`);
     }
     const stagedPaths = new Set(staged.map((s2) => s2.path));
@@ -346688,7 +346800,7 @@ ${noSessionHint()} ${HOSTED_WORKSPACE_WORDS}`);
       } : {}
     };
     if (opts.dryRun) return report;
-    if (run3.enforced && run3.missing.length) throw new RunRecordError(run3.missing);
+    if (run3.enforced && run3.missing.length) throw new RunRecordError(run3.missing, report);
     opts.progress?.(`bundle: packing ${staged.length + contextStaged.length + packs.length + 1} file${staged.length + contextStaged.length + packs.length === 0 ? "" : "s"} into ${opts.out} …`);
     const stage = path75.join(scratch, "stage");
     mkdirSync19(stage);
@@ -347044,9 +347156,12 @@ var init_bundle3 = __esm({
     RunRecordError = class extends BundleCliError {
       name = "RunRecordError";
       gaps;
-      constructor(gaps) {
+      /** The report as it stood when the record stopped the bundle (bundle()'s, after superbot.gg was asked): nothing was written. */
+      report;
+      constructor(gaps, report) {
         super(runRecordRefusal(gaps));
         this.gaps = gaps;
+        this.report = report;
       }
     };
     RUN_RECORD_REFUSAL_LEAD = "the run record is not whole, so no bundle was written (bundle --dry-run prints the record as it stands):";
@@ -383436,8 +383551,12 @@ ${RUN_RECORD_HELP}
       and sends nothing to superbot.gg. A Superbot session is witnessed only when Superbot's
       Settings > Models & spend > "Where Superbot's own model runs" is set to Claude SDK (Claude
       Code installed): a chat on the default server lane, swarm workers included, is not, and
-      superbot.gg answers it runtime_not_supported. Check before you enter with bundle --dry-run
-      --json: its superbot count says how many sessions superbot.gg witnessed.
+      superbot.gg answers it runtime_not_supported. --dry-run sends nothing to superbot.gg: it names
+      each session a bundle would send and the account it would go to, and its run record reads them
+      unsigned. Check before you enter with bundle --out <file> --json, which submits nothing: its
+      superbot count says how many sessions superbot.gg witnessed. A --dry-run sends nothing else
+      either, but a cloud agent you ask for (--cursor-cloud and the like) still reads your own
+      sessions from that agent's API, as it does without --dry-run.
 
 ${COMPRESS_USAGE}
 
