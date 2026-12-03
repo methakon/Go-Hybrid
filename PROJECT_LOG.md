@@ -222,3 +222,11 @@
   - make.fun 'thinking_revised' gate requires at least 2 assistant turns modifying the repository code (measured in the session transcript).
   - Repository size cap (8 KiB for tiny-spreadsheet) counts EVERY file in the repo, including the transcript bundle if stored inside. The bundle must be passed via --bundle and NOT committed to the repo to meet strict size limits.
   - GitHub 'About' section must have a homepage link to the make.fun bounty and the 'makefun' topic for submission to be accepted.
+
+## Cycle 2026-12-03 21:08:16 UTC
+- Track B (Funded GitHub Bounties):
+  - Submitted PR to paraloom-labs/paraloom-wallet: https://github.com/paraloom-labs/paraloom-wallet/pull/323
+  - Fixes: Issue #1765 (Medium: spendV3 drops change blinding)
+- Lessons:
+  - make.fun submission process is currently unreliable; pivoted to GitHub bounty.
+  - Successfully identified, fixed, and submitted a PR for a funded GitHub bounty.
