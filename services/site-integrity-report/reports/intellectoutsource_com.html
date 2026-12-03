@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Site & email-deliverability report — intellectoutsource.com</title>
+<style>
+:root{--ink:#16181d;--mut:#5b6472;--line:#e3e6ec;--bad:#b42318;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:32px auto;background:#fff;border:1px solid var(--line);
+border-radius:12px;padding:40px}
+h1{font-size:1.6rem;margin:0 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.05rem;margin:1.8em 0 .5em;padding-top:1em;border-top:1px solid var(--line)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+.note{color:var(--mut);font-size:.85rem;font-style:italic}
+strong{font-weight:600}
+body>main>p:first-of-type{color:var(--bad);font-weight:600}
+</style>
+<main>
+<h1>Site &amp; email-deliverability report — intellectoutsource.com</h1>
+<p class=note>_Generated 2026-12-03 15:42 UTC from passive observation only._</p>
+<p>**Verdict:** 1 blocking defect(s), 1 posture item(s).</p>
+<h2>1. What we observed</h2>
+<li>Apex A record: 172.67.73.238, 104.26.7.182, 104.26.6.182</li><li>Mail exchanger: 10 mailstore1.secureserver.net, 0 smtp.A</li><li>HTTPS: 200 at https://www.intellectoutsource.com/</li><li>Certificate days remaining: 76</li><li>SPF: v=spf1 a mx include:_spf.elasticemail.com include:secureserver.net ~all</li><li>DMARC: v=DMARC1; p=quarantine; rua=mailto:postmaster@intellectoutsource.com; ruf=mailto:postmaster@intellectoutsource.com; pct=100;</li><li>DKIM selectors found: none</li>
+<h2>2. Blocking defects</h2>
+<li>**no DKIM key on any probed selector**</li>
+<h2>3. Posture (worth tightening, not broken)</h2>
+<li>SPF ends in ~all (softfail), not -all (enforced)</li>
+<h2>4. Why each blocking defect costs money</h2>
+<li>No DKIM key on a probed selector means messages carry no cryptographic signature to validate; combined with the above it drives bulk mail to spam.</li>
+<h2>5. Fixed-price remediation</h2>
+<li>**DNS &amp; email authentication fix — $129.00** : SPF, DKIM, DMARC records published at the correct values for your existing mail provider, then verified with a live delivery test.</li><li>Deep audit (payment/webhook/config) — priced after a 20-minute look.</li>
+<p>Records are published at your DNS host; we supply the exact values and a verification transcript. No shared credentials needed.</p>
+<p class=note>_This report contains only information already served publicly by your domain. No testing, scanning, or access beyond that was performed._</p>
+<p class=note>Blocking defects found: 1.</p>
+</main></html>

@@ -1,0 +1,710 @@
+{
+ "scanned_at": "20261203T154245Z",
+ "results": [
+  {
+   "domain": "associative.in",
+   "dns": {
+    "a": [
+     "13.202.7.167"
+    ],
+    "mx": [
+     "0 smtp.secureserver.net",
+     "1 mailstore1.3"
+    ],
+    "ns": [
+     "ns2.\f",
+     "ns1.\f"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; rua=mailto:dmarc_rua@onsecureserver.net; adkim=r; aspf=r;",
+    "dmarc_policy": "reject",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://associative.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 33,
+    "cert_cn": "associative.in",
+    "http_redirect": null,
+    "title": "Custom Software, AI, Mobile App &amp; Web Development Company",
+    "server": "nginx",
+    "errors": []
+   },
+   "findings": [
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "codecalibre.com",
+   "dns": {
+    "a": [
+     "72.61.172.96"
+    ],
+    "mx": [
+     "1 aspmx.l.google.\u0018",
+     "10 alt4./",
+     "5 alt2./",
+     "5 alt1./",
+     "10 alt3./"
+    ],
+    "ns": [
+     "ns2.cprapid.\u0018",
+     "ns1.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 ip4:103.120.177.3 a mx ip4:103.146.176.30 ip4:103.92.235.28 include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1;p=reject;sp=none;adkim=r;aspf=r;pct=10;fo=0;rf=afrf;ri=86400;rua=mailto:_dmarc@codecalibre.com",
+    "dmarc_policy": "reject",
+    "dkim_selectors": [
+     "default",
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://codecalibre.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 48,
+    "cert_cn": "codecalibre.com",
+    "http_redirect": null,
+    "title": "Best Web Design and Development Company | Mobile App Development and Digital Marketing Ser",
+    "server": "nginx",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "codesclue.com",
+   "dns": {
+    "a": [
+     "3.110.3.19"
+    ],
+    "mx": [
+     "5 ALT1.ASPMX.L.GOOGLE.\u0016",
+     "1 2",
+     "5 ALT2.2",
+     "10 ALT4.2",
+     "10 ALT3.2"
+    ],
+    "ns": [
+     "ns3.fivecron.\u0016",
+     "ns4./"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default",
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://codesclue.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 71,
+    "cert_cn": "codesclue.com",
+    "http_redirect": null,
+    "title": "Custom Software Development Company | Agile &amp; Rapid Delivery",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "daydecoder.com",
+   "dns": {
+    "a": [
+     "129.121.171.154"
+    ],
+    "mx": [
+     "20 mx2.zoho.in",
+     "50 mx3.2",
+     "10 mx.2"
+    ],
+    "ns": [
+     "ns17.domaincontrol.\u0017",
+     "ns18.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:zoho.in include:one.zoho.com -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1;p=quarantine;rua=mailto:admin@daydecoder.com",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://daydecoder.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 52,
+    "cert_cn": "daydecoder.com",
+    "http_redirect": null,
+    "title": "Custom Software Development Company in Ahmedabad",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [],
+   "signal": 0
+  },
+  {
+   "domain": "devinfotechs.com",
+   "dns": {
+    "a": [
+     "13.234.29.140"
+    ],
+    "mx": [],
+    "ns": [
+     "ns68.domaincontrol.\u0019",
+     "ns67.3"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://devinfotechs.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 50,
+    "cert_cn": "devinfotechs.com",
+    "http_redirect": null,
+    "title": "DevInfoTechs | Enterprise Software, SaaS &amp; AI Solutions",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no SPF record: mail can be spoofed in the sender's name",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 4
+  },
+  {
+   "domain": "dktechnolab.com",
+   "dns": {
+    "a": [
+     "88.222.243.222",
+     "93.127.173.159"
+    ],
+    "mx": [
+     "10 mailstore1.secureserver.net",
+     "0 smtp.:"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u0018",
+     "ns2.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:secureserver.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=reject; rua=mailto:dmarc_rua@onsecureserver.net; adkim=r; aspf=r;",
+    "dmarc_policy": "reject",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://www.dktechnolab.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 31,
+    "cert_cn": "dktechnolab.com",
+    "http_redirect": null,
+    "title": "Web &amp; App Development Company in Surat | DkTechnoLab",
+    "server": "hcdn",
+    "errors": []
+   },
+   "findings": [
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "dynamologic.com",
+   "dns": {
+    "a": [
+     "162.159.134.42"
+    ],
+    "mx": [
+     "10 aspmx5.googlemail.\u0018",
+     "5 alt1.aspmx.l.google.\u0018",
+     "5 alt2.V",
+     "1 V",
+     "10 aspmx2.6",
+     "10 aspmx3.6",
+     "10 aspmx4.6"
+    ],
+    "ns": [
+     "ns-524.awsdns-01.net",
+     "ns-1290.awsdns-33.org",
+     "ns-1651.awsdns-14.co.uk",
+     "ns-392.awsdns-49.\u0018"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:dmarc@dynamologic.com; ruf=mailto:dmarc@dynamologic.com;",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "google"
+    ]
+   },
+   "web": {
+    "url": "https://www.dynamologic.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 81,
+    "cert_cn": "dynamologic.com",
+    "http_redirect": null,
+    "title": "Dynamologic Solutions | Best Website Design Company",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "greencubes.co.in",
+   "dns": {
+    "a": [
+     "85.187.128.36"
+    ],
+    "mx": [
+     "10 mail.\f",
+     "0 \f"
+    ],
+    "ns": [
+     "ns4.a2hosting.com",
+     "ns3.2",
+     "ns2.2",
+     "ns1.2"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mailersend.net +a +mx +ip4:85.187.128.36 include:spf.a2hosting.com include:_spf.google.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=1;rf=afrf;ri=86400;rua=mailto:sam@greencubes.co.in;ruf=mailto:sam@greencubes.co.in",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://www.greencubes.co.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 38,
+    "cert_cn": "*.greencubes.co.in",
+    "http_redirect": null,
+    "title": "Website design company | Website development Ahmedabad India",
+    "server": "Apache",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "laravelkolkata.com",
+   "dns": {
+    "a": [
+     "104.21.20.86",
+     "172.67.192.3"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\u001b",
+     "10 mx2.6"
+    ],
+    "ns": [
+     "jarred.ns.cloudflare.\u001b",
+     "itzel.7"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://laravelkolkata.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 78,
+    "cert_cn": "laravelkolkata.com",
+    "http_redirect": null,
+    "title": "Laravel Experts Kolkata - AI-Powered Laravel Development Agency",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "laravelops.com",
+   "dns": {
+    "a": [
+     "104.21.0.235",
+     "172.67.128.99"
+    ],
+    "mx": [],
+    "ns": [
+     "hugh.ns.cloudflare.\u0017",
+     "bella.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": null,
+    "spf_enforced": null,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://laravelops.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 89,
+    "cert_cn": "laravelops.com",
+    "http_redirect": null,
+    "title": "Laravel DevOps &amp; Scalability Experts | LaravelOps",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "no MX record: cannot receive email",
+    "no SPF record: mail can be spoofed in the sender's name",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 4
+  },
+  {
+   "domain": "lordist.in",
+   "dns": {
+    "a": [
+     "208.98.35.105"
+    ],
+    "mx": [
+     "10 igw10.site4now.net"
+    ],
+    "ns": [
+     "ns2.site4now.net",
+     "ns1.,",
+     "ns3.,"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 a mx include:_spf.site4now.net -all",
+    "spf_enforced": true,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1;p=reject;pct=100;rua=mailto:postmaster@lordist.in",
+    "dmarc_policy": "reject",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://lordist.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 54,
+    "cert_cn": "lordist.in",
+    "http_redirect": null,
+    "title": null,
+    "server": "Microsoft-IIS/10.0",
+    "errors": []
+   },
+   "findings": [
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 1
+  },
+  {
+   "domain": "nectardigit.com",
+   "dns": {
+    "a": [
+     "104.21.25.29",
+     "172.67.222.15"
+    ],
+    "mx": [
+     "10 mx.zoho.\u0018",
+     "20 mx2.2",
+     "50 mx3.2"
+    ],
+    "ns": [
+     "plato.ns.cloudflare.\u0018",
+     "jasmine.3"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:zoho.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://nectardigit.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 87,
+    "cert_cn": "nectardigit.com",
+    "http_redirect": null,
+    "title": "Nectar Digit | IT Solutions &amp; Digital Marketing Nepal",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "silverstonedigital.co.in",
+   "dns": {
+    "a": [
+     "104.21.2.151",
+     "172.67.129.85"
+    ],
+    "mx": [
+     "0 _dc-mx.836f92408bae.\f"
+    ],
+    "ns": [
+     "karl.ns.cloudflare.com",
+     "uma.;"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 +a +mx +ip4:65.108.14.41 +ip4:65.108.14.44 ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none; sp=none; rf=afrf; pct=100; ri=86400",
+    "dmarc_policy": "none",
+    "dkim_selectors": [
+     "default"
+    ]
+   },
+   "web": {
+    "url": "https://www.silverstonedigital.co.in/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 62,
+    "cert_cn": "silverstonedigital.co.in",
+    "http_redirect": null,
+    "title": "Silverstone Digital \u2013 Digital Marketing Company in Kolkata",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement"
+   ],
+   "signal": 2
+  },
+  {
+   "domain": "smurftechnologies.com",
+   "dns": {
+    "a": [
+     "82.180.142.232"
+    ],
+    "mx": [
+     "5 mx1.hostinger.\u001e",
+     "10 mx2.9"
+    ],
+    "ns": [
+     "ns50.domaincontrol.\u001e",
+     "ns49.8"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": null,
+    "dmarc_policy": null,
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://smurftechnologies.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 32,
+    "cert_cn": "smurftechnologies.com",
+    "http_redirect": null,
+    "title": "Smurf Technologies | Custom Software, App Development &amp; Digital Marketing Company",
+    "server": "LiteSpeed",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "no DMARC record: no policy, no reporting, weak deliverability",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "techneyx.com",
+   "dns": {
+    "a": [
+     "216.198.79.1"
+    ],
+    "mx": [
+     "10 mx2.hostinger.\u0015",
+     "5 mx1.0"
+    ],
+    "ns": [
+     "ns1.dns-parking.\u0015",
+     "ns2.."
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:_spf.mail.hostinger.com ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=none",
+    "dmarc_policy": "none",
+    "dkim_selectors": []
+   },
+   "web": {
+    "url": "https://techneyx.com/",
+    "status": 308,
+    "tls_ok": null,
+    "cert_days_left": 61,
+    "cert_cn": "techneyx.com",
+    "http_redirect": null,
+    "title": null,
+    "server": null,
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)",
+    "DMARC p=none only: reporting without enforcement",
+    "no DKIM key on any probed selector"
+   ],
+   "signal": 3
+  },
+  {
+   "domain": "zestratech.com",
+   "dns": {
+    "a": [
+     "172.67.180.97",
+     "104.21.18.45"
+    ],
+    "mx": [
+     "20 mx2.zoho.in",
+     "50 mx3.2",
+     "10 mx.2"
+    ],
+    "ns": [
+     "leah.ns.cloudflare.\u0017",
+     "fred.1"
+    ],
+    "errors": [],
+    "null_mx": false
+   },
+   "auth": {
+    "spf": "v=spf1 include:zoho.in ~all",
+    "spf_enforced": false,
+    "spf_multiple": false,
+    "dmarc": "v=DMARC1; p=quarantine; rua=mailto:dmarc@zestratech.com",
+    "dmarc_policy": "quarantine",
+    "dkim_selectors": [
+     "resend"
+    ]
+   },
+   "web": {
+    "url": "https://zestratech.com/",
+    "status": 200,
+    "tls_ok": true,
+    "cert_days_left": 77,
+    "cert_cn": "zestratech.com",
+    "http_redirect": null,
+    "title": "IT Company in Ahmedabad | Web, Mobile &amp; AI | Zestra",
+    "server": "cloudflare",
+    "errors": []
+   },
+   "findings": [
+    "SPF ends in ~all (softfail), not -all (enforced)"
+   ],
+   "signal": 1
+  }
+ ]
+}

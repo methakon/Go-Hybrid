@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Site & email-deliverability report — hohtechlabs.com</title>
+<style>
+:root{--ink:#16181d;--mut:#5b6472;--line:#e3e6ec;--bad:#b42318;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:32px auto;background:#fff;border:1px solid var(--line);
+border-radius:12px;padding:40px}
+h1{font-size:1.6rem;margin:0 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.05rem;margin:1.8em 0 .5em;padding-top:1em;border-top:1px solid var(--line)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+.note{color:var(--mut);font-size:.85rem;font-style:italic}
+strong{font-weight:600}
+body>main>p:first-of-type{color:var(--bad);font-weight:600}
+</style>
+<main>
+<h1>Site &amp; email-deliverability report — hohtechlabs.com</h1>
+<p class=note>_Generated 2026-12-03 15:42 UTC from passive observation only._</p>
+<p>**Verdict:** 0 blocking defect(s), 2 posture item(s).</p>
+<h2>1. What we observed</h2>
+<li>Apex A record: 103.180.163.89</li><li>Mail exchanger: 0 </li><li>HTTPS: 200 at https://hohtechlabs.com/</li><li>Certificate days remaining: 60</li><li>SPF: v=spf1 +a +mx +ip4:103.180.163.89 ~all</li><li>DMARC: v=DMARC1; p=none;</li><li>DKIM selectors found: default</li>
+<h2>3. Posture (worth tightening, not broken)</h2>
+<li>SPF ends in ~all (softfail), not -all (enforced)</li><li>DMARC p=none only: reporting without enforcement</li>
+<h2>4. Why each blocking defect costs money</h2>
+<h2>5. Fixed-price remediation</h2>
+<li>**DNS &amp; email authentication fix — $129.00** : SPF, DKIM, DMARC records published at the correct values for your existing mail provider, then verified with a live delivery test.</li><li>Deep audit (payment/webhook/config) — priced after a 20-minute look.</li>
+<p>Records are published at your DNS host; we supply the exact values and a verification transcript. No shared credentials needed.</p>
+<p class=note>_This report contains only information already served publicly by your domain. No testing, scanning, or access beyond that was performed._</p>
+<p class=note>Blocking defects found: 0.</p>
+</main></html>
