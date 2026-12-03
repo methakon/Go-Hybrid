@@ -199,3 +199,6 @@
 - Lessons:
   - make.fun submissions require the MAKEFUN_API_KEY to be present for automated submission.
   - Continuously monitor existing PRs for review and merge.
+
+## Owner Update — make.fun API Key Configured
+- `MAKEFUN_API_KEY` added to project `.env` (gitignored) and `~/.hermes/.env` (`chmod 600`) for automated `make.fun` bounty submissions.

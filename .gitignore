@@ -16,3 +16,5 @@ radar_last.json
 # mission brief contains live payment credentials - never commit
 addonprompt.txt
 logs/hermes_loop.log
+.env
+.env.*
