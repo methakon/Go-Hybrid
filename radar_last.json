@@ -1,13 +1,12 @@
 {
- "ran_at": "2026-12-03T17:54:20+00:00",
+ "ran_at": "2026-12-03T18:02:07+00:00",
  "superteam_total": 9,
  "opire_total": 3,
- "algora_claims_total": 375,
  "makefun_total": 50,
  "status": {
   "superteam": "ok",
   "opire": "ok",
-  "algora": "ok",
+  "algora": "FAILED: gh search failed: gh: You have exceeded a secondary rate limit. Please wait a few minutes before you try again. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https:/",
   "make.fun": "ok"
  },
  "actionable": [
