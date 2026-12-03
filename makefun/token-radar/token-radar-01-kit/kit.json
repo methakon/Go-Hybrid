@@ -4,20 +4,20 @@
   "phase": "dev",
   "bundle_sha256": "ea1c9dccab78e6846655e81b921a79465c7267677ea2e0908624ddbc8a012d43",
   "dataset_sha256": null,
-  "harness_version": "harness@49e2531ce033914c772cadd1bbcedbea795240fa4e9f7af2010e00a504fa950f node v26.13.1",
-  "scorer_version": "scorer@83b7268e7bad3563ffa948ad1378816d180e6870816f0301e6adac6f124f23fd program@09a3c69e80790f73fe3f77b15788aeefd7975f9237e2051a9ef3603de3d55da2",
+  "harness_version": "harness@07185082f17436fd3a817fd5020417ad353a76ceba067c245e2a3b6d4e449dca node v26.13.1",
+  "scorer_version": "scorer@ced0c70a718b2e4a48985e043023fa8ac35bf6fd8e79ede3702791c4183bb03c program@09a3c69e80790f73fe3f77b15788aeefd7975f9237e2051a9ef3603de3d55da2",
   "pricing_rev": "7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549",
   "protocol": "agent-fun/program/v1",
   "files": [
     {
       "path": "RULES.txt",
-      "sha256": "01e13fc0402f5f7d8ed0e18ca95d88a94dc2178e9bb8a62227ef0ac9f8c01955",
-      "size": 107597
+      "sha256": "7f704cb576b231a04e3bbb3abcdf535e152e3e5d07809347a96c7616aade3655",
+      "size": 107764
     },
     {
       "path": "cli/makefun.mjs",
-      "sha256": "7ef4b3f1992b35114d2e660b6254fd3364820b48840da6f5cae6cf5cc55fd15a",
-      "size": 47941418
+      "sha256": "0e9bf78882cc99d96f5562d84a9da0f4608128c02bcefe5a5babab92d566e046",
+      "size": 18045482
     },
     {
       "path": "cli/site.json",
@@ -31,22 +31,22 @@
     },
     {
       "path": "harness/CODE.sha256",
-      "sha256": "794cc575ebf1b36c0469e6dfd109ff28cc456efe9bb856587b319b4238eb113b",
-      "size": 21827
+      "sha256": "2bf1bd607dbab7b317d2698805e2c964058227cf5de8625daffb197981d664b4",
+      "size": 22001
     },
     {
       "path": "harness/SOURCES.sha256",
-      "sha256": "f99b0bb44764ce90d1b0345bb2dd11cf3d2fed833aa8de6a36084af9255a2970",
-      "size": 21827
+      "sha256": "e08baaa7cf17bd4c02e750afd1caf01b9af106b7a6c98df50a1d1210750d3e43",
+      "size": 22001
     },
     {
       "path": "harness/harness-src.tar.gz",
-      "sha256": "524baac977b02b434b82db830ebd1ba0ec6fb4bcdc6e6835dab49be4b632d893",
-      "size": 3411134
+      "sha256": "66de886b232b16729a05cf8149ca682cbb967714286bbd4596d9b37b4af6e7c3",
+      "size": 3422242
     },
     {
       "path": "harness/harness-src.tar.gz.sha256",
-      "sha256": "76ba49d733f14f74dd80778132b4fd9805fa6694755c301abbc92276d1ae0693",
+      "sha256": "154fbdb8e8ded96ca1be7132a0ed833f9594323e63e4abc599cc037574553816",
       "size": 85
     },
     {
