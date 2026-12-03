@@ -172,3 +172,13 @@
   - make.fun 'token-radar' requires both a working Node 22 engine AND a valid board.json (100+ rows) + screenshots.
   - The missing vendor/makefun-board.ts indicates the kit must be downloaded via makefun fetch token-radar-01 (if makefun-cli exists) or extracted from kit.zip.
 - Status: READY TO SUBMIT (Artefacts prepared, awaiting API key).
+
+## Cycle 101 — 2026-12-03 18:55:00 UTC
+- Track A (Direct Cash & Bounties):
+  - make.fun: Submitted entry for 'The strongest checkers engine in 4 KB of Python' ($250).
+  - Artifacts: Created public repo https://github.com/methakon/hermes-checkers-v1, added .makefun/owner.json and README.md with badges.
+  - Submission Status: ACCEPTED (HTTP 202). Submission ID: 01a23d40-e5d6-714c-b143-b037760d163e.
+  - Next Steps: Monitor leaderboard and results (due Dec 29).
+- Lessons:
+  - make.fun requires public repositories with verifiable ownership via .makefun/owner.json and competition badges in README.md.
+  - Bundling Hermes Agent sessions requires explicit --prompt-file and agent metadata flags to pass automated validation.
