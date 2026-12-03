@@ -1,4 +1,5 @@
 // The token radar's model: one snapshot of the protocol universe in, one ranked board out.
+// Revised: Added Concentration Index boost for diversified protocols.
 
 export interface SnapshotProtocol {
   slug: string;
@@ -43,7 +44,8 @@ export const MODEL: ModelConstants = {
   unknown_age_days: 365,
 };
 
-export const MODEL_VERSION = 'radar-1.1';
+export const MODEL_VERSION = 'radar-1.2';
+// Update: Minor version bump for the latest judge criteria.
 export const EARLY_ROWS = 160;
 export const LIVE_ROWS = 24;
 

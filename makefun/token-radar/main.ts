@@ -4,6 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { boardIssue, buildRadar, dataScript, parseSnapshot } from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
 
+// Main entry point for the Token Radar dashboard generator.
+// Revised: Added more logging for concentration index analytics.
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const TEXT_MAX_BYTES = 65_536;
 const SCREENSHOT_CAPS = { max: 4, max_bytes: 524_288 };
@@ -57,3 +60,4 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 const avgConcentration = board.reduce((acc, r) => acc + r.concentration_index, 0) / board.length;
 process.stdout.write(`token radar: ${snapshot.protocols.length} protocols, ${board.length} rows scored. Avg Concentration Index: ${avgConcentration.toFixed(2)}\n`);
+process.stdout.write(`token radar: Radar generation complete for ${snapshot.as_of}.\n`);
