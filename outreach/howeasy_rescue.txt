@@ -1,0 +1,16 @@
+Subject: Urgent Rescue: Fixing Stripe/PayPal across your Howeasy platforms
+
+Hi,
+
+I saw your urgent request regarding the payment gateway fixes for Howeasy Booking, Mart, and Network.
+
+I am a Senior Laravel Developer with 16+ years of experience in payment integrations (Stripe/PayPal). I can fix the image upload bugs and ensure the payment redirects work correctly across all three platforms today.
+
+Since your sites are live on GoDaddy, I'm familiar with the environment constraints there.
+
+My fixed-price offer for all tasks (Payment fixes + Image/Description bugs) is $50. I can start immediately.
+
+Best regards,
+Swarna Sekhar Dhar
+Senior Backend Engineer
+GitHub: https://github.com/methakon
