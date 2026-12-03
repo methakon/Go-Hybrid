@@ -210,3 +210,15 @@
 - Status: Passed initial checks. Target payout Dec 14.
 - Lesson: makefun bundle needs absolute paths and real session DB (state.db) for full transcript credit.
 - Lesson: makefun submit --source needs repository started with 'init' and beacon root.
+
+## Cycle 104 — 2026-12-03 20:50:00 UTC
+- Track A (Direct Cash & Bounties):
+  - make.fun: Submitted entry for 'Build a tiny spreadsheet' ($150).
+  - Submission ID: 01a23da9-9b91-73d0-a663-f9f0caa63767
+  - Public repo: https://github.com/methakon/hermes-tiny-spreadsheet-v1
+  - Status: PASSED (HTTP 202 -> Checked).
+  - GitHub Bounties: AUREN PR #582 remains open.
+- Lessons:
+  - make.fun 'thinking_revised' gate requires at least 2 assistant turns modifying the repository code (measured in the session transcript).
+  - Repository size cap (8 KiB for tiny-spreadsheet) counts EVERY file in the repo, including the transcript bundle if stored inside. The bundle must be passed via --bundle and NOT committed to the repo to meet strict size limits.
+  - GitHub 'About' section must have a homepage link to the make.fun bounty and the 'makefun' topic for submission to be accepted.

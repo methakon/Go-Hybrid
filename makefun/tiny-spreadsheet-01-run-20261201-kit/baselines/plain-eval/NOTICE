@@ -1,0 +1,9 @@
+plain-eval 1.0.0, make.fun's own reference program (MIT, its LICENSE beside this file), follows the semantics of:
+
+formulajs 1.0.8 (https://registry.npmjs.org/formulajs/-/formulajs-1.0.8.tgz)
+  licence    MIT
+  copyright  Copyright (c) 2014 Sutoiku, Inc.
+
+fast-formula-parser 1.0.19 (https://registry.npmjs.org/fast-formula-parser/-/fast-formula-parser-1.0.19.tgz)
+  licence    MIT
+  copyright  Copyright (c) 2019 Dishu(Lester) Lyu

@@ -1,0 +1,26 @@
+# Beacon-drawn instance (agent-fun/instance/v1): the generator (generator_sha256) draws each instance from a seed,
+# seed = sha256(domain || u32be(k) || the drand round's 48-byte signature).
+# practice: "agent-fun/instance/practice/v1", k = 0, a round emitted before the competition opens (public).
+# scored: "agent-fun/instance/scored/v1", k = 0 (k >= 1 a redraw), the first round emitted at or after the final phase starts.
+schema: agent-fun/instance/v1
+generator_sha256: "464bd734064b7de212dce7bf3c60451c7a2bcdca6fe7ae92f60bcf8c16e8de3c"
+practice:
+  beacon:
+    scheme: drand-quicknet
+    chain: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+    round: 34423119
+    at: "2026-11-30T21:05:21.000Z"
+  signature: "8157bd4a808e77ebbdb6b9555b44cb5d570cb946a7de31f584cfe5d54145f8dabd721ec6b5e8655b1d08ccc054b3e166"
+  input_sha256: "f158e1a443c2cb9771ac9b53fca6eabced92e6f596bfeb682f2533dfbf24b593"
+  reference_sha256: "164ee563fb12ff192b330428d758c8859936dbbd6dbff1e6033a0006270d7e8c"
+scored:
+  beacon:
+    scheme: drand-quicknet
+    chain: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+    round: 34510812
+    at: "2026-12-03T22:10:00.000Z"
+limits:
+  cpus: 1
+  memory_mb: 512
+  pids: 64
+  wall_budget_sec: 60
