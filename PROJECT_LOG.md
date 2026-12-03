@@ -1,17 +1,3 @@
-## Cycle 2026-12-03 (Cash-Closing Cycle)
-- Track B (Funded GitHub Bounties):
-  - Implemented `simpleAdaptive` strategy in `ejspeed-cmd/crash-bot`.
-  - Strategy: Increases bet after loss, resets after win, with a configurable loss limit.
-  - Files modified: `crash-bot/src/strategy.js`, `crash-bot/src/bot.js`, `crash-bot/src/index.js`.
-  - Test: `crash-bot/test/strategy.test.js` created and passed.
-- Lessons:
-  - Successfully integrated a new betting strategy into an existing bot.
-  - Ensured proper state management for the strategy across betting rounds.
-  - Verified functionality with unit tests.
-- Track B (Funded GitHub Bounties):
-  - Submitted PR to `claude-builders-bounty/claude-builders-bounty` for issue #1.
-  - PR URL: https://github.com/claude-builders-bounty/claude-builders-bounty/pull/5358
-  - Description: Adds a bash script to generate a structured CHANGELOG.md from git history.
-- Lessons:
-  - Successfully forked a repository, created a new branch, added files, committed, pushed to origin, and created a pull request.
-  - Learned to handle `gh pr create` with a forked repository and a new branch.
+
+## Cycle 2026-12-03 (Cash-Closing Cycle) - make.fun Blocker
+- **Priority A — `make.fun` Cash Bounties:** Blocked from submission due to inability to generate a valid transcript bundle. The `makefun bundle` command requires actual session recordings in a specific format, and a dummy JSON file is not accepted. This prevents a successful `make.fun` entry.
