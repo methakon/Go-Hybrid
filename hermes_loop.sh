@@ -66,7 +66,7 @@ while true; do
         -s earnmoney-project,cyber-fraud-prevention,git-bounties-earnings \
         --yolo \
         --run-budget 2700 \
-        --max-turns 40 \
+        --max-turns 100 \
         > "$OUT_TMP" 2>&1 || true
     cat "$OUT_TMP" >> "$LOG_FILE"
     summary="$(extract_summary "$OUT_TMP")"
