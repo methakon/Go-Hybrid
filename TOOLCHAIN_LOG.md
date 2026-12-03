@@ -1,0 +1,18 @@
+# EarnMoney Toolchain & Cleanup Inventory (`madalasa-api-a1`)
+
+Tracks every package, binary, service, and config installed on `madalasa-api-a1` (`opc@150.230.137.161`) specifically for the EarnMoney + Hermes migration so only these can be cleanly removed later without touching `ma_backend` (`:8080`) or `postgres` (`:5432`).
+
+| Category | Item / Package | Purpose | Removal Command |
+| :--- | :--- | :--- | :--- |
+| **System (`dnf`)** | `jq`, `git`, `python3-pip`, `gh` | Core CLI & GitHub PR tools | `sudo dnf remove -y gh jq` *(keep `git`/`python3-pip` if needed by OS)* |
+| **System (`dnf`)** | `python3.11`, `python3.11-pip` | Required by `kaggle >= 2.2.5` (`benchmarks auth`) | `sudo dnf remove -y python3.11 python3.11-pip` |
+| **System (`dnf`)** | `nodejs` (`nodejs:20` module) | Runs `figctl` and `makefun` CLI | `sudo dnf remove -y nodejs` |
+| **System (`dnf`)** | `chromium`, `chromium-headless`, `atk`, `at-spi2-atk`, `gtk3` | Headless/CDP browser (`/usr/bin/chromium-browser`) | `sudo dnf remove -y chromium chromium-headless atk at-spi2-atk gtk3` |
+| **System (`dnf`)** | `xrdp`, `xorgxrdp`, `xrdp-selinux`, `openbox`, `xterm`, `firefox`, `policycoreutils-python-utils` | Localhost-tunneled RDP (`127.0.0.1:3389`) for manual login/verification | `sudo systemctl disable --now xrdp xrdp-sesman && sudo dnf remove -y xrdp xorgxrdp xrdp-selinux openbox xterm firefox` |
+| **Python (`pip --user`)** | `pymysql`, `oci` (Py 3.9); `kaggle==2.2.5`, `six` (Py 3.11) | MySQL brain gateway, OCI GenAI shim, Kaggle proxy auth | `pip3 uninstall -y pymysql oci && python3.11 -m pip uninstall -y kaggle six` |
+| **Node (`npm -g --prefix ~/.local`)** | `figctl@0.2.0` | Figma CLI (`/home/opc/.local/bin/figctl`) | `npm uninstall -g --prefix ~/.local figctl` |
+| **Local Binaries / Symlinks** | `~/.local/bin/hermes`, `hermes-acp`, `hermes-agent`, `~/.local/bin/makefun` -> `.../cli/makefun.mjs` | Hermes Agent `v0.23.6` + `make.fun` CLI `0.1.0` | `rm -rf ~/.local/bin/hermes* ~/.local/bin/makefun ~/.hermes` |
+| **Helper Scripts** | `/home/opc/memory_gateway.py`, `/home/opc/oci_openai_shim.py`, `/home/opc/kaggle_proxy_token.sh`, `/home/opc/kaggle_proxy_token_2.sh` | MySQL memory API (`:8090`), OCI GenAI shim (`:8085`), Kaggle token minters | `rm -f ~/memory_gateway.py ~/oci_openai_shim.py ~/kaggle_proxy_token*.sh ~/kaggle_model_proxy*.env` |
+| **Systemd User Services** | `llm-memory-gateway.service`, `oci-openai-shim.service`, `hermes-gateway.service`, `hermes-earnmoney-loop.service` | Autonomous loop, Telegram gateway, local APIs | `systemctl --user disable --now llm-memory-gateway oci-openai-shim hermes-gateway hermes-earnmoney-loop && rm -f ~/.config/systemd/user/{llm-memory-gateway,oci-openai-shim,hermes-gateway,hermes-earnmoney-loop}.service && systemctl --user daemon-reload` |
+| **Auth / Profiles** | `~/.hermes/.env`, `~/.email.env`, `~/.config/gh/`, `~/.config/figctl/`, `~/.kaggle/`, `~/.Xclients`, `~/.chrome-cdp-profile/` | Credentials & CDP browser profile | `rm -rf ~/.hermes ~/.email.env ~/.config/gh ~/.config/figctl ~/.kaggle ~/.Xclients ~/.chrome-cdp-profile` |
+| **Project Repo** | `/home/opc/projects/earnmoney` | EarnMoney workspace (`main`) | `rm -rf /home/opc/projects/earnmoney` |
