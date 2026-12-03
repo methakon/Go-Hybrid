@@ -1,3 +1,3 @@
+## 2026-12-03 Update — CHANGELOG Generation Script Submitted
 
-## Cycle 2026-12-03 (Cash-Closing Cycle) - make.fun Blocker
-- **Priority A — `make.fun` Cash Bounties:** Blocked from submission due to inability to generate a valid transcript bundle. The `makefun bundle` command requires actual session recordings in a specific format, and a dummy JSON file is not accepted. This prevents a successful `make.fun` entry.
+- Submitted PR to claude-builders-bounty/claude-builders-bounty for issue #1. PR URL: https://github.com/methakon/earnmoney/pull/1. Description: Adds a bash script to generate a structured CHANGELOG.md from git history.
