@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-03T16:49:32+00:00",
+ "ran_at": "2026-12-03T16:52:12+00:00",
  "superteam_total": 9,
  "opire_total": 3,
  "algora_claims_total": 375,
@@ -18,6 +18,15 @@
    "deadline": "2026-12-05",
    "amount": 450,
    "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "bounty-entrants-daily-20261203-1400",
+   "title": "Bring the most people to the bounties you make on make.fun",
+   "deadline": "2026-12-05",
+   "amount": 150,
+   "url": "https://make.fun/competition/bounty-entrants-daily-20261203-1400",
    "days_left": 1
   },
   {
