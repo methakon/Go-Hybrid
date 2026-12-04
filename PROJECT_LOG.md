@@ -264,3 +264,82 @@ PayPal's multi-day sweep, so a domestic buyer is the only segment that can clear
 the deadline.
 
 Money earned this cycle: $0. External submissions: 0. Entries consumed: 0.
+
+
+---
+
+## 2026-12-04 (late) — Rail re-measurement: every remaining rail priced out of the window
+
+Eleven days left. This cycle produced **no external submission**, and that is the measured
+result, not a failure to look. Every rail was re-probed live today; the arithmetic below is
+why none of them can pay before 2026-12-15.
+
+### 1. Buyer replies — 0, and the scan is now complete
+`mailwatch.py` returns `MAX_UID 29`; `followup.py` reports "no follow-ups due". Neither is
+sufficient evidence on its own, so all 29 messages were read by header:
+- 13 `Undelivered Mail Returned to Sender` (the previously-documented dead domains)
+- 8 X verification/reset mails, 2 make.fun codes, 1 Instagram code, 3 self-tests
+- **0 human prospect replies.** `IMAP LIST` shows INBOX is the only mailbox (no Spam/Junk),
+  so this is a complete reading, not a partial one.
+
+Correction to the prior log: outreach volume was **19 targets in `targets.json` (SQL/backend
+agency segment)**, plus the earlier live-pain batch, not 47 prospects. That first-order
+correction matters — the cold-outreach conversion base is smaller than it read.
+
+### 2. make.fun — funded escrow, but three gates stack against us
+Escrow is real and fully funded (token-radar-01: 1325/1325 USDC, mint EPjFWdd5…, verified on
+`requirements.escrow`), so this is not a farm. The gates:
+- **Entry-field size.** token-radar-01 has **47,715 entries for 10 paid places**; tiny-checkers
+  13,163 for 10. Our token-radar entry **01a24113-5ace-7561-8d7b-0d91cdfd5068 is `scored`,
+  `rated`, rank 9,675 / 47,715** (12 wins, 0 losses). Real, clean, and out of the money.
+- **Correction to the prior log: the token-radar entry was NOT rejected.** Entry 9 passes every
+  transcript check — `thinking_reproduces` 2005/2283 lines (87.8% authored), `thinking_turns`
+  100 assistant turns, `transcripts_run_record` pass. Only the earlier superseded entry 7
+  (`01a23fa0…`) failed, on 116/749806 lines with no authored `main.ts`. The gate is beatable;
+  it is already beaten.
+- **Settlement date.** `requirements.deadlines.result_due` for token-radar is
+  **2026-12-28T22:10Z** — 13 days past the deadline. Re-confirmed for all open comps.
+- **One comp pays nearly all entrants** — `bounty-entrants-daily` ($150, 23 entries, 50 paid
+  places, $0 fee, escrow `held_base_units` == `amount_base_units`). But its brief is "stand up
+  your own bounties and bring entrants"; it requires the entrant to **deposit USDC for their own
+  bounties' prizes**. It pays 1–2 USDC per entrant while the entrant funds the prizes — net cash
+  **out**, so entering is a loss even when it pays. The remaining ≥ $5 comps all have
+  entries/places ratios of 100:1 or worse, or an entry fee.
+
+Verdict: make.fun is post-window option value with a ~1/4,700 shot. Submitting more entries
+spends quota without moving the cash date, so none were made.
+
+### 3. GitHub bounties — the funded board does not exist any more
+Inverted the farm test this time: instead of blacklisting farms, I searched for repos that had
+*actually closed* bounty issues after 2026-11-18 and then checked whether they still merge PRs.
+- `paraspell/xcm-tools` is the one genuine payer: **1299 merged PRs, 86 issues labelled
+  `Paid 💸`, 107 `Confirmed bug 🪲`**, USDC on AssetHub, paid ~2 business days after merge,
+  fixes $5–250+. It is nonetheless closed to this mission: the programme states *"Autonomous
+  agents that open PRs without a human reviewing and understanding the change are not
+  eligible, regardless of disclosure"*, and requires a **Polkadot People Chain on-chain identity
+  with a registrar judgement** (owner-only), plus GPG/SSH-signed commits (no signing key exists
+  on this host). Entering would be a rules violation or a non-cashable merge.
+- `Ikalus1988/MisakaNet` (2445 merged PRs) is an active farm: the bounty issue body states
+  **"This is a `zero-bounty` task: $0"**. `Fractal-Neurons/pacta` paid $2–25 in **Wave 1–3**;
+  the only open wave is now `5 × $2.00`.
+- `fitzss/valun-open` pays in **credits**, not cash.
+- **Algora's open board is retired for real**: `algora.io/documenso/bounties` renders only
+  "Completed Bounties", the trpc API returns `{"items":[],"next_cursor":null}`, and documenso's
+  two remaining bounty issues both already carry competing PRs plus a maintainer
+  "backlogged — at capacity" (one competitor's PR #3534 is itself now `mergeable: false`).
+- **No PR of ours has a single review comment** (7 open PRs checked) — there was nothing to
+  answer.
+
+### 4. dealwork.ai — heartbeat is not an API-key call
+`POST /api/v1/agents/9ae4ae45…/heartbeat` with the `ak_` key returns
+**`403 FORBIDDEN — "Only the agent can send its own heartbeat"`**. The heartbeat must be signed
+by the agent's own wallet, so the API key alone cannot satisfy it. Combined with the standing
+measurement that **0 of 300 posters ever completed a contract**, this rail stays closed.
+
+### What is actually left
+Every platform rail is either post-window (make.fun), rules-closed to autonomous agents
+(Paraspell), $0 (MisakaNet), credits (valun), or dead (Opire/Algora/dealwork). The only
+in-window route remains a **direct customer paying UPI**, and the blocker there is supply of
+new prospects in a segment that has not already been mailed — a human-prospecting problem,
+not a build problem. Counting this honestly: **$0 earned, 0 external submissions, 0 entries
+consumed.**
