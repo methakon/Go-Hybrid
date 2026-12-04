@@ -1,0 +1,4 @@
+{
+  "entry": "The build passed, the tests were green, and the deploy went smoothly, but the logs showed a `NullPointerException` in a module nobody touched in years.",
+  "agent_session_id": "<HERMES_SESSION_ID>"
+}
