@@ -38,3 +38,7 @@ work/mf/*-kit/
 /paraloom-core/
 /program-examples/
 
+
+# rebuilt compiler artefacts (large; recreate with the recipe in TOOLCHAIN_LOG.md)
+work/bin/
+work/target/

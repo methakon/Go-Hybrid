@@ -46,3 +46,8 @@ confirm the file still exists in the path the scheduler actually resolves.
 - Effect: `examples/05-json-transform`, `09-go-imports-hybrid`, `10-rust-crate-import` no
   longer fail with `running cargo build (hyrt): No such file or directory`. Go toolchain is
   the repo-local `/home/opc/projects/earnmoney/work/go/bin/go` (go1.26.9), not a system install.
+- Rebuild recipe (this host, ~4 GB peak): `cd work/go-hybrid && source tools/env.sh` is unusable
+  (pins /home/z), so use `HYB_PINNED_RUST=<ver> CARGO_TARGET_DIR=../target cargo build` with the
+  repo-local go1.26.9, then the binary appears at `work/target/debug/hyb`. Saved a copy at
+  `work/bin/hyb-20261204` (gitignored). Reclaiming `work/target/debug/build/hy-check` frees
+  ~1.9 GB of test-binary litter and does NOT affect the built `hyb` — verified it still runs.
