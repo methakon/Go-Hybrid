@@ -34,3 +34,19 @@ BLOCKER (owner-verifiable, not agent-fixable in-window): starting the `record` w
    The recording window must start BEFORE any code is written and run a full agent session to completion.
 
 Money earned this cycle: $0. Prizes claimed: 0. No submission ID to report — do not log success for this.
+
+### Recording witness — exact diagnosis (measured, not inferred)
+Ran it end to end. Sealed recording 01a23fd6-e946-7646-9956-993abf25fc43: 9 chunks, 256 leaves,
+sha256 0ca86c3233b0b871d3841a54571237c02142dc495eb5cc6086ed3f9b028fa27e, hermes store 227/227 records witnessed.
+Verdict from make.fun itself: "cannot enter a full strict contest ... reveals 187 messages dated more than 300 s
+before the recording started (earliest 2026-12-04T06:24:20Z), from a session begun before it."
+
+So the harness works (Hermes Agent is recognised, the store is witnessed, the seal completes). The single failure
+is ordering: this session predates the recording. The fix for the next block is mechanical and known —
+  (1) start `makefun record --competition <slug> --source <repo>` as the FIRST action, before `hermes` or any edit;
+  (2) have the agent session begin after it, and add no file to the repo before it;
+  (3) build, test, then `record --finish <id>` and submit with `--recording <id>` before 2026-12-06T20:00Z.
+The tuned model and public repo (https://github.com/methakon/roblox-breakout-radar, 40/100 dev points) are already
+in place, so the remaining work is one clean recorded session — not research.
+
+Housekeeping: removed a stray program-examples clone and reverted kit files a curl-untar had overwritten.
