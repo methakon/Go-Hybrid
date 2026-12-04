@@ -59,3 +59,15 @@
 - Parsing of `gh api` output failed due to truncated JSON, even when reading from the full output path.
 - **Lesson:** `gh api` output can be truncated, making programmatic parsing unreliable. Need to find an alternative method for discovering bounties.
 - Pivoting to `web_search` for bounty platforms directly.
+
+## 2026-12-04 Update — GitHub Bounty Search Blocked (gh api unreliable)
+
+- Attempted to find funded GitHub bounties using `gh api`.
+- Parsing of `gh api` output failed due to truncation and complex nesting, even when reading from the full output path.
+- **Lesson:** `gh api` output can be truncated, making programmatic parsing unreliable for large outputs. Need to find an alternative method for discovering bounties.
+- Pivoting to `web_search` for bounty platforms directly.
+
+## 2026-12-04 Update — Bounty Platform Research (Algora & IssueHunt)
+
+- **Algora:** Confirmed that direct bounty boards are retired. GitHub issue claims are the only viable path, but `gh api` is currently blocked.
+- **IssueHunt:** Appears to have active public bug bounty programs with cash rewards (e.g., "¥5000 - ¥5000000 per vulnerability"). This is a promising lead.
