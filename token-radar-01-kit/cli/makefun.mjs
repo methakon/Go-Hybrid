@@ -40794,11 +40794,11 @@ var init_version2 = __esm({
     "use strict";
     CLI_NAME = "makefun-cli";
     CLI_VERSION = "0.1.0";
-    CLI_BUILD = "f0cdd009fc96";
+    CLI_BUILD = "c572dc244566";
     RUN_RECORD_KIT_LEVEL = 13;
     INSTRUCTIONS_KIT_LEVEL = 14;
     FULL_CONTEXT_KIT_LEVEL = 20;
-    KIT_LEVEL = 97;
+    KIT_LEVEL = 98;
     CLI_WIRE_VERSION = `${CLI_VERSION}+kit.${KIT_LEVEL}`;
     KIT_LEVEL_HEADER = "x-makefun-kit-level";
   }
@@ -171622,6 +171622,12 @@ function stageInput(scratch, i, name2, bytes) {
   const d = detectFormat(name2, bytes, { sqlitePath });
   return { source: d.source, container: "sqlite", builtin: d.format === null, sqlitePath };
 }
+function wholeSubagentsWindowRefusal(manifest2) {
+  const warnings = manifest2.collection?.warnings ?? [];
+  const worded = warnings.some((w) => w.includes(WHOLE_SUBAGENTS_WINDOW_WORDS));
+  const full = manifest2.tool?.client?.build === WHOLE_SUBAGENTS_WINDOW_BUILD && warnings.length >= WHOLE_SUBAGENTS_WINDOW_WARNINGS_CAP;
+  return worded || full ? new BundleError(WHOLE_SUBAGENTS_WINDOW_REFUSAL) : null;
+}
 async function ingestBundle(gz, opts = {}) {
   const max2 = opts.maxBytes ?? MAX_TRANSCRIPT_UPLOAD_BYTES;
   if (gz.length > max2) throw new BundleError(`bundle: ${gz.length} bytes exceeds the ${max2}-byte upload limit`);
@@ -171647,6 +171653,8 @@ async function ingestBundleMembers(entries5, opts = {}, evidence = null, pause2 
   const parsed5 = BundleManifest.safeParse(manifestJson);
   if (!parsed5.success) throw new BundleError(`bundle: invalid manifest: ${manifestIssuesText(parsed5.error.issues, manifestJson)}`);
   const manifest2 = parsed5.data;
+  const windowRefusal = opts.firstIngest === true ? wholeSubagentsWindowRefusal(manifest2) : null;
+  if (windowRefusal !== null) throw windowRefusal;
   const contextListed = manifest2.context_sessions ?? [];
   const listed4 = new Set([...manifest2.sessions, ...manifest2.context ?? [], ...manifest2.packs ?? [], ...contextListed].map((s2) => s2.path));
   for (const s2 of [...manifest2.sessions, ...contextListed]) for (const a of s2.attachments ?? []) listed4.add(a.path);
@@ -173285,7 +173293,7 @@ function* redactValueTextSteps(v, ctx, column2) {
   }
   return replacements(ctx) === before ? v : out;
 }
-var HASH_CHUNK, MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS_TOTAL_BYTES, evidenceRedactions, originalKey, ruleSecretPairs, asFindings, MANIFEST_PEEK_INFLATE_BYTES, MANIFEST_PEEK_BYTES, RUN_RECORD_SHAPE_KEYS, RFC_IMAGE_TYPES, extraOf3, listOf4, isGeminiPromptLog, isCursorAgentTranscript, isCopyKind, HERMES_BLANKED_SESSION_COLUMNS, GOOSE_EXTENSION_TYPES, SQLITE_TABLES_READ, CONTEXT_ROLE, DATA_URL_PREFIX, BASE64_RUN, EXTRA_IMAGE_KEYS, IMAGE_REF_SHA_KEYS, STORE_FAULTS, IDENTITY_BATCH_CHARS, STRINGS_BATCH, DASHED_HOME, MCP_CREDENTIAL_MARK, CREDENTIAL_WORDS, URL_PARAM, FLAG_ARG, ENV_ARG, WELL_FORMED_STEP_DEPTH, ident, MAX_PACKED_CELL_BYTES, PAYLOAD_FACTS, FTS_TABLE, FTS_SHADOWS;
+var HASH_CHUNK, MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS_TOTAL_BYTES, evidenceRedactions, originalKey, ruleSecretPairs, asFindings, MANIFEST_PEEK_INFLATE_BYTES, MANIFEST_PEEK_BYTES, RUN_RECORD_SHAPE_KEYS, WHOLE_SUBAGENTS_WINDOW_WORDS, WHOLE_SUBAGENTS_WINDOW_BUILD, WHOLE_SUBAGENTS_WINDOW_WARNINGS_CAP, WHOLE_SUBAGENTS_WINDOW_REFUSAL, RFC_IMAGE_TYPES, extraOf3, listOf4, isGeminiPromptLog, isCursorAgentTranscript, isCopyKind, HERMES_BLANKED_SESSION_COLUMNS, GOOSE_EXTENSION_TYPES, SQLITE_TABLES_READ, CONTEXT_ROLE, DATA_URL_PREFIX, BASE64_RUN, EXTRA_IMAGE_KEYS, IMAGE_REF_SHA_KEYS, STORE_FAULTS, IDENTITY_BATCH_CHARS, STRINGS_BATCH, DASHED_HOME, MCP_CREDENTIAL_MARK, CREDENTIAL_WORDS, URL_PARAM, FLAG_ARG, ENV_ARG, WELL_FORMED_STEP_DEPTH, ident, MAX_PACKED_CELL_BYTES, PAYLOAD_FACTS, FTS_TABLE, FTS_SHADOWS;
 var init_ingest = __esm({
   "transcripts/ingest.ts"() {
     "use strict";
@@ -173324,6 +173332,10 @@ var init_ingest = __esm({
     MANIFEST_PEEK_INFLATE_BYTES = 4 * 1024 * 1024;
     MANIFEST_PEEK_BYTES = 1024 * 1024;
     RUN_RECORD_SHAPE_KEYS = ["prompt", "system_prompt", "mcp_servers"];
+    WHOLE_SUBAGENTS_WINDOW_WORDS = "goes up whole with its parent";
+    WHOLE_SUBAGENTS_WINDOW_BUILD = "c62ec52a19e6";
+    WHOLE_SUBAGENTS_WINDOW_WARNINGS_CAP = 50;
+    WHOLE_SUBAGENTS_WINDOW_REFUSAL = "bundle: This bundle was made by a kit copy built on 3 Dec between 19:18 and 19:44 UTC, which could take whole Claude Code subagent folders, subagents that worked in other projects among them: download the kit again and bundle again; none of its sessions was read into the entry or published.";
     RFC_IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]);
     extraOf3 = (s2, key3) => {
       const v = s2.agent.extra[key3];

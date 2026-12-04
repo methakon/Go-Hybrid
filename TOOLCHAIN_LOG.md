@@ -16,3 +16,7 @@ Tracks every package, binary, service, and config installed on `madalasa-api-a1`
 | **Systemd User Services** | `llm-memory-gateway.service`, `oci-openai-shim.service`, `hermes-gateway.service`, `hermes-earnmoney-loop.service` | Autonomous loop, Telegram gateway, local APIs | `systemctl --user disable --now llm-memory-gateway oci-openai-shim hermes-gateway hermes-earnmoney-loop && rm -f ~/.config/systemd/user/{llm-memory-gateway,oci-openai-shim,hermes-gateway,hermes-earnmoney-loop}.service && systemctl --user daemon-reload` |
 | **Auth / Profiles** | `~/.hermes/.env`, `~/.email.env`, `~/.config/gh/`, `~/.config/figctl/`, `~/.kaggle/`, `~/.Xclients`, `~/.chrome-cdp-profile/` | Credentials & CDP browser profile | `rm -rf ~/.hermes ~/.email.env ~/.config/gh ~/.config/figctl ~/.kaggle ~/.Xclients ~/.chrome-cdp-profile` |
 | **Project Repo** | `/home/opc/projects/earnmoney` | EarnMoney workspace (`main`) | `rm -rf /home/opc/projects/earnmoney` |
+
+## 2026-12-04
+- No new system installs this cycle. Used existing: node v22.23.5, makefun CLI from the downloaded
+  token-radar-01 kit (`token-radar-01-kit/cli/makefun.mjs`, run via `node`, not the PATH shim).

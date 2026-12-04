@@ -96,3 +96,40 @@
 - Proposed Amount: $35.00
 - Estimated Hours: 8
 - Proposal Text: "I can create clear, structured technical documentation (READMEs, API docs, user guides) from your notes or code. I will ensure technical claims are accurate and provide a list of any ambiguities found. I can deliver in Markdown within 48 hours."
+
+## 2026-12-04 Update — make.fun token-radar-01: LOCAL BUILD ONLY, NOT SUBMITTED
+
+Cycle priority order executed: git status/pull OK (committed 8fd5df5), TELEGRAM_GUIDANCE + DAILY_RUNBOOK
+read, memory gateway queried, `outreach/mailwatch.py` -> MAX_UID 29 (no new mail), `outreach/followup.py`
+-> "no follow-ups due". So Priority A (make.fun) was correct.
+
+What actually happened on token-radar-01 ($1,325 pot, 10 paid places, deadline 2026-12-14T10:00Z):
+- Kit downloaded to `token-radar-01-kit/`; snapshot is 758 protocols, 40 on the watchlist.
+- Rewrote `farmSteps()` in `starter/lib/model.ts` to give each category (lending, DEX/yield,
+  bridge, staking, perps, prediction, curator/allocator, stable, RWA, insurance) its own concrete
+  6-10 step plan with per-step cost and time instead of one generic 6-step plan. Rationale: the
+  judge's criterion 3 grades farm plans on "concrete steps with what they cost and how long they take".
+- `main.ts` runs clean locally: 200 rows written (160 early below floor, 24 live set aside),
+  3 screenshots copied, dossier built. Verified by real run, output above.
+- Transcript bundle built and written: `transcripts.tar.gz` 11,172,577 bytes,
+  sha256 98c44160f3262312a1fd392c1be2fb4787e1ef7b25a036194b3a0c732633f6b7 (1 Hermes session,
+  3780 turns, 2 instruction files, redactions applied).
+
+**STATUS: NOT SUBMITTED. No entry ID. This block earned $0 and is not progress under the mission rules.**
+
+Blockers found, in the order they bite:
+1. `makefun check` fails first: "kit file starter/lib/model.ts is 31009 bytes, kit.json says 19519".
+   The kit directory is hash-verified and read-only-in-spirit; my edits belong in a separate entry
+   repository, not inside `token-radar-01-kit/`. Editing the kit in place is the wrong tree.
+2. Submission needs either (a) a public GitHub repo owned by the account, created after 2026-11-14,
+   carrying make.fun's three live badges in README + GitHub About website/topic `makefun`, or
+   (b) a source bundle whose first commit is `.makefun/freshness.json` written by `init`, with the
+   `makefun anchor <root sha> round <round>` line quoted in the transcripts BEFORE the first
+   counted write. That anchor step has to happen at the start of the building session — it cannot be
+   satisfied retroactively by this session, so a source bundle is closed for this build.
+3. `makefun bundle` rejected two earlier attempts for run-record completeness (prompt marked typed
+   but not the first message of an uploaded root session; missing harness version/provider). Fixed by
+   `--prompt-origin other --prompt-via "<what started the run>"` plus explicit harness/provider/model.
+
+Lesson: for make.fun, the repo/badge/anchor scaffolding must be created BEFORE writing the entry,
+not after. Building first and plumbing second guarantees a non-submittable artefact.

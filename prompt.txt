@@ -1,0 +1,1 @@
+Execute one continuous cash-closing cycle inside /home/opc/projects/earnmoney (target: real cash earned before Dec 15)

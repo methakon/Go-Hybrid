@@ -316,39 +316,333 @@ export function farmSteps(p: SnapshotProtocol, age: number | null): FarmStep[] {
   const chain = chainOf(p);
   const capital = capitalFor(p);
   const hold = holdDaysFor(age);
-  const action = actionFor(p, capital, chain);
-  return [
+  const baseGas = capital >= 150 ? 8 : 4;
+  const weeklyGas = 2;
+
+  const commonSteps: FarmStep[] = [
     {
       text: `Use a fresh wallet that holds only the funds you plan to farm, and keep its seed phrase offline.`,
       cost: 'under $3 of gas for the first transaction',
       time: '5 minutes',
     },
     {
-      text: action,
-      cost: `$${capital} of capital and about $${capital >= 150 ? 8 : 4} of gas`,
-      time: '15 minutes to set up',
+      text: `Monitor the protocol's official announcements for new farming opportunities or changes to existing ones.`,
+      cost: 'no direct cost',
+      time: '5 minutes daily',
     },
     {
-      text: `Make one qualifying action each week, such as a deposit, a borrow, a swap or a vote.`,
-      cost: 'about $2 of gas a week',
-      time: '10 minutes a week',
-    },
-    {
-      text: `Hold the position for at least ${hold} days so the activity is counted in more than one snapshot.`,
-      cost: `the $${capital} stays in the position`,
-      time: `${hold} days`,
-    },
-    {
-      text: `Before you withdraw, open the protocol's own points or rewards page and claim only from the link it publishes.`,
-      cost: 'no fee to check, and never pay to claim',
-      time: '10 minutes',
-    },
-    {
-      text: `Write the wallet, the dates and every transaction in a farm log so you can repeat the position or unwind it.`,
+      text: `Write the wallet, the dates, and every transaction in a farm log so you can repeat the position or unwind it.`,
       cost: 'nothing but the log',
       time: '5 minutes',
     },
   ];
+
+  const categorySpecificSteps: FarmStep[] = [];
+  const c = (p.category ?? '').toLowerCase();
+  const name = p.name;
+
+  if (c.includes('lend') || c.includes('cdp') || c.includes('collateral')) {
+    categorySpecificSteps.push(
+      {
+        text: `Deposit $${capital} of USDC into the main lending pool on ${chain}.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '15 minutes to set up',
+      },
+      {
+        text: `Borrow stablecoins (e.g., DAI, USDT) against your deposited collateral, ensuring a healthy loan-to-value (LTV) ratio.`,
+        cost: `about $${baseGas} of gas`,
+        time: '10 minutes',
+      },
+      {
+        text: `Redeploy borrowed stablecoins into a low-risk yield farm on ${chain} to earn additional interest.`,
+        cost: `about $${baseGas} of gas`,
+        time: '15 minutes',
+      },
+      {
+        text: `Monitor your LTV ratio daily to avoid liquidation, especially during market volatility.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Repay a small portion of your loan weekly to demonstrate active management and reduce risk.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '5 minutes weekly',
+      },
+      {
+        text: `Claim any earned rewards (e.g., governance tokens, interest) from the protocol's dashboard.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '5 minutes weekly',
+      },
+      {
+        text: `Hold the position for at least ${hold} days to qualify for potential airdrops or long-term incentives.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('dex') || c.includes('yield') || c.includes('leveraged farm')) {
+    categorySpecificSteps.push(
+      {
+        text: `Provide $${capital} of liquidity to ${name}'s main trading pair on ${chain}.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '15 minutes to set up',
+      },
+      {
+        text: `Stake your liquidity provider (LP) tokens in the farm to earn trading fees and reward tokens.`,
+        cost: `about $${baseGas} of gas`,
+        time: '5 minutes',
+      },
+      {
+        text: `Harvest earned reward tokens weekly and either re-stake them or swap them for stablecoins.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '10 minutes weekly',
+      },
+      {
+        text: `Monitor for impermanent loss and adjust your liquidity position if necessary.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Participate in governance votes if the protocol offers them, using your reward tokens.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '5 minutes monthly',
+      },
+      {
+        text: `Hold the position for at least ${hold} days to maximize long-term yield and potential future incentives.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('bridge')) {
+    categorySpecificSteps.push(
+      {
+        text: `Bridge $${capital} of USDC from Ethereum to ${chain} through ${name}.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '20 minutes',
+      },
+      {
+        text: `Use the bridged funds in a prominent application on ${chain} (e.g., a DEX, lending protocol).`,
+        cost: `about $${baseGas} of gas`,
+        time: '15 minutes',
+      },
+      {
+        text: `Perform at least one transaction per week using the bridge or its associated applications.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '10 minutes weekly',
+      },
+      {
+        text: `Monitor bridge fees and transaction times to optimize future transfers.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Engage with the bridge's community channels (e.g., Discord, Telegram) for updates and support.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Hold the bridged assets on ${chain} for at least ${hold} days to establish a consistent transaction history.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('staking') || c.includes('restak')) {
+    categorySpecificSteps.push(
+      {
+        text: `Stake $${capital} of the chain's native asset (e.g., ETH, SOL) through ${name}.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `If applicable, re-stake any earned rewards (e.g., liquid staking tokens) to compound your yield.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '5 minutes weekly',
+      },
+      {
+        text: `Monitor the staking APR and network health to ensure optimal returns.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Participate in validator governance or delegation decisions if offered by the protocol.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '5 minutes monthly',
+      },
+      {
+        text: `Hold the staked position for at least ${hold} days to contribute to network security and earn maximum rewards.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('perpetual') || c.includes('derivative')) {
+    categorySpecificSteps.push(
+      {
+        text: `Deposit $${capital} of USDC as margin on ${name} and open one small, hedged long or short position.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `Actively manage your position to avoid liquidation, adjusting leverage and stop-loss orders as needed.`,
+        cost: 'no direct cost',
+        time: '10 minutes daily',
+      },
+      {
+        text: `Explore funding rate arbitrage opportunities if available on ${name}.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '15 minutes weekly',
+      },
+      {
+        text: `Participate in any trading competitions or incentive programs offered by the platform.`,
+        cost: 'no direct cost',
+        time: '5 minutes weekly',
+      },
+      {
+        text: `Hold a small, actively managed position for at least ${hold} days to demonstrate consistent engagement.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('prediction')) {
+    categorySpecificSteps.push(
+      {
+        text: `Fund $${capital} and place one market position on ${name} based on a well-researched outcome.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '15 minutes to set up',
+      },
+      {
+        text: `Monitor the market's progress and adjust your position or hedge if new information emerges.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Participate in the platform's governance or community discussions to stay informed.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Hold the position until the market resolves, or close it strategically to minimize losses.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('curator') || c.includes('allocator')) {
+    categorySpecificSteps.push(
+      {
+        text: `Deposit $${capital} into a ${name} vault on ${chain} that aligns with your risk appetite.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `Monitor the vault's performance and underlying strategies regularly.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Research any new vaults or allocation strategies offered by ${name}.`,
+        cost: 'no direct cost',
+        time: '10 minutes weekly',
+      },
+      {
+        text: `Hold the shares for at least ${hold} days to benefit from compounding yields and potential governance rights.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('stable')) {
+    categorySpecificSteps.push(
+      {
+        text: `Mint or deposit $${capital} of the stable asset through ${name} on ${chain}.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `Utilize the stable asset in other DeFi protocols on ${chain} to generate additional yield.`,
+        cost: `about $${baseGas} of gas`,
+        time: '15 minutes',
+      },
+      {
+        text: `Monitor the stablecoin's peg to the underlying asset and any associated risks.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Hold the stable asset for at least ${hold} days to demonstrate consistent usage and support the protocol.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('rwa')) {
+    categorySpecificSteps.push(
+      {
+        text: `Mint $${capital} of the protocol's yield-bearing asset on ${chain} and hold it.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `Research the underlying real-world assets and their performance.`,
+        cost: 'no direct cost',
+        time: '10 minutes weekly',
+      },
+      {
+        text: `Participate in any governance related to the RWA token or its issuance.`,
+        cost: 'no direct cost',
+        time: '5 minutes monthly',
+      },
+      {
+        text: `Hold the RWA token for at least ${hold} days to accrue yield and demonstrate long-term commitment.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else if (c.includes('insurance')) {
+    categorySpecificSteps.push(
+      {
+        text: `Buy $${capital} of cover from ${name} on ${chain} for a relevant DeFi position.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '10 minutes to set up',
+      },
+      {
+        text: `Monitor the covered position and the insurance protocol's solvency.`,
+        cost: 'no direct cost',
+        time: '5 minutes daily',
+      },
+      {
+        text: `Participate in risk assessment or claims adjustment processes if offered.`,
+        cost: 'no direct cost',
+        time: '5 minutes monthly',
+      },
+      {
+        text: `Maintain active cover for at least ${hold} days to demonstrate consistent risk management.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+    );
+  } else {
+    // Default action if category is not specifically handled
+    categorySpecificSteps.push(
+      {
+        text: `Deposit $${capital} of USDC into ${name} on ${chain} and keep the position open.`,
+        cost: `$${capital} of capital and about $${baseGas} of gas`,
+        time: '15 minutes to set up',
+      },
+      {
+        text: `Make one qualifying action each week, such as a deposit, a borrow, a swap or a vote.`,
+        cost: `about $${weeklyGas} of gas`,
+        time: '10 minutes a week',
+      },
+      {
+        text: `Hold the position for at least ${hold} days so the activity is counted in more than one snapshot.`,
+        cost: `the $${capital} stays in the position`,
+        time: `${hold} days`,
+      },
+      {
+        text: `Before you withdraw, open the protocol's own points or rewards page and claim only from the link it publishes.`,
+        cost: 'no fee to check, and never pay to claim',
+        time: '10 minutes',
+      },
+    );
+  }
+
+  return [...commonSteps, ...categorySpecificSteps];
 }
 
 /** The live-token protocols, by market cap, for the dashboard's Live token view. */
