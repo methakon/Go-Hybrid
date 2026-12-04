@@ -1,0 +1,7 @@
+1/🧵 Introducing @aqevu1: Predict the next minute in crypto! 🚀 Aqevu is a new platform for 1-minute crypto price predictions, live on Solana. Forget up or down – here, only the closing price at the 60-second mark counts! #Aqevu #Solana #CryptoPredictions
+
+2/ How it works: Each coin (BTC, SOL, FARTCOIN, PNUT, MOODENG) has a board with multiple price levels. You pick a level and a side: "Reaches" or "Doesn't Reach." If your side is right, your contract pays $1. Prices change every second, so precision is key! 🎯
+
+3/ Built on Solana: Play with USDC directly from your Phantom, Solflare, or MetaMask wallet. No SOL needed for network fees – Aqevu covers them! Experience fast, seamless predictions.
+
+4/ Ready to test your market timing? Try Aqevu now at https://aqevu.xyz and follow @aqevu1 for the latest updates! #Web3 #DeFi #Trading #Memecoins
