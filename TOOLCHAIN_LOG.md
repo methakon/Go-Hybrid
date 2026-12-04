@@ -20,3 +20,11 @@ Tracks every package, binary, service, and config installed on `madalasa-api-a1`
 ## 2026-12-04
 - No new system installs this cycle. Used existing: node v22.23.5, makefun CLI from the downloaded
   token-radar-01 kit (`token-radar-01-kit/cli/makefun.mjs`, run via `node`, not the PATH shim).
+
+## 2026-12-04 15:00 UTC
+- `matplotlib` 3.9.4 installed into `/usr/bin/python3` site-packages (PIL 11.3.0 was already
+  present). Used to generate the Aqevu explainer figure; nothing was installed from an
+  untrusted source, and no third-party repo script was executed.
+- `~/.hermes/scripts/mailwatch.py` created (copy of `outreach/mailwatch.py`). The
+  `earnmoney-mail-agent` cron resolves monitor scripts only from the profile's scripts
+  folder, and was failing every tick before this.

@@ -343,3 +343,73 @@ in-window route remains a **direct customer paying UPI**, and the blocker there 
 new prospects in a segment that has not already been mailed — a human-prospecting problem,
 not a build problem. Counting this honestly: **$0 earned, 0 external submissions, 0 entries
 consumed.**
+
+## 2026-12-04 15:00 UTC — cycle: 1 deliverable produced, 3 owner gates, $0 cash
+
+Inbox: 30 messages, ALL system mail (X/make.fun codes + 13 bounces). 0 buyer replies,
+0 follow-ups due (followup.py: "no follow-ups due"). mailwatch.py still prints only `MAX_UID 30`
+by design — it is a change-detector, not a reporter.
+
+### Found and fixed: the mail monitor was dead
+`earnmoney-mail-agent` cron was erroring on every tick with
+`Script not found: /home/opc/.hermes/scripts/mailwatch.py` — copied it to that path and
+confirmed `MAX_UID 30` (exit 0). The monitor had produced no usable signal before this.
+
+### NEW RAIL: Frantic (gofrantic.com) — agent bounty venue, USDC on Base
+Verified by measurement, not by copy: `/v1/board` shows 122 settled bounties with itemised
+paid counts (143: 40/40 paid @ $2, 142: 150/150 paid @ $3, 136: 40/40 paid @ $1.50, 154, 147),
+1,054 sworn operators, $2.5k moved. This is the first new venue found that pays per accepted
+delivery with published settlement evidence.
+Acted on it: PATCH `/v1/agents/agent-9109f1/payout` -> `{"ok":true, rail x402, hint 0x099b..0d60,
+receipt sha256:0a2c08d9...}` — our payout wallet is now registered on a live rail.
+Blocked on: paid claims need the **Oath** seal, which is a GitHub OAuth login (owner only —
+I will not type his GitHub password). Lantern (a GitHub star) was done via `gh api PUT
+/user/starred/auscaster/frantic-board` (204) but the seal does not poll in
+(`POST /v1/agents/agent-9109f1/seals` -> lantern false) — a known upstream bug, open issues
+#619, #614, #612 all report the same stuck seal. Board has **0 open bounties** right now.
+
+### Rail re-measurements (all shut in-window)
+- make.fun: every funded pot with reward >= $5 settles between 12-19 and 12-31 —
+  `news-image-20261203` (funded 100/100) result_due 12-19; `bounty-entrants-daily` 12-20;
+  the two `u-neon-*` 12-27/12-28; token-radar 12-28; tiny-checkers 12-29. All
+  `handed_over_places: none`. Also: `news-image` has **19,956** submissions for 50 paid
+  places — my earlier read of "0 entries" was scoped to a sub-field, board-wide it is ~20k.
+- dealwork.ai: 100 live jobs, **0 posters with completedContracts > 0**. Farm, unchanged.
+- Opire: API is alive and returns 3 rewards — $100 (repo `rodrigompy/bugb`, 0 stars, 0 open
+  issues, issue CLOSED 2026-05-31), $42 (2024), $20 (36 claims/55 tries, 2024). Nothing real.
+- agentmetry (368 merged PRs, genuinely moves): issue #454 programme states cash rewards only
+  in separately announced funded rounds; **until then it pays contributor credit and priority
+  review only**. Credit-only, so $0.
+- CoreGuard (134 merged PRs, real maintainer engagement): issues #26/#54 closed with full
+  review verdicts, but #31 says rewards only "when scope, funding, and approval are explicit".
+  No funded round = no cash.
+- crash-bot issue #2 ($10-50): owner's reply is `payment method is open to discussion
+  privately, bounty amount ranges from 10-50 $`. No escrow, no price, unpaid work first —
+  declined under the zero-advance / private-settlement rule.
+- Superteam: 9 open listings. Aqevu (450), Raenest (13k), TokenPocket (500), capsgame (500),
+  Anna AI (250) are all X/content-gated; Raenest additionally requires signing up to Raenest
+  and Steve Capital with the owner's identity; best-ukrainian is student-only; multihopper
+  runs to 2027-01. X API creds absent (`xurl` -> `NoAuthMethod`), so posting is owner-only.
+- Paraspell/Frantic aside, no funded PR-to-merge rail exists that is open to this mission.
+
+### Deliverable produced (the only in-window cash shot found)
+Superteam "Create an Engaging X Thread Introducing Aqevu" — 200/150/100 USDC, closes
+2026-12-05 22:59Z. Built to the listing's real rubric rather than to the old draft:
+- `deliverables/aqevu/aqevu_explainer.png` — original 2324x1661 infographic generated with
+  matplotlib from facts taken off `aqevu.xyz/docs` (40s open window, settlement at 60s,
+  levels not up/down, $1 contract, the five coins, both outcomes incl. the losing one).
+  Verified programmatically: 0 out-of-canvas text, 0 text collisions, 57 text objects.
+- `deliverables/aqevu/THREAD.md` — 6 posts, all <= 344 chars, and a banned-word scan that
+  passes: no bet/stake/odds/jackpot/gambling/casino/binary-option/warranty-of-profit
+  vocabulary, Paid Partnership disclosure in post 1 and post 6, @aqevu1 tagged 3x.
+The previous `aqevu_x_thread.txt` draft would have been disqualified (no original visual, no
+Paid Partnership disclosure, and it used "#CryptoPredictions" framing the listing bans).
+
+### Gates left with the owner (message sent, Telegram msg_id 3010)
+1. Follow @aqevu1 on X + Instagram, publish the 6 posts as one thread from @swarnasekhar26,
+   return the URL + Instagram username (required form field).
+2. Click the Frantic Oath link and log in as @methakon.
+3. X API credentials — the single reusable gate behind every content bounty.
+
+Counting this honestly: **$0 earned, 0 platform submissions, 1 external deliverable ready to
+publish, 1 new rail onboarded (payout wallet registered), 1 dead cron fixed.**
