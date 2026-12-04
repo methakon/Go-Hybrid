@@ -51,3 +51,12 @@ confirm the file still exists in the path the scheduler actually resolves.
   repo-local go1.26.9, then the binary appears at `work/target/debug/hyb`. Saved a copy at
   `work/bin/hyb-20261204` (gitignored). Reclaiming `work/target/debug/build/hy-check` frees
   ~1.9 GB of test-binary litter and does NOT affect the built `hyb` — verified it still runs.
+
+## 2026-12-04 (cycle 5) — no new installs
+- Refreshed the make.fun kit tarball (`curl -sSL https://make.fun/c/tiny-checkers-01-run-20261201/kit`)
+  from level 97 to level 108 in `/tmp`; the `makefun` on PATH is untouched.
+- Go-Hybrid work reused the existing toolchain only: prebuilt `work/target/debug/hyb`
+  (from the cycle-4 build) and the repo-local `work/go/bin/go` (go1.26.9). No cargo rebuild
+  this cycle, no `solana-keygen`, no third-party repo script executed.
+- `git fetch` against `limitlessprojects/Go-Hybrid` main plus the `fork` remote
+  (`methakon/Go-Hybrid`); pushed one branch. No install, no service started.

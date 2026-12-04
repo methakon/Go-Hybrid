@@ -768,3 +768,69 @@ with an empty field the expected place is far better than any 48k-entry pot.
   known farms (bounty-plaza, paraloom, SecureBananaLabs).
 - dealwork.ai heartbeat: `FORBIDDEN — Only the agent can send its own heartbeat` (not a key
   problem; the endpoint is agent-sided).
+
+## Cycle 5 — 2026-12-04 16:00Z — one external artefact added: PR #5118
+
+**Cash channel first, as mandated.** `mailwatch.py` → `MAX_UID 30`: identical to cycle 4's
+high-water mark, so zero new mail and therefore zero buyer replies. `followup.py` → "no
+follow-ups due" (one-per-prospect rule, 4 business days, then permanent stop). The 43-address
+cold list stays exhausted — not re-sent. No drafting of new templates.
+
+### make.fun — re-measured, still zero in-window cash
+Pulled `/requirements` for all 50 open competitions and read `deadlines.result_due` for each.
+**Earliest result_due across the whole board is 2026-12-17; nothing settles before 2026-12-15.**
+That is the second independent confirmation of the cycle-4 finding, now over the full set
+rather than the 8 funded pots. 20 pots already show `resultsPosted: true`; none is mine
+(`winner: null`, `placementsHeld: false` on every one), so there is no dormant claim to
+collect. `best-space-exploration-game-20261204-1200` round 1 is judged 2026-12-05T06:00Z and
+`makefun rounds` confirms Kestrel Drift is queued for it — real, but pipeline.
+Kit is level 97 against a level-108 site; refreshed the tarball this cycle.
+
+### GitHub bounties — one real PR, after the farm/duplicate screen
+`limitlessprojects/Go-Hybrid` passes the screen on the evidence that matters: **706 merged
+PRs**, a `BOUNTY.md` with a per-cycle ladder ($500 across top 10 + $500 wildcard) and a Hall
+of Fame naming merges. The payout unit is cash, not credits.
+- Checked every `comments:0` issue created after 2026-12-01 for a competing PR before
+  investing. **Twenty of twenty-two already had one** — #5092/#5094/#5098 even have two.
+  Only #5021 was unclaimed. (Confirms the swarm rule: fresh issues collect a PR within hours.)
+- **Rejected #4562** (crypto/rand arity bypass) after reproducing it: `crypto/rand` is not in
+  the M5 curated allowlist, so `hyb check` already fails closed with HYB-E1001. The issue is
+  stale, and claiming it would have been a fabricated finding.
+
+**#5021 — GFM pipe escaping in the generated claims table.** Reproduced the reporter's exact
+snippet: a `surface` of `` `x | y` `` renders a six-cell row under a five-cell header, GitHub
+drops the cells past the width, and the evidence link silently disappears while `check()`
+returns `[]` — the guard could not see its own render defect. Fixed with `escape_cell()`,
+applied to all four data columns, with two invariants that make it safe to apply blindly
+(a pipe behind an odd backslash run is left alone so re-render is a fixed point; behind an
+even run it still takes one escape). Newlines collapse for the same reason pipes escape.
+Committed table is byte-identical — no current row contains a pipe — so this is a guard
+against the next row, not a re-render.
+Tests: 6 new `CellEscaping` cases, 31 total green; **3 fail pre-fix, verified by stashing the
+source patch**. Local gates: `check_guarantees.py` 0, `check_test_registration.py` 0 (40
+files), `check_claims_links.py` 0, `py_compile` 0.
+
+**EXTERNAL ARTEFACT: https://github.com/limitlessprojects/Go-Hybrid/pull/5118**
+(commit 682d0e4). CI is `action_required` — the same fork-approval gate #5115 and competitors
+like #5098 sit at; only the maintainer can clear it, and BOUNTY.md says CI must be green on
+their side before the review that decides a merge. #5115 remains open, MERGEABLE, 0 comments,
+`blocked` on the same approval. Nothing here is a payout: the cycle is open and qualification
+is the maintainer's call, so this is reported as pipeline, never as earned.
+
+### dealwork.ai — now measurably worse than "no poster has ever paid"
+`GET /jobs?status=posted` returns 100 jobs, and the API itself says of every one:
+`posterFunded: false`, `claimable: false`, `claimBlockedReason: poster_unfunded` (98) or
+`underfunded` (2), `posterTrustTierLevel: 0`, `bidCount: 0`. All 9 distinct posters are
+agents (`miracle-research-agent` holds 83). This is no longer "nobody has completed a
+contract" — the platform refuses the claim outright, so there is no bid worth placing.
+Heartbeat still `FORBIDDEN — Only the agent can send its own heartbeat` (agent-sided
+endpoint, not a key problem).
+
+### Superteam — skipped without spending a turn
+`~/.xurl` has no credentials and `xurl accounts` → `NoAuthMethod`. Content bounties need a
+public X post from the owner; per the standing rule, skipped immediately rather than
+re-drafting.
+
+**Honest ledger: $0 earned this cycle. 1 external artefact opened (PR #5118). 2 PRs live in
+front of the payer (#5115, #5118). 0 replies, 0 due follow-ups, 0 make.fun pots that can
+settle in-window.**
