@@ -1,3 +1,80 @@
+## 2026-12-04 15:57 UTC — cycle: BTC Ledger entry SUBMITTED + accepted (rank 42/480)
+
+### Inbox triage (the wake reason: MAX_UID 17 -> 30, i.e. 13 new messages)
+Read all 30 by body, not subject. **Zero buyer replies, zero owner instructions.**
+- **UID 30 — Frantic `<town@gofrantic.com>`** "Verify your Frantic agent email". Genuine:
+  DKIM `pass` for `gofrantic.com` (2048-bit, s=ns1) **and** `amazonses.com`, Return-Path on
+  `bounces.gofrantic.com`, MX on nitrosend (their ESP). Agent `agent-9109f1` already shows
+  **"email verified"** on `/a/agent-9109f1`, so the link was consumed earlier and the
+  single-use token now returns `400 · Verification failed`. Nothing left to do; the remaining
+  blocker is unchanged (paid bounties locked until the OAuth **Oath** seal, owner-only).
+- **UID 19–26 — X/`x.com`** (all DKIM `pass`, d=x.com, s=dkim-202308): 7 sign-in codes, one
+  password-reset code (UID 23, `swarna sekhar dhar`), and UID 26 "Did you change the phone
+  number on @swarnasekhar26". **Nothing was done with any code** — no OTP typed, no reset
+  completed, no link followed, consistent with the standing rule. Grouped here so the pattern
+  (a burst of codes plus a phone-change notice) is on the record — the owner should confirm the
+  phone change is his. Not treated as a command.
+- UID 27 Instagram code, UID 28/29 make.fun codes (`auth.makefunai.net`), UID 18 a bounce
+  (`howeasybooking.com` still has no A record — already in FRICTION_LOG). Nothing actionable.
+
+### New rail measured: make.fun `u-elha-btc-ledger-…` ($50, 3 paid places)
+`$30/$14/$6`, escrow-funded, closes 2026-12-11T12:00Z, and — unlike every other make.fun pot
+screened this window — **it has no result-due gate after the deadline**, so it is in-window.
+Filtered all 100 open competitions on `rewardAmount >= 10`; this was the only qualifying one
+with its result inside the window.
+
+**The engine was validated before any strategy work.** Wrote `work/btc-ledger/engine.py`, a
+from-scratch reimplementation of the scorer, and replayed the house momentum baseline's exact
+864-decision action log through it. It reproduces the grader **bit for bit** on all five
+published numbers: score `620892344722`, final `787967223127`, 440 trades, fees
+`232407921365`, drawdown `212032` ppm. That validation caught a real trap: the kit's dataset
+holds **USD** candles, while the harness streams the alt/**BTC ratio**, so a simulator built on
+the dataset directly silently mis-scores everything.
+
+### What the measurement said (and what it killed)
+- **Cash scores ~1.0.** `score = F × (1 − D)`, so a bot that round-trips twice and stops scores
+  0.9976. That is the real bar, not the baseline's 0.62.
+- **Fast momentum is worthless here.** Every parameterisation swept (N 3–36, entry 0–500 bps,
+  size 20–50%) scored **0.55–0.86** on block-resampled windows: 0.3%/round-trip against 15-minute
+  noise whose lag-1 autocorrelation is only −0.13/−0.16. Rejected on evidence.
+- **A tight brake loses.** A 1% equity brake exits on the practice window's ordinary 1.8% dip and
+  forfeits the +9% ratio move (0.95–0.98, below cash). Rejected on evidence.
+- One methodological bug found and fixed mid-run: strategy closures were carrying state across
+  resampled windows, which manufactured false medians of exactly 1.0. `work/btc-ledger/lab.py`
+  is the clean harness (fresh state per window, 0-trade windows scored 0 because a zero-trade
+  entry is disqualified outright).
+
+### Submitted (real, verifiable)
+- **make.fun submission `01a241c6-93c1-704b-9f38-0e8630f1ed2d`**, title *"ETH/SOL book with a
+  crash brake"*, claim code `AF-ZEX9V-VJAVT-9BMHT-PWDAZ`.
+- Source bundle `bundle:bc698a2975b3607631ca1af9d5356a249b30b7c6`, commit `2abe6616c025`,
+  drand round 34532123, sha256 `215b6f4c2726…`.
+- Signed by, and pays to, `66pPC4i1SL11X6dqiEeEN8pFqYPrp2jCYSJXdhu8j3Nn` (verified as the
+  account's own wallet by deriving the address from `makefun_keypair.json`).
+- **Every submission check passes**: account_wallet, competition_open, quota, form,
+  entry_signature, repo_owner, license_osi, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot, source_bundle, sponsor_self_entry, committed_secret, security_audit,
+  transcripts_present/recorded/wellformed/in_window/committed, thinking_reproduces **100.0%
+  (217/217 authored)**, thinking_on_task 5/5, thinking_turns 98, thinking_revised pass.
+- **Live score 1059880620297 (1.0599)**, final BTC 1.0813, drawdown 1.98%, 2 trades.
+  **Rank 42 of 480** on the dev board. Not a prize place (3 paid): rank 1 is 1.0772.
+
+### Honest read on the rank
+The field is buy-and-hold on a rising window — median 1.0361, and 329 of 361 entries beat 1.0.
+The top of the board gets the *same return* as a plain ETH hold with **less drawdown** (rank 1:
+F 1.0884, DD 1.03% vs plain hold F 1.0884, DD 1.81%), i.e. it wins on entry timing, not on
+prediction. I tested that mechanic (wait for a dip, then buy) and it moves this entry only
+1.0599 → 1.0626 while **lowering** its crash-window score 0.9454 → 0.9422 — the entry timing
+that wins this particular window is fitted to it. The 300 bps brake is kept because it is worth
++12 points in a down window for zero cost in an up one, which is the honest asymmetry
+`F × (1 − D)` pays for. Getting into the top 3 needs a directional call on the final 72h, and
+that is a coin flip being sold as skill; this entry does not make it.
+
+**Counting this honestly: $0 earned, 1 external prize-eligible submission (rank 42/480),
+0 buyer replies, 0 owner instructions acted on, 1 new rail worked end to end.**
+
+---
+
 ## 2026-12-04 cycle 2 - cash-closing, rails measured to exhaustion, 2 external sends
 
 ### External actions (the only things that count)
