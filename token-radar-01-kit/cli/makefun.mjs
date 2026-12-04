@@ -40794,7 +40794,7 @@ var init_version2 = __esm({
     "use strict";
     CLI_NAME = "makefun-cli";
     CLI_VERSION = "0.1.0";
-    CLI_BUILD = "bcab7a20b8d4";
+    CLI_BUILD = "f0cdd009fc96";
     RUN_RECORD_KIT_LEVEL = 13;
     INSTRUCTIONS_KIT_LEVEL = 14;
     FULL_CONTEXT_KIT_LEVEL = 20;
@@ -42425,7 +42425,13 @@ var init_sponsor_proposal = __esm({
         objective: external_exports.enum(CODE_KIND_IDS, { error: (iss) => notListed(iss.input, `an objective ${CODE_TESTS_ID} ranks by (a code kind)`, CODE_TESTS.knobs.objective.one_of) }).refine((id4) => CODE_KINDS[id4].offered, { error: objectiveNotOffered }),
         runtimes: runtimesOf(CODE_TESTS_ID, CODE_TESTS.knobs.runtimes),
         pack: CodeTestsPack,
-        build: CodeTestsBuild.optional()
+        build: CodeTestsBuild.optional(),
+        /**
+         * On a timed kind (code-fastest) alone: its timing heat's playoff rounds, fewer than the template's (templates.ts
+         * CODE_TESTS_TIMING), where the desk trades playoff repeats for case caps under the grading-time ceiling at many paid
+         * places. Absent: the template's, so every bundle composed without it keeps its bytes.
+         */
+        playoff_rounds: external_exports.int().min(1).max(SPONSOR_FINAL_SIZES.timing.playoff_rounds).optional()
       },
       { error: unknownKeys(CODE_TESTS_ID) }
     ).superRefine((c, ctx) => {
@@ -42442,6 +42448,10 @@ var init_sponsor_proposal = __esm({
           message: `build sets the metered build keys of a ${ALLOWANCE_KIND_WORDS} bounty alone, and the objective is ${kind.id} (${kind.label}), which meters no build: drop build`,
           input: c.build
         });
+      }
+      if (c.playoff_rounds !== void 0 && !CODE_KINDS[c.objective].rank.key.startsWith("timing.")) {
+        const kind = CODE_KINDS[c.objective];
+        ctx.addIssue({ code: "custom", path: ["playoff_rounds"], message: `playoff_rounds sets a timing heat's playoff alone, and the objective is ${kind.id} (${kind.label}), which runs no heat: drop playoff_rounds`, input: c.playoff_rounds });
       }
     });
     ja = JUDGED_ARTIFACT.knobs;
@@ -186849,11 +186859,11 @@ async function treeFileSumsAsync(dir) {
   return out;
 }
 function harnessVersion() {
-  harnessMemo ??= `harness@${"54c1caefa5131720585465993650732b3b265bc8d34041f35fe65940fbe8ef5c"} node ${process.version}`;
+  harnessMemo ??= `harness@${"95cb9c582768a55a729b1592bd7dd8a29ced2bea74517f9adb0fc14b35459d24"} node ${process.version}`;
   return harnessMemo;
 }
 function scorerVersion(programScorerDigest2 = null) {
-  scorerMemo ??= `scorer@${"5cf555211f588b25a800fb60eec50b8a320d309dda464869d2cfcd3278bcf9f2"}`;
+  scorerMemo ??= `scorer@${"d53a56c4e54f95267e6c0c0334f2dedb19e58cfb7c8d99bd7b7f32c719a91b4b"}`;
   return programScorerDigest2 === null ? scorerMemo : `${scorerMemo} program@${programScorerDigest2}`;
 }
 function codeVersionOf(recorded) {
@@ -261814,8 +261824,8 @@ async function judgeHeatRecordEndOffThread(job, options = {}) {
   return runOffThread(judgeHeatRecordEndTaskDef, job, { ...options.key === void 0 ? {} : { key: options.key }, ...options.signal === void 0 ? {} : { signal: options.signal } });
 }
 async function judgeHeatRecordLoadTask(job) {
-  const [{ createHash: createHash93 }, { JudgeHeatError: JudgeHeatError2, judgeHeatHeldVerdicts: judgeHeatHeldVerdicts2, judgeHeatRecordRead: judgeHeatRecordRead2 }] = await Promise.all([import("node:crypto"), Promise.resolve().then(() => (init_judge_heat(), judge_heat_exports))]);
-  const actual = createHash93("sha256").update(job.bytes).digest("hex");
+  const [{ createHash: createHash94 }, { JudgeHeatError: JudgeHeatError2, judgeHeatHeldVerdicts: judgeHeatHeldVerdicts2, judgeHeatRecordRead: judgeHeatRecordRead2 }] = await Promise.all([import("node:crypto"), Promise.resolve().then(() => (init_judge_heat(), judge_heat_exports))]);
+  const actual = createHash94("sha256").update(job.bytes).digest("hex");
   if (actual !== job.sha256) return { corrupt: actual };
   const read = judgeHeatRecordRead2(job.bytes);
   if (!("record" in read)) return read;
@@ -266459,7 +266469,7 @@ function causeChainOf(err) {
   for (let at2 = err; at2 !== void 0 && at2 !== null && chain.length < 5; at2 = at2 instanceof Error ? at2.cause : void 0) chain.push(at2);
   return chain;
 }
-var MIGRATIONS_DIR, POOL_ROLE_TIMEOUTS, BUDGET_POOL, SESSION_POOL, SESSION_LISTENER, JOBS_RELISTEN_BACKOFF, STANDBY_STATEMENT_TIMEOUT_MS, STANDBY_POOL, CONNECT_RIDE, JOB_CONNECT_RIDE, JOB_POOLED_CONNECT_RIDE, requestScopes, bookkeepingScopes;
+var MIGRATIONS_DIR, POOL_ROLE_TIMEOUTS, BUDGET_POOL, SESSION_POOL, SESSION_LISTENER, JOBS_RELISTEN_BACKOFF, STANDBY_STATEMENT_TIMEOUT_MS, STANDBY_QUERY_DEADLINE_PAST_BUDGET_MS, STANDBY_POOL, CONNECT_RIDE, JOB_CONNECT_RIDE, JOB_POOLED_CONNECT_RIDE, requestScopes, bookkeepingScopes;
 var init_client3 = __esm({
   "server/db/client.ts"() {
     "use strict";
@@ -266489,7 +266499,12 @@ var init_client3 = __esm({
     SESSION_LISTENER = Object.freeze({ pingMs: 3e4, pingTimeoutMs: 1e4 });
     JOBS_RELISTEN_BACKOFF = Object.freeze({ initialMs: 1e3, maxMs: 3e4 });
     STANDBY_STATEMENT_TIMEOUT_MS = 5e3;
-    STANDBY_POOL = Object.freeze({ connectTimeoutMs: 1e3, statementTimeoutMs: STANDBY_STATEMENT_TIMEOUT_MS });
+    STANDBY_QUERY_DEADLINE_PAST_BUDGET_MS = 1e3;
+    STANDBY_POOL = Object.freeze({
+      connectTimeoutMs: 1e3,
+      statementTimeoutMs: STANDBY_STATEMENT_TIMEOUT_MS,
+      queryDeadlineMs: STANDBY_STATEMENT_TIMEOUT_MS + STANDBY_QUERY_DEADLINE_PAST_BUDGET_MS
+    });
     CONNECT_RIDE = Object.freeze({
       delaysMs: Object.freeze([500, 2e3]),
       budgetMs: 15e3,
@@ -270153,7 +270168,7 @@ var require_filesystem = __commonJS({
     var LDD_PATH = "/usr/bin/ldd";
     var SELF_PATH = "/proc/self/exe";
     var MAX_LENGTH = 2048;
-    var readFileSync107 = (path94) => {
+    var readFileSync108 = (path94) => {
       const fd = fs2.openSync(path94, "r");
       const buffer2 = Buffer.alloc(MAX_LENGTH);
       const bytesRead = fs2.readSync(fd, buffer2, 0, MAX_LENGTH, 0);
@@ -270178,7 +270193,7 @@ var require_filesystem = __commonJS({
     module.exports = {
       LDD_PATH,
       SELF_PATH,
-      readFileSync: readFileSync107,
+      readFileSync: readFileSync108,
       readFile: readFile19
     };
   }
@@ -270227,7 +270242,7 @@ var require_detect_libc = __commonJS({
     "use strict";
     var childProcess = __require("child_process");
     var { isLinux, getReport } = require_process();
-    var { LDD_PATH, SELF_PATH, readFile: readFile19, readFileSync: readFileSync107 } = require_filesystem();
+    var { LDD_PATH, SELF_PATH, readFile: readFile19, readFileSync: readFileSync108 } = require_filesystem();
     var { interpreterPath } = require_elf();
     var cachedFamilyInterpreter;
     var cachedFamilyFilesystem;
@@ -270319,7 +270334,7 @@ var require_detect_libc = __commonJS({
       }
       cachedFamilyFilesystem = null;
       try {
-        const lddContent = readFileSync107(LDD_PATH);
+        const lddContent = readFileSync108(LDD_PATH);
         cachedFamilyFilesystem = getFamilyFromLddContent(lddContent);
       } catch (e6) {
       }
@@ -270344,7 +270359,7 @@ var require_detect_libc = __commonJS({
       }
       cachedFamilyInterpreter = null;
       try {
-        const selfContent = readFileSync107(SELF_PATH);
+        const selfContent = readFileSync108(SELF_PATH);
         const path94 = interpreterPath(selfContent);
         cachedFamilyInterpreter = familyFromInterpreterPath(path94);
       } catch (e6) {
@@ -270408,7 +270423,7 @@ var require_detect_libc = __commonJS({
       }
       cachedVersionFilesystem = null;
       try {
-        const lddContent = readFileSync107(LDD_PATH);
+        const lddContent = readFileSync108(LDD_PATH);
         const versionMatch = lddContent.match(RE_GLIBC_VERSION);
         if (versionMatch) {
           cachedVersionFilesystem = versionMatch[1];
@@ -319081,7 +319096,8 @@ var init_harness_pi = __esm({
 });
 
 // cli/call-paths.ts
-import { statSync as statSync24 } from "node:fs";
+import { createHash as createHash67 } from "node:crypto";
+import { closeSync as closeSync9, openSync as openSync9, readdirSync as readdirSync23, readFileSync as readFileSync36, readSync as readSync7, statSync as statSync24 } from "node:fs";
 import path25 from "node:path";
 function withoutContent(name2, raw2, keys) {
   let args = raw2;
@@ -319151,6 +319167,10 @@ function namedPathsOf(str14, cwd, home) {
   for (const m of t.matchAll(/"([^"\n]*)"|'([^'\n]*)'/g)) tokens2.add(m[1] ?? m[2] ?? "");
   for (const x of t.split(ARGUMENT_TOKEN_SPLIT)) tokens2.add(x);
   for (const x of t.split(ARGUMENT_LIST_SPLIT)) tokens2.add(x);
+  if (t.includes('"$HOME') || t.includes('"${HOME}')) {
+    for (const x of t.replace(HOME_QUOTED_JOINED, "$1$2").split(ARGUMENT_TOKEN_SPLIT)) tokens2.add(x);
+  }
+  if (t.includes("\\ ")) for (const x of t.split(ESCAPED_SPACE_TOKEN_SPLIT)) tokens2.add(x.replace(/\\ /g, " "));
   const out = [];
   for (const raw2 of tokens2) {
     if (raw2 === "" || raw2.length > MAX_TOKEN_CHARS) continue;
@@ -319650,11 +319670,165 @@ function nearestOnDisk(p) {
     }
   }
 }
+function agentFolderOf(at2) {
+  const parts2 = at2.split("/");
+  const i = parts2.findIndex((x) => !SHARED_FOLDERS.has(x));
+  return i < 0 || i === parts2.length - 1 ? null : parts2.slice(0, i + 1);
+}
+function squashKey(s2) {
+  return s2.replace(/~[0-9A-Fa-f]{4}/g, "-").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function dirAt(p) {
+  try {
+    return statSync24(p).isDirectory();
+  } catch {
+    return false;
+  }
+}
+function headOf(p, max2) {
+  let fd = null;
+  try {
+    fd = openSync9(p, "r");
+    const buf = Buffer.alloc(max2);
+    const n8 = readSync7(fd, buf, 0, max2, 0);
+    return buf.subarray(0, n8).toString("utf8");
+  } catch {
+    return null;
+  } finally {
+    if (fd !== null) closeSync9(fd);
+  }
+}
+function sessionStoresOf(resolver, homes, home) {
+  const roots = resolver.roots();
+  const ancestors = resolver.ancestorDirs(home);
+  const rootKeys = [...new Set(roots.map(squashKey))].filter((k2) => k2 !== "");
+  const aboveKeys = new Set(ancestors.map(squashKey));
+  const hashes = new Set([...roots, ...ancestors].map((x) => createHash67("sha256").update(x).digest("hex")));
+  let siblingKeys = null;
+  const siblings = () => {
+    if (siblingKeys !== null) return siblingKeys;
+    const out = /* @__PURE__ */ new Set();
+    for (const r of roots) {
+      const parent = path25.dirname(r);
+      try {
+        for (const e6 of readdirSync23(parent, { withFileTypes: true })) {
+          const sib = path25.join(parent, e6.name);
+          if (!(e6.isDirectory() || e6.isSymbolicLink() && dirAt(sib)) || roots.includes(sib)) continue;
+          out.add(squashKey(sib));
+        }
+      } catch {
+      }
+    }
+    siblingKeys = [...out].filter((k2) => !rootKeys.includes(k2));
+    return siblingKeys;
+  };
+  const named3 = (dir) => roots.some((r) => isInside(dir, r)) || ancestors.includes(dir);
+  const markerNames = (entryDir) => {
+    for (const [file3, read] of [
+      [".project_root", (t) => t.trim()],
+      ["project.json", (t) => String(JSON.parse(t)?.path ?? "")]
+    ]) {
+      try {
+        const st = statSync24(path25.join(entryDir, file3));
+        if (!st.isFile() || st.size > 64 * 1024) continue;
+        const at2 = read(readFileSync36(path25.join(entryDir, file3), "utf8"));
+        if (at2 !== "" && path25.isAbsolute(at2) && named3(path25.resolve(at2))) return true;
+      } catch {
+      }
+    }
+    return false;
+  };
+  const inRoot = (cwd) => path25.isAbsolute(cwd) && [path25.resolve(cwd), realOrSelf5(path25.resolve(cwd))].some((c) => roots.some((r) => isInside(c, r)));
+  const recordsRoot = (entryDir) => {
+    let left = STORE_SESSION_FILES;
+    const scan3 = (dir, depth) => {
+      let names5;
+      try {
+        names5 = readdirSync23(dir, { withFileTypes: true });
+      } catch {
+        return false;
+      }
+      for (const e6 of names5) {
+        if (left <= 0) return false;
+        const at2 = path25.join(dir, e6.name);
+        if (e6.isFile() && e6.name.endsWith(".jsonl")) {
+          left -= 1;
+          const head2 = headOf(at2, STORE_SESSION_HEAD);
+          if (head2 !== null && [...claudeRecordedCwds(head2)].some(inRoot)) return true;
+        } else if (e6.isDirectory() && depth < 2 && scan3(at2, depth + 1)) return true;
+      }
+      return false;
+    };
+    return scan3(entryDir, 0);
+  };
+  let folderSteps = 0;
+  const folderBelow = (dir, rest, depth) => {
+    if (rest === "") return true;
+    if (depth >= 32 || folderSteps >= 5e3) return false;
+    let names5;
+    try {
+      names5 = readdirSync23(dir);
+    } catch {
+      return false;
+    }
+    for (const n8 of names5) {
+      folderSteps += 1;
+      const k2 = squashKey(n8);
+      if (k2 === "" || !(rest === k2 || rest.startsWith(`${k2}-`))) continue;
+      const at2 = path25.join(dir, n8);
+      if (dirAt(at2) && folderBelow(at2, rest.slice(k2.length + 1), depth + 1)) return true;
+    }
+    return false;
+  };
+  const ownEntries = /* @__PURE__ */ new Map();
+  const ownEntry = (storeDir, entry2) => {
+    const at2 = path25.join(storeDir, entry2);
+    const known = ownEntries.get(at2);
+    if (known !== void 0) return known;
+    let decoded = entry2;
+    try {
+      decoded = decodeURIComponent(entry2);
+    } catch {
+    }
+    const key3 = squashKey(decoded);
+    let own2 = key3 !== "" && (rootKeys.includes(key3) || aboveKeys.has(key3)) || hashes.has(entry2.toLowerCase()) || markerNames(at2);
+    if (!own2 && key3 !== "" && !siblings().some((s2) => key3 === s2 || key3.startsWith(`${s2}-`))) {
+      const stem3 = key3.replace(/-[0-9A-Za-z]+$/, "");
+      folderSteps = 0;
+      own2 = rootKeys.some((k2) => k2.length > STORE_KEY_PREFIX && stem3.length >= STORE_KEY_PREFIX && k2.startsWith(stem3)) || (rootKeys.some((k2) => key3.startsWith(`${k2}-`)) || rootKeys.some((k2) => k2.length > STORE_KEY_PREFIX && key3.startsWith(k2.slice(0, STORE_KEY_PREFIX)))) && (recordsRoot(at2) || roots.some((r) => key3.startsWith(`${squashKey(r)}-`) && folderBelow(r, key3.slice(squashKey(r).length + 1), 0)));
+    }
+    ownEntries.set(at2, own2);
+    return own2;
+  };
+  const stores2 = homes.flatMap(
+    (h) => SESSION_STORES.map((s2) => {
+      const folder = agentFolderOf(s2.at);
+      return { dir: path25.join(h, ...s2.at.split("/")), file: s2.file === true, agentHome: folder === null ? null : path25.join(h, ...folder) };
+    })
+  );
+  return (p, walks) => {
+    for (const s2 of stores2) {
+      if (isInside(p, s2.dir)) {
+        if (p === s2.dir) {
+          if (walks || s2.file) return true;
+          continue;
+        }
+        const entry2 = path25.relative(s2.dir, p).split(path25.sep)[0] ?? "";
+        if (!ownEntry(s2.dir, entry2)) return true;
+        continue;
+      }
+      if (walks && s2.agentHome !== null && isInside(s2.dir, p) && isInside(p, s2.agentHome)) return true;
+    }
+    return false;
+  };
+}
 function homeSetup(p, homes) {
   for (const h of homes) {
     if (!isInside(p, h) || p === h) continue;
-    const first = path25.relative(h, p).split(path25.sep)[0] ?? "";
-    if (first.startsWith(".") || first === "Library" || first === "go") return true;
+    const [first = "", second] = path25.relative(h, p).split(path25.sep);
+    if (first.startsWith(".")) return true;
+    if (first === "Library" && (second === void 0 || !LIBRARY_SYNCED.has(second))) return true;
+    if (first === "go" && (second === void 0 || GOPATH_SETUP.has(second))) return true;
   }
   return false;
 }
@@ -319664,6 +319838,7 @@ function namesElsewhereOf(resolver, home) {
   const homes = [.../* @__PURE__ */ new Set([path25.resolve(home), realOrSelf5(path25.resolve(home))])];
   const judged = new TwoGenerationCache(JUDGED_MAX);
   const remember = (p, answer) => judged.set(p, answer);
+  const inStore = sessionStoresOf(resolver, homes, home);
   const aboveFolder = (p) => {
     const fixed = globPrefix(p) ?? p;
     return resolver.isAncestorOfRoot(fixed, home) && !homeSetup(p, homes);
@@ -319677,11 +319852,15 @@ function namesElsewhereOf(resolver, home) {
     }
     const at2 = nearestOnDisk(p);
     const forms = at2 === null ? [] : [.../* @__PURE__ */ new Set([at2, realOrSelf5(at2)])];
-    const answer = forms.length > 0 && forms.some((f) => above.some((a) => isInside(f, a))) && !forms.some((f) => own2.some((r) => isInside(f, r))) && !forms.some((f) => resolver.isAncestorOfRoot(f, home)) && !forms.some((f) => homeSetup(f, homes)) && !homeSetup(path25.resolve(p), homes);
+    const answer = inStore(path25.resolve(p), false) || forms.some((f) => inStore(f, false)) || forms.length > 0 && forms.some((f) => above.some((a) => isInside(f, a))) && !forms.some((f) => own2.some((r) => isInside(f, r))) && !forms.some((f) => resolver.isAncestorOfRoot(f, home)) && !forms.some((f) => homeSetup(f, homes)) && !homeSetup(path25.resolve(p), homes);
     remember(p, answer);
     return answer;
   };
-  const globAbove = (x) => (path25.isAbsolute(x.raw) || x.raw.startsWith("~") || x.raw.startsWith("$HOME") || x.raw.startsWith("${HOME}") || x.raw.includes("/")) && globPrefix(x.abs) !== null && aboveFolder(x.abs);
+  const globReads = (abs) => {
+    const fixed = globPrefix(abs);
+    return fixed !== null && (aboveFolder(abs) || inStore(fixed, true));
+  };
+  const globAbove = (x) => (path25.isAbsolute(x.raw) || x.raw.startsWith("~") || x.raw.startsWith("$HOME") || x.raw.startsWith("${HOME}") || x.raw.includes("/")) && globReads(x.abs);
   return (str14, cwd, shell = false) => {
     if (above.length === 0) return false;
     const lexed = shell ? lexShell(str14) : null;
@@ -319689,7 +319868,7 @@ function namesElsewhereOf(resolver, home) {
     if (named3.some((x) => elsewhere(x.abs))) return true;
     if (!shell) return named3.some(globAbove);
     const reads = shellReads(str14, cwd, home, lexed.steps);
-    return reads.words.some((w) => elsewhere(w.abs) || w.glob && aboveFolder(w.abs)) || reads.targets.some(aboveFolder);
+    return reads.words.some((w) => elsewhere(w.abs) || w.glob && globReads(w.abs)) || reads.targets.some((t) => aboveFolder(t) || inStore(t, true));
   };
 }
 function repoOrAboveOf(resolver, home) {
@@ -319765,7 +319944,7 @@ function claudeOutsideWhy(text10, inside, parentCwds = /* @__PURE__ */ new Set()
   }
   return atParent ? "parent" : named3 ? "named" : null;
 }
-var DSH_CONTENT_KEYS, CODEBUDDY_CONTENT_KEYS, CLAUDE_CONTENT_KEYS, ARGUMENT_TOKEN_SPLIT, ARGUMENT_LIST_SPLIT, MAX_TOKEN_CHARS, GLOB_SEGMENT, COMMAND_WRAPPERS, SCRIPT_RUNNERS, NOT_A_FILE, LEX_DEPTH, INTERPRETERS2, always, GREP, RG_VALUE_LONG, RG, RECURSIVE_READERS, SHELLS3, NAMES_ONLY, SHELL_TOOLS2, JUDGED_MAX, CLAUDE_CALL_BLOCKS;
+var DSH_CONTENT_KEYS, CODEBUDDY_CONTENT_KEYS, CLAUDE_CONTENT_KEYS, ARGUMENT_TOKEN_SPLIT, ARGUMENT_LIST_SPLIT, MAX_TOKEN_CHARS, HOME_QUOTED_JOINED, ESCAPED_SPACE_TOKEN_SPLIT, GLOB_SEGMENT, COMMAND_WRAPPERS, SCRIPT_RUNNERS, NOT_A_FILE, LEX_DEPTH, INTERPRETERS2, always, GREP, RG_VALUE_LONG, RG, RECURSIVE_READERS, SHELLS3, NAMES_ONLY, SHELL_TOOLS2, JUDGED_MAX, SESSION_STORES, SHARED_FOLDERS, STORE_KEY_PREFIX, STORE_SESSION_FILES, STORE_SESSION_HEAD, LIBRARY_SYNCED, GOPATH_SETUP, CLAUDE_CALL_BLOCKS;
 var init_call_paths = __esm({
   "cli/call-paths.ts"() {
     "use strict";
@@ -319796,6 +319975,8 @@ var init_call_paths = __esm({
     ARGUMENT_TOKEN_SPLIT = /[\s'"`;|&()<>=]+/;
     ARGUMENT_LIST_SPLIT = /[\s'"`;|&()<>=:,]+/;
     MAX_TOKEN_CHARS = 4096;
+    HOME_QUOTED_JOINED = /"(\$HOME|\$\{HOME\})([^"\n]*)"(?=\/)/g;
+    ESCAPED_SPACE_TOKEN_SPLIT = /(?<!\\)[\s'"`;|&()<>=]+/;
     GLOB_SEGMENT = /[*?]|\[[^\]]*\]/;
     COMMAND_WRAPPERS = {
       sudo: "ugpCDhrtTUR",
@@ -319851,12 +320032,94 @@ var init_call_paths = __esm({
     NAMES_ONLY = /* @__PURE__ */ new Set(["ls", "echo", "printf"]);
     SHELL_TOOLS2 = /* @__PURE__ */ new Set(["Bash", "bash", "shell", "exec_command", "run_command"]);
     JUDGED_MAX = 5e4;
+    SESSION_STORES = [
+      // Claude Code: transcripts/discover.ts defaultClaudeRoots, superbotClaudeRoots; its todos (one file a session).
+      { at: ".claude/projects" },
+      { at: ".config/claude/projects" },
+      { at: "Library/Application Support/Cosmos/claude-config/projects" },
+      { at: ".superbot/engines/claude-sdk/config/projects" },
+      { at: ".claude/todos" },
+      // Codex and Open Interpreter: transcripts/discover.ts defaultCodexHomes, CODEX_ROLLOUT_SUBDIRS.
+      { at: ".codex/sessions" },
+      { at: ".codex/archived_sessions" },
+      { at: ".openinterpreter/sessions" },
+      { at: ".openinterpreter/archived_sessions" },
+      // Gemini CLI and Qwen Code: cli/harness-gemini-cli.ts defaultGeminiStores, qwenBases (tmp/, projects/).
+      { at: ".gemini/tmp" },
+      { at: ".cache/.gemini/tmp" },
+      { at: ".qwen/tmp" },
+      { at: ".qwen/projects" },
+      // Antigravity: cli/harness-antigravity.ts ANTIGRAVITY_ROOT_NAMES, each root's brain/ and conversations/.
+      ...["antigravity-cli", "antigravity", "antigravity-ide", "jetski"].flatMap((r) => [
+        { at: `.gemini/${r}/brain` },
+        { at: `.gemini/${r}/conversations` },
+        { at: `.gemini/${r}/conversation_summaries.db`, file: true }
+      ]),
+      // CodeBuddy and WorkBuddy: cli/harness-codebuddy.ts codebuddyHomes, PROJECTS_DIR.
+      { at: ".codebuddy/projects" },
+      { at: ".workbuddy/projects" },
+      { at: ".workbuddy-ai/projects" },
+      // DeepSeek Harness: cli/harness-dsh.ts dshHome, its sessions/.
+      { at: ".dsh/sessions" },
+      // Qoder: cli/harness-qoder.ts defaultQoderRoots.
+      { at: ".qoder/projects" },
+      { at: ".qoder-cn/projects" },
+      { at: ".qoderwork/projects" },
+      { at: "Library/Application Support/Qoder/SharedClientCache/cli/projects" },
+      { at: ".config/Qoder/SharedClientCache/cli/projects" },
+      // Cursor CLI: cli/harness-cursor-transcripts.ts (chats/, acp-sessions/, projects/).
+      { at: ".cursor/chats" },
+      { at: ".cursor/acp-sessions" },
+      { at: ".cursor/projects" },
+      { at: ".config/cursor/chats" },
+      { at: ".config/cursor/acp-sessions" },
+      // GitHub Copilot CLI: cli/harness-copilot-cli.ts copilotHomes.
+      { at: ".copilot/session-state" },
+      { at: ".copilot/history-session-state" },
+      // Factory Droid: cli/harness-factory-droid.ts STORE_DIRS.
+      { at: ".factory/sessions" },
+      { at: ".factory/projects" },
+      // pi and its forks: cli/harness-pi.ts (<agentDir>/sessions), cli/harness-omp.ts.
+      ...[".pi/agent", ".omp/agent", ".gjc/agent", ".senpi/agent", ".omo/agent", ".omo", ".prime/agent", ".stepcode/agent", ".step-harness/agent", ".config/kimchi/harness"].map((d) => ({ at: `${d}/sessions` })),
+      // Kiro, Junie, Kimi Code, Grok Build, Mistral Vibe, OpenHands, Continue, Cline, Cue, Superbot, Jan, Amazon Q.
+      { at: ".kiro/sessions" },
+      { at: ".junie/sessions" },
+      { at: ".kimi-code/sessions" },
+      { at: ".grok/sessions" },
+      { at: ".vibe/logs/session" },
+      { at: ".openhands/conversations" },
+      { at: ".continue/sessions" },
+      { at: ".cline/data/sessions" },
+      { at: ".cline/data/tasks" },
+      { at: ".cue/agents" },
+      { at: ".superbot/sessions" },
+      { at: ".superbot-dev-channel/sessions" },
+      { at: ".jan/projects" },
+      { at: ".aws/amazonq/history" },
+      // Hermes, T3 Code, ZCode: one database each.
+      { at: ".hermes/state.db", file: true },
+      { at: ".hermes/profiles" },
+      { at: ".t3/userdata/statev2.sqlite", file: true },
+      { at: ".zcode/cli/db/db.sqlite", file: true },
+      // XDG data stores: Amp, Goose, Muse Code, OpenCode.
+      { at: ".local/share/amp/threads" },
+      { at: ".local/share/amp/threads-development" },
+      { at: ".local/share/goose/sessions" },
+      { at: ".local/share/muse/sessions" },
+      { at: ".local/share/opencode/storage" }
+    ];
+    SHARED_FOLDERS = /* @__PURE__ */ new Set([".config", ".local", "share", ".cache", ".var", "Library", "Application Support"]);
+    STORE_KEY_PREFIX = 180;
+    STORE_SESSION_FILES = 64;
+    STORE_SESSION_HEAD = 256 * 1024;
+    LIBRARY_SYNCED = /* @__PURE__ */ new Set(["CloudStorage", "Mobile Documents"]);
+    GOPATH_SETUP = /* @__PURE__ */ new Set(["bin", "pkg"]);
     CLAUDE_CALL_BLOCKS = /* @__PURE__ */ new Set(["tool_use", "server_tool_use", "mcp_tool_use"]);
   }
 });
 
 // cli/context-files.ts
-import { lstatSync as lstatSync18, readdirSync as readdirSync23, readFileSync as readFileSync36, realpathSync as realpathSync12, statSync as statSync25 } from "node:fs";
+import { lstatSync as lstatSync18, readdirSync as readdirSync24, readFileSync as readFileSync37, realpathSync as realpathSync12, statSync as statSync25 } from "node:fs";
 import path26 from "node:path";
 function pathSegments(p) {
   return p.split(/[\\/]+/).filter((s2) => s2 !== "");
@@ -319932,7 +320195,7 @@ function expand3(base2, rel) {
   const re = new RegExp(`^${last.split("*").map((s2) => s2.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`);
   let names5;
   try {
-    names5 = readdirSync23(dir).sort();
+    names5 = readdirSync24(dir).sort();
   } catch {
     return [];
   }
@@ -319943,7 +320206,7 @@ function walk2(dir, mode, warnings) {
   const visit2 = (d, depth) => {
     let names5;
     try {
-      names5 = readdirSync23(d).sort();
+      names5 = readdirSync24(d).sort();
     } catch {
       return;
     }
@@ -319987,7 +320250,7 @@ function nestedFiles(repo) {
   const visit2 = (d, depth) => {
     let names5;
     try {
-      names5 = readdirSync23(d).sort();
+      names5 = readdirSync24(d).sort();
     } catch {
       return;
     }
@@ -320088,7 +320351,7 @@ function collectContextFiles(opts) {
     if (c.bytes) bytes = c.bytes;
     else {
       try {
-        bytes = readFileSync36(c.file);
+        bytes = readFileSync37(c.file);
       } catch (err) {
         warnings.push(`${c.file}: not readable (${err.message}), left out`);
         continue;
@@ -320354,8 +320617,8 @@ var init_context_files = __esm({
 });
 
 // cli/harness-amazon-q.ts
-import { createHash as createHash67 } from "node:crypto";
-import { readdirSync as readdirSync24, readFileSync as readFileSync37, rmSync as rmSync16, statSync as statSync26 } from "node:fs";
+import { createHash as createHash68 } from "node:crypto";
+import { readdirSync as readdirSync25, readFileSync as readFileSync38, rmSync as rmSync16, statSync as statSync26 } from "node:fs";
 import path27 from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
 function amazonQDataLocalDir(home, env, platform) {
@@ -320388,7 +320651,7 @@ function isFile4(p) {
 function ideFilesIn(dir) {
   let names5;
   try {
-    names5 = readdirSync24(dir);
+    names5 = readdirSync25(dir);
   } catch {
     return [];
   }
@@ -320579,13 +320842,13 @@ function extractAmazonQStore(file3, resolver, out, held4, opts = {}) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync37(out), rows, keys: [.../* @__PURE__ */ new Set([...matched.flatMap((m) => m.keys), ...takenAbove])].sort(), above: aboveRows, chosen: [...chosen].sort() };
+    return { bytes: readFileSync38(out), rows, keys: [.../* @__PURE__ */ new Set([...matched.flatMap((m) => m.keys), ...takenAbove])].sort(), above: aboveRows, chosen: [...chosen].sort() };
   } finally {
     src.close();
   }
 }
 function md5(s2) {
-  return createHash67("md5").update(s2).digest("hex");
+  return createHash68("md5").update(s2).digest("hex");
 }
 function ideWorkspaceIds(roots, platform) {
   const out = /* @__PURE__ */ new Set();
@@ -320680,7 +320943,7 @@ var init_harness_amazon_q = __esm({
           let bytes;
           let match;
           try {
-            bytes = readFileSync37(file3);
+            bytes = readFileSync38(file3);
             match = ideFileMatch(file3, bytes, ids, ctx.resolver);
           } catch (err) {
             warnings.push(`Amazon Q chat history ${file3}: ${err.message}`);
@@ -320696,7 +320959,7 @@ var init_harness_amazon_q = __esm({
 });
 
 // cli/harness-cline.ts
-import { closeSync as closeSync9, openSync as openSync9, readdirSync as readdirSync25, readFileSync as readFileSync38, readSync as readSync7, realpathSync as realpathSync13, statSync as statSync27 } from "node:fs";
+import { closeSync as closeSync10, openSync as openSync10, readdirSync as readdirSync26, readFileSync as readFileSync39, readSync as readSync8, realpathSync as realpathSync13, statSync as statSync27 } from "node:fs";
 import path28 from "node:path";
 function isDir7(p) {
   try {
@@ -320714,7 +320977,7 @@ function isFile5(p) {
 }
 function listDir3(dir) {
   try {
-    return readdirSync25(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync26(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -320731,7 +320994,7 @@ function asRecord4(v) {
 }
 function readJson3(file3) {
   try {
-    return JSON.parse(readFileSync38(file3, "utf8"));
+    return JSON.parse(readFileSync39(file3, "utf8"));
   } catch {
     return void 0;
   }
@@ -320795,7 +321058,7 @@ function stripJsonc(text10) {
 function settingsOf(userDir) {
   let text10;
   try {
-    text10 = readFileSync38(path28.join(userDir, "settings.json"), "utf8");
+    text10 = readFileSync39(path28.join(userDir, "settings.json"), "utf8");
   } catch {
     return null;
   }
@@ -320979,7 +321242,7 @@ function envDetailsCwd(text10) {
 function readHead2(file3, n8) {
   let fd;
   try {
-    fd = openSync9(file3, "r");
+    fd = openSync10(file3, "r");
   } catch {
     return null;
   }
@@ -320989,7 +321252,7 @@ function readHead2(file3, n8) {
     const buf = Buffer.alloc(len);
     let off = 0;
     while (off < len) {
-      const r = readSync7(fd, buf, off, len - off, off);
+      const r = readSync8(fd, buf, off, len - off, off);
       if (r === 0) break;
       off += r;
     }
@@ -320997,7 +321260,7 @@ function readHead2(file3, n8) {
   } catch {
     return null;
   } finally {
-    closeSync9(fd);
+    closeSync10(fd);
   }
 }
 function fileEnvCwd(file3) {
@@ -321006,7 +321269,7 @@ function fileEnvCwd(file3) {
   const hit = envDetailsCwd(head2.text);
   if (hit || head2.whole) return hit;
   try {
-    return envDetailsCwd(readFileSync38(file3, "utf8"));
+    return envDetailsCwd(readFileSync39(file3, "utf8"));
   } catch {
     return null;
   }
@@ -321103,7 +321366,7 @@ function collectSdkSessions(roots, resolver, home = null) {
         const file3 = path28.join(dir, f.name);
         let bytes;
         try {
-          bytes = readFileSync38(file3);
+          bytes = readFileSync39(file3);
         } catch {
           continue;
         }
@@ -321149,7 +321412,7 @@ function collectTaskDirs(roots, resolver, skipIds = /* @__PURE__ */ new Set(), h
       }
       let bytes;
       try {
-        bytes = readFileSync38(archive);
+        bytes = readFileSync39(archive);
       } catch {
         noArchive++;
         continue;
@@ -321306,8 +321569,8 @@ var init_harness_cline = __esm({
 });
 
 // cli/harness-codebuddy.ts
-import { createHash as createHash68 } from "node:crypto";
-import { closeSync as closeSync10, constants as fsConstants3, existsSync as existsSync20, fstatSync, lstatSync as lstatSync19, openSync as openSync10, readdirSync as readdirSync26, readFileSync as readFileSync39, readSync as readSync8, realpathSync as realpathSync14, statSync as statSync28 } from "node:fs";
+import { createHash as createHash69 } from "node:crypto";
+import { closeSync as closeSync11, constants as fsConstants3, existsSync as existsSync20, fstatSync, lstatSync as lstatSync19, openSync as openSync11, readdirSync as readdirSync27, readFileSync as readFileSync40, readSync as readSync9, realpathSync as realpathSync14, statSync as statSync28 } from "node:fs";
 import path29 from "node:path";
 function isDir8(p) {
   try {
@@ -321325,7 +321588,7 @@ function realOrSelf8(p) {
 }
 function listDir4(dir) {
   try {
-    return readdirSync26(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync27(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -321377,7 +321640,7 @@ function projectNameMatches(name2, rootBases, caseless) {
 function firstRecordedCwd(file3) {
   let fd;
   try {
-    fd = openSync10(file3, "r");
+    fd = openSync11(file3, "r");
   } catch {
     return null;
   }
@@ -321386,7 +321649,7 @@ function firstRecordedCwd(file3) {
     let pending = Buffer.alloc(0);
     let read = 0;
     for (; ; ) {
-      const n8 = readSync8(fd, buf, 0, HEAD_CHUNK2, read);
+      const n8 = readSync9(fd, buf, 0, HEAD_CHUNK2, read);
       const eof = n8 === 0;
       read += n8;
       let data = eof ? pending : Buffer.concat([pending, buf.subarray(0, n8)]);
@@ -321402,7 +321665,7 @@ function firstRecordedCwd(file3) {
       if (eof || read >= HEAD_LIMIT) return null;
     }
   } finally {
-    closeSync10(fd);
+    closeSync11(fd);
   }
 }
 function cwdOfLine(lineBuf) {
@@ -321424,7 +321687,7 @@ function decode3(bytes) {
 }
 function readText2(file3) {
   try {
-    return decode3(readFileSync39(file3));
+    return decode3(readFileSync40(file3));
   } catch {
     return null;
   }
@@ -321895,7 +322158,7 @@ function readCodeBuddyBlob(sessionFile, blobId, mime, max2) {
   }
   let fd;
   try {
-    fd = openSync10(file3, fsConstants3.O_RDONLY | (fsConstants3.O_NOFOLLOW ?? 0));
+    fd = openSync11(file3, fsConstants3.O_RDONLY | (fsConstants3.O_NOFOLLOW ?? 0));
   } catch {
     return null;
   }
@@ -321905,15 +322168,15 @@ function readCodeBuddyBlob(sessionFile, blobId, mime, max2) {
     const bytes = Buffer.alloc(st.size);
     let got = 0;
     while (got < bytes.length) {
-      const n8 = readSync8(fd, bytes, got, bytes.length - got, got);
+      const n8 = readSync9(fd, bytes, got, bytes.length - got, got);
       if (n8 === 0) return null;
       got += n8;
     }
-    return createHash68("sha256").update(bytes).digest("hex") === blobId ? bytes : null;
+    return createHash69("sha256").update(bytes).digest("hex") === blobId ? bytes : null;
   } catch {
     return null;
   } finally {
-    closeSync10(fd);
+    closeSync11(fd);
   }
 }
 function parsedLine(text10) {
@@ -321976,7 +322239,7 @@ var init_harness_codebuddy = __esm({
 });
 
 // cli/harness-crush.ts
-import { readFileSync as readFileSync40, rmSync as rmSync17, statSync as statSync29 } from "node:fs";
+import { readFileSync as readFileSync41, rmSync as rmSync17, statSync as statSync29 } from "node:fs";
 import path30 from "node:path";
 function crushRegistryDir(home, env, platform) {
   if (env.CRUSH_GLOBAL_DATA) return env.CRUSH_GLOBAL_DATA;
@@ -321987,7 +322250,7 @@ function crushRegistryDir(home, env, platform) {
 function readCrushRegistry(file3) {
   let text10;
   try {
-    text10 = readFileSync40(file3, "utf8");
+    text10 = readFileSync41(file3, "utf8");
   } catch (e6) {
     if (e6.code === "ENOENT") return [];
     throw e6;
@@ -322142,7 +322405,7 @@ function extractCrushStore(file3, resolver, out, whole2, held4, opts = {}) {
     } finally {
       dst.close();
     }
-    return { extract: { bytes: readFileSync40(out), sessionIds: ids, aboveIds, chosen }, unplaced };
+    return { extract: { bytes: readFileSync41(out), sessionIds: ids, aboveIds, chosen }, unplaced };
   } finally {
     src.close();
   }
@@ -322303,7 +322566,7 @@ var init_harness_crush = __esm({
 });
 
 // cli/harness-devin.ts
-import { readdirSync as readdirSync27, readFileSync as readFileSync41, realpathSync as realpathSync15, rmSync as rmSync18, statSync as statSync30 } from "node:fs";
+import { readdirSync as readdirSync28, readFileSync as readFileSync42, realpathSync as realpathSync15, rmSync as rmSync18, statSync as statSync30 } from "node:fs";
 import path31 from "node:path";
 function devinStoreDirs(home, env, platform) {
   const p = platform === "win32" ? path31.win32 : path31.posix;
@@ -322341,7 +322604,7 @@ function isFile7(p) {
 function storesIn2(dir) {
   let names5;
   try {
-    names5 = readdirSync27(dir);
+    names5 = readdirSync28(dir);
   } catch {
     return [];
   }
@@ -322520,7 +322783,7 @@ function extractDevinStore(file3, resolver, out, held4, opts = {}) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync41(out), sessionIds: ids, aboveIds, chosen };
+    return { bytes: readFileSync42(out), sessionIds: ids, aboveIds, chosen };
   } finally {
     src.close();
   }
@@ -322611,7 +322874,7 @@ var init_harness_devin = __esm({
 });
 
 // cli/harness-antigravity.ts
-import { closeSync as closeSync11, openSync as openSync11, readdirSync as readdirSync28, readFileSync as readFileSync42, readSync as readSync9, realpathSync as realpathSync16, statSync as statSync31 } from "node:fs";
+import { closeSync as closeSync12, openSync as openSync12, readdirSync as readdirSync29, readFileSync as readFileSync43, readSync as readSync10, realpathSync as realpathSync16, statSync as statSync31 } from "node:fs";
 import path32 from "node:path";
 function stat11(p) {
   try {
@@ -322629,14 +322892,14 @@ function realOrSelf9(p) {
 }
 function listDir5(dir) {
   try {
-    return readdirSync28(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync29(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
 }
 function readText3(file3) {
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync42(file3));
+    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync43(file3));
   } catch {
     return null;
   }
@@ -323442,12 +323705,12 @@ function readHead3(file3, max2) {
     const size = statSync31(file3).size;
     const take = Math.min(size, max2);
     bytes = Buffer.alloc(take);
-    const fd = openSync11(file3, "r");
+    const fd = openSync12(file3, "r");
     try {
-      const read = readSync9(fd, bytes, 0, take, 0);
+      const read = readSync10(fd, bytes, 0, take, 0);
       bytes = bytes.subarray(0, read);
     } finally {
-      closeSync11(fd);
+      closeSync12(fd);
     }
   } catch {
     return null;
@@ -323558,7 +323821,7 @@ var init_harness_antigravity = __esm({
 });
 
 // cli/harness-dsh.ts
-import { closeSync as closeSync12, openSync as openSync12, readFileSync as readFileSync43, readSync as readSync10, statSync as statSync32 } from "node:fs";
+import { closeSync as closeSync13, openSync as openSync13, readFileSync as readFileSync44, readSync as readSync11, statSync as statSync32 } from "node:fs";
 import path33 from "node:path";
 import zlib9 from "node:zlib";
 function dshHome(home, env) {
@@ -323691,13 +323954,13 @@ function dshHeaderOf(file3, compressed) {
   if (!compressed) return sessionHeaderOf(leadingLines(file3, 1));
   let fd;
   try {
-    fd = openSync12(file3, "r");
+    fd = openSync13(file3, "r");
   } catch {
     return null;
   }
   try {
     const buf = Buffer.alloc(HEADER_SCAN_BYTES);
-    const n8 = readSync10(fd, buf, 0, buf.length, 0);
+    const n8 = readSync11(fd, buf, 0, buf.length, 0);
     const head2 = buf.subarray(0, n8);
     const scan3 = scanZstdFrames(head2, 1);
     if (scan3.error !== void 0 || scan3.frames.length === 0) return null;
@@ -323706,7 +323969,7 @@ function dshHeaderOf(file3, compressed) {
   } catch {
     return null;
   } finally {
-    closeSync12(fd);
+    closeSync13(fd);
   }
 }
 function generationOf(dir) {
@@ -323814,7 +324077,7 @@ function dshSessionBeside(sessionDir, id4) {
 function generationBytes(c, maxOutput = MAX_TRANSCRIPT_UPLOAD_BYTES) {
   let raw2;
   try {
-    raw2 = readFileSync43(c.file);
+    raw2 = readFileSync44(c.file);
   } catch {
     return "could not be read";
   }
@@ -323921,7 +324184,7 @@ function collectDsh(ctx) {
     const text10 = (file3) => {
       let raw2;
       try {
-        raw2 = readFileSync43(file3);
+        raw2 = readFileSync44(file3);
       } catch {
         return null;
       }
@@ -324170,8 +324433,8 @@ var init_harness_dsh = __esm({
 });
 
 // cli/harness-gemini-cli.ts
-import { createHash as createHash69 } from "node:crypto";
-import { closeSync as closeSync13, openSync as openSync13, readdirSync as readdirSync29, readFileSync as readFileSync44, readSync as readSync11, realpathSync as realpathSync17, statSync as statSync33 } from "node:fs";
+import { createHash as createHash70 } from "node:crypto";
+import { closeSync as closeSync14, openSync as openSync14, readdirSync as readdirSync30, readFileSync as readFileSync45, readSync as readSync12, realpathSync as realpathSync17, statSync as statSync33 } from "node:fs";
 import path34 from "node:path";
 function isDir12(p) {
   try {
@@ -324189,7 +324452,7 @@ function realOrSelf10(p) {
 }
 function listDir6(dir) {
   try {
-    return readdirSync29(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync30(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -324199,7 +324462,7 @@ function asRecord5(v) {
 }
 function readJson5(file3) {
   try {
-    return JSON.parse(readFileSync44(file3, "utf8"));
+    return JSON.parse(readFileSync45(file3, "utf8"));
   } catch {
     return void 0;
   }
@@ -324283,7 +324546,7 @@ function projectFiles(dir) {
   return { isProject: entries5.some((e6) => e6.dir && e6.name === "chats") || logs !== null || checkpoints.length > 0, logs, checkpoints };
 }
 function sha256Hex14(s2) {
-  return createHash69("sha256").update(s2).digest("hex");
+  return createHash70("sha256").update(s2).digest("hex");
 }
 function pathVariants(p, platform, real3 = true) {
   const mod3 = platform === "win32" ? path34.win32 : path34.posix;
@@ -324308,7 +324571,7 @@ function readMarker(dir) {
   const file3 = path34.join(dir, MARKER);
   try {
     if (statSync33(file3).size > MAX_MARKER_BYTES) return null;
-    const owner = readFileSync44(file3, "utf8").trim();
+    const owner = readFileSync45(file3, "utf8").trim();
     return owner === "" ? null : owner;
   } catch {
     return null;
@@ -324381,7 +324644,7 @@ function countLines(text10) {
 function firstJsonlRecord(file3) {
   let fd;
   try {
-    fd = openSync13(file3, "r");
+    fd = openSync14(file3, "r");
   } catch {
     return null;
   }
@@ -324401,7 +324664,7 @@ function firstJsonlRecord(file3) {
   try {
     let pos = 0;
     for (; ; ) {
-      const n8 = readSync11(fd, buf, 0, buf.length, pos);
+      const n8 = readSync12(fd, buf, 0, buf.length, pos);
       if (n8 === 0) {
         const last = parse15(Buffer.concat(pending));
         return last ?? (sawLine ? null : "empty");
@@ -324419,7 +324682,7 @@ function firstJsonlRecord(file3) {
   } catch {
     return null;
   } finally {
-    closeSync13(fd);
+    closeSync14(fd);
   }
 }
 function qwenRecordIdentity(rec2) {
@@ -324504,7 +324767,7 @@ function collectQwenProjects(search, ctx, seenFiles) {
       let bytes;
       let text10;
       try {
-        bytes = readFileSync44(c.file);
+        bytes = readFileSync45(c.file);
         text10 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       } catch {
         unreadable2++;
@@ -324596,7 +324859,7 @@ function collectGeminiCli(ctx) {
       seenFiles.add(real3);
       let bytes;
       try {
-        bytes = readFileSync44(c.file);
+        bytes = readFileSync45(c.file);
       } catch {
         continue;
       }
@@ -324702,7 +324965,7 @@ function collectGeminiCli(ctx) {
 }
 function readJsonFile3(file3) {
   try {
-    const bytes = readFileSync44(file3);
+    const bytes = readFileSync45(file3);
     return { bytes, doc: JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) };
   } catch {
     return null;
@@ -324807,7 +325070,7 @@ function contextOf5(collected3) {
         if (prior !== void 0 && prior.depth <= depth) break;
         const log2 = qwenSessionLog(project, parent);
         if (log2 === null || statSync33(log2).size > CONTEXT_SESSION_BYTES_CEILING) break;
-        const bytes = readFileSync44(log2);
+        const bytes = readFileSync45(log2);
         if (bytes.length > CONTEXT_SESSION_BYTES_CEILING) break;
         const text10 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
         const above = qwenParentSession(text10);
@@ -324902,7 +325165,7 @@ var init_harness_gemini_cli = __esm({
 });
 
 // cli/harness-goose.ts
-import { closeSync as closeSync14, openSync as openSync14, readdirSync as readdirSync30, readFileSync as readFileSync45, readSync as readSync12, rmSync as rmSync19, statSync as statSync34 } from "node:fs";
+import { closeSync as closeSync15, openSync as openSync15, readdirSync as readdirSync31, readFileSync as readFileSync46, readSync as readSync13, rmSync as rmSync19, statSync as statSync34 } from "node:fs";
 import path35 from "node:path";
 function pathFor(platform) {
   return platform === "win32" ? path35.win32 : path35.posix;
@@ -324931,7 +325194,7 @@ function isFile9(p) {
 }
 function listNames(dir) {
   try {
-    return readdirSync30(dir).sort();
+    return readdirSync31(dir).sort();
   } catch {
     return [];
   }
@@ -325163,7 +325426,7 @@ function extractGooseStore(file3, resolver, out, opts = {}) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync45(out), sessionIds: ids, allIds, aboveIds, chosen };
+    return { bytes: readFileSync46(out), sessionIds: ids, allIds, aboveIds, chosen };
   } finally {
     src.close();
   }
@@ -325171,7 +325434,7 @@ function extractGooseStore(file3, resolver, out, opts = {}) {
 function firstLine12(file3) {
   let fd;
   try {
-    fd = openSync14(file3, "r");
+    fd = openSync15(file3, "r");
   } catch {
     return null;
   }
@@ -325180,7 +325443,7 @@ function firstLine12(file3) {
     let total = 0;
     const buf = Buffer.alloc(64 * 1024);
     while (total < HEADER_LIMIT) {
-      const n8 = readSync12(fd, buf, 0, buf.length, total);
+      const n8 = readSync13(fd, buf, 0, buf.length, total);
       if (n8 <= 0) break;
       const piece = buf.subarray(0, n8);
       const nl = piece.indexOf(10);
@@ -325195,7 +325458,7 @@ function firstLine12(file3) {
   } catch {
     return null;
   } finally {
-    closeSync14(fd);
+    closeSync15(fd);
   }
 }
 function legacyWorkingDir(file3) {
@@ -325215,7 +325478,7 @@ function legacyWorkingDir(file3) {
 function* legacyToolArguments(file3) {
   let text10;
   try {
-    text10 = readFileSync45(file3, "utf8");
+    text10 = readFileSync46(file3, "utf8");
   } catch {
     return;
   }
@@ -325344,7 +325607,7 @@ var init_harness_goose = __esm({
           }
           let bytes;
           try {
-            bytes = readFileSync45(file3);
+            bytes = readFileSync46(file3);
           } catch (err) {
             warnings.push(`Goose session ${file3}: ${err.message}`);
             return;
@@ -325380,7 +325643,7 @@ var init_harness_goose = __esm({
 });
 
 // cli/harness-hermes.ts
-import { existsSync as existsSync21, mkdtempSync as mkdtempSync11, readdirSync as readdirSync31, readFileSync as readFileSync46, realpathSync as realpathSync18, rmSync as rmSync20, statSync as statSync35, writeFileSync as writeFileSync16 } from "node:fs";
+import { existsSync as existsSync21, mkdtempSync as mkdtempSync11, readdirSync as readdirSync32, readFileSync as readFileSync47, realpathSync as realpathSync18, rmSync as rmSync20, statSync as statSync35, writeFileSync as writeFileSync16 } from "node:fs";
 import os10 from "node:os";
 import path36 from "node:path";
 function isDir14(p) {
@@ -325443,7 +325706,7 @@ function profileStores(root, p) {
   const dir = p.join(root, "profiles");
   let names5;
   try {
-    names5 = readdirSync31(dir).sort();
+    names5 = readdirSync32(dir).sort();
   } catch {
     return [];
   }
@@ -325946,7 +326209,7 @@ function writeSessions(src, tableSql, names5, selection, own2, ancestorSet, out,
   }
   const kept = ancestors.reduce((n8, a) => n8 + cuts.get(a).rows.length, 0);
   const of = ancestors.reduce((n8, a) => n8 + cuts.get(a).of, 0);
-  return { bytes: readFileSync46(out), sessionIds: ids, ancestorIds: ancestors, wholeIds, leftOutIds: leftOut, beforeOpening, opensAt: opts.opening?.at ?? null, ancestorMessages: { kept, of }, aboveIds: (selection.above ?? []).filter((id4) => ids.includes(id4)) };
+  return { bytes: readFileSync47(out), sessionIds: ids, ancestorIds: ancestors, wholeIds, leftOutIds: leftOut, beforeOpening, opensAt: opts.opening?.at ?? null, ancestorMessages: { kept, of }, aboveIds: (selection.above ?? []).filter((id4) => ids.includes(id4)) };
 }
 function hermesAboveNote(store, x) {
   const n8 = x.aboveIds.length;
@@ -326177,7 +326440,7 @@ var init_harness_hermes = __esm({
 });
 
 // cli/harness-mistral-vibe.ts
-import { readdirSync as readdirSync32, readFileSync as readFileSync47, realpathSync as realpathSync19, statSync as statSync36 } from "node:fs";
+import { readdirSync as readdirSync33, readFileSync as readFileSync48, realpathSync as realpathSync19, statSync as statSync36 } from "node:fs";
 import path37 from "node:path";
 function isDir15(p) {
   try {
@@ -326202,7 +326465,7 @@ function realOrSelf11(p) {
 }
 function listDirs(dir) {
   try {
-    return readdirSync32(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+    return readdirSync33(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
   } catch {
     return [];
   }
@@ -326216,7 +326479,7 @@ function decode4(bytes) {
 }
 function readText4(file3) {
   try {
-    return decode4(readFileSync47(file3));
+    return decode4(readFileSync48(file3));
   } catch {
     return null;
   }
@@ -326675,8 +326938,8 @@ var init_harness_mistral_vibe = __esm({
 });
 
 // cli/harness-muse-code.ts
-import { createHash as createHash70 } from "node:crypto";
-import { readdirSync as readdirSync33, readFileSync as readFileSync48, realpathSync as realpathSync20, statSync as statSync37 } from "node:fs";
+import { createHash as createHash71 } from "node:crypto";
+import { readdirSync as readdirSync34, readFileSync as readFileSync49, realpathSync as realpathSync20, statSync as statSync37 } from "node:fs";
 import path38 from "node:path";
 function asRecord7(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -326704,7 +326967,7 @@ function realOrSelf12(p) {
 }
 function listDirs2(dir) {
   try {
-    return readdirSync33(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    return readdirSync34(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
@@ -326940,7 +327203,7 @@ function decode5(bytes) {
 }
 function readBytes2(file3) {
   try {
-    return readFileSync48(file3);
+    return readFileSync49(file3);
   } catch {
     return null;
   }
@@ -326970,7 +327233,7 @@ function collectMuseCode(ctx) {
   };
   const take = (file3, bytes, filtered, hint, by = "repo-match") => {
     const out = filtered.droppedLines === 0 ? bytes : filtered.bytes;
-    const digest = createHash70("sha256").update(out).digest("hex");
+    const digest = createHash71("sha256").update(out).digest("hex");
     if (seenDigest.has(digest)) return;
     seenDigest.add(digest);
     files.push({
@@ -327074,7 +327337,7 @@ var init_harness_muse_code = __esm({
 });
 
 // cli/harness-openclaw.ts
-import { closeSync as closeSync15, mkdirSync as mkdirSync12, openSync as openSync15, readdirSync as readdirSync34, readFileSync as readFileSync49, readSync as readSync13, rmSync as rmSync21, statSync as statSync38 } from "node:fs";
+import { closeSync as closeSync16, mkdirSync as mkdirSync12, openSync as openSync16, readdirSync as readdirSync35, readFileSync as readFileSync50, readSync as readSync14, rmSync as rmSync21, statSync as statSync38 } from "node:fs";
 import path39 from "node:path";
 function isDir17(p) {
   try {
@@ -327095,7 +327358,7 @@ function isFile13(p) {
 }
 function list(dir) {
   try {
-    return readdirSync34(dir).sort();
+    return readdirSync35(dir).sort();
   } catch {
     return [];
   }
@@ -327275,7 +327538,7 @@ function extractOpenclawStore(file3, resolver, out, sessionsDir, opts = {}) {
     const readColdFile = (name2) => {
       if (!sessionsDir) return null;
       const p = path39.join(sessionsDir, "cold", name2);
-      return isFile13(p) ? readFileSync49(p) : null;
+      return isFile13(p) ? readFileSync50(p) : null;
     };
     const coldEvents = (sessionId) => {
       const cold = coldTranscriptEvents(src, tables2, sessionId, readColdFile);
@@ -327458,7 +327721,7 @@ function extractOpenclawStore(file3, resolver, out, sessionsDir, opts = {}) {
       if (c.spawner === null || c.key === null) return { session_id: c.session_id, parent_session_id: null, agent_id: null };
       return { session_id: c.session_id, parent_session_id: parentOf2(c, readerBound(c)), agent_id: c.key };
     });
-    return { bytes: readFileSync49(out), sessions, aboveIds, chosen };
+    return { bytes: readFileSync50(out), sessions, aboveIds, chosen };
   } finally {
     src.close();
   }
@@ -327479,7 +327742,7 @@ function readSessionsIndex(file3) {
   const index2 = { bySession: /* @__PURE__ */ new Map(), byKey: /* @__PURE__ */ new Map() };
   let doc;
   try {
-    doc = asRecord(JSON.parse(readFileSync49(file3, "utf8")));
+    doc = asRecord(JSON.parse(readFileSync50(file3, "utf8")));
   } catch {
     return index2;
   }
@@ -327493,17 +327756,17 @@ function readSessionsIndex(file3) {
   return index2;
 }
 function readHead4(file3) {
-  const fd = openSync15(file3, "r");
+  const fd = openSync16(file3, "r");
   try {
     const buf = Buffer.alloc(HEAD_BYTES3);
-    const n8 = readSync13(fd, buf, 0, HEAD_BYTES3, 0);
+    const n8 = readSync14(fd, buf, 0, HEAD_BYTES3, 0);
     return buf.subarray(0, n8).toString("utf8");
   } finally {
-    closeSync15(fd);
+    closeSync16(fd);
   }
 }
 function transcriptBytes(c) {
-  const raw2 = readFileSync49(c.file);
+  const raw2 = readFileSync50(c.file);
   return c.compressed ? unzstd(raw2) : raw2;
 }
 function hintOf(s2) {
@@ -327604,7 +327867,7 @@ var init_harness_openclaw = __esm({
             let header4 = null;
             let headerId = null;
             try {
-              const head2 = kind.compressed ? unzstd(readFileSync49(file3)).toString("utf8") : readHead4(file3);
+              const head2 = kind.compressed ? unzstd(readFileSync50(file3)).toString("utf8") : readHead4(file3);
               const line5 = head2.split("\n", 1)[0] ?? null;
               header4 = headerCwd(line5);
               headerId = headerIdOf(line5);
@@ -327685,7 +327948,7 @@ var init_harness_openclaw = __esm({
 });
 
 // cli/harness-t3code.ts
-import { mkdirSync as mkdirSync13, readFileSync as readFileSync50, rmSync as rmSync22, statSync as statSync39 } from "node:fs";
+import { mkdirSync as mkdirSync13, readFileSync as readFileSync51, rmSync as rmSync22, statSync as statSync39 } from "node:fs";
 import path40 from "node:path";
 function isDir18(p) {
   try {
@@ -327873,7 +328136,7 @@ function extractT3codeStore(file3, resolver, out, held4) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync50(out), threads: kept.map((t) => ({ id: t.id, parent_id: t.parentId, subagent: t.subagent })) };
+    return { bytes: readFileSync51(out), threads: kept.map((t) => ({ id: t.id, parent_id: t.parentId, subagent: t.subagent })) };
   } finally {
     src.close();
   }
@@ -327960,7 +328223,7 @@ var init_harness_t3code = __esm({
 });
 
 // cli/harness-zcode.ts
-import { readFileSync as readFileSync51, rmSync as rmSync23, statSync as statSync40 } from "node:fs";
+import { readFileSync as readFileSync52, rmSync as rmSync23, statSync as statSync40 } from "node:fs";
 import path41 from "node:path";
 function isFile15(p) {
   try {
@@ -328139,7 +328402,7 @@ function extractZcodeStore(file3, resolver, out, opts = {}) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync51(out), sessionIds: ids, total: rows.length, deleted, aboveIds, chosen };
+    return { bytes: readFileSync52(out), sessionIds: ids, total: rows.length, deleted, aboveIds, chosen };
   } finally {
     src.close();
   }
@@ -328239,7 +328502,7 @@ var init_harness_zcode = __esm({
 });
 
 // cli/harness-zed.ts
-import { readFileSync as readFileSync52, rmSync as rmSync24, mkdirSync as mkdirSync14, statSync as statSync41 } from "node:fs";
+import { readFileSync as readFileSync53, rmSync as rmSync24, mkdirSync as mkdirSync14, statSync as statSync41 } from "node:fs";
 import path42 from "node:path";
 import * as zlib10 from "node:zlib";
 function isDir20(p) {
@@ -328490,7 +328753,7 @@ function extractZedStore(file3, resolver, out, held4, opts = {}) {
     } finally {
       dst.close();
     }
-    return { bytes: readFileSync52(out), threads: kept.map((t) => ({ id: t.id, parent_id: t.parent_id })), aboveIds, chosen };
+    return { bytes: readFileSync53(out), threads: kept.map((t) => ({ id: t.id, parent_id: t.parent_id })), aboveIds, chosen };
   } finally {
     src.close();
   }
@@ -328573,8 +328836,8 @@ var init_harness_zed = __esm({
 
 // cli/collect.ts
 import { constants as bufferConstants2 } from "node:buffer";
-import { createHash as createHash71 } from "node:crypto";
-import { closeSync as closeSync16, lstatSync as lstatSync20, mkdirSync as mkdirSync15, mkdtempSync as mkdtempSync12, openSync as openSync16, readdirSync as readdirSync35, readFileSync as readFileSync53, readSync as readSync14, realpathSync as realpathSync21, rmSync as rmSync25, statSync as statSync42, writeFileSync as writeFileSync17 } from "node:fs";
+import { createHash as createHash72 } from "node:crypto";
+import { closeSync as closeSync17, lstatSync as lstatSync20, mkdirSync as mkdirSync15, mkdtempSync as mkdtempSync12, openSync as openSync17, readdirSync as readdirSync36, readFileSync as readFileSync54, readSync as readSync15, realpathSync as realpathSync21, rmSync as rmSync25, statSync as statSync42, writeFileSync as writeFileSync17 } from "node:fs";
 import os11 from "node:os";
 import path43 from "node:path";
 import { fileURLToPath as fileURLToPath13 } from "node:url";
@@ -328599,7 +328862,7 @@ function projectDirMatches(dirName, dashedRoots) {
 }
 function listDir7(dir) {
   try {
-    return readdirSync35(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() }));
+    return readdirSync36(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() }));
   } catch {
     return [];
   }
@@ -328667,7 +328930,7 @@ function qoderSubagentsOf(file3, held4 = () => null) {
   const sub = path43.join(dir, "subagents");
   const utf810 = (f) => {
     try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync53(f));
+      return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync54(f));
     } catch {
       return null;
     }
@@ -328702,7 +328965,7 @@ function lineTimestamp(line5) {
 function firstDatedAt(file3, bytes, instantOf4) {
   let fd = null;
   try {
-    if (bytes === void 0) fd = openSync16(file3, "r");
+    if (bytes === void 0) fd = openSync17(file3, "r");
     let pending = bytes ?? Buffer.alloc(0);
     let eof = bytes !== void 0;
     const chunk = Buffer.alloc(eof ? 0 : FIRST_DATED_CHUNK);
@@ -328715,14 +328978,14 @@ function firstDatedAt(file3, bytes, instantOf4) {
       }
       pending = pending.subarray(from);
       if (eof) return pending.length ? instantOf4(pending.toString("utf8")) : null;
-      const n8 = readSync14(fd, chunk, 0, chunk.length, null);
+      const n8 = readSync15(fd, chunk, 0, chunk.length, null);
       if (n8 === 0) eof = true;
       else pending = Buffer.concat([pending, chunk.subarray(0, n8)]);
     }
   } catch {
     return null;
   } finally {
-    if (fd !== null) closeSync16(fd);
+    if (fd !== null) closeSync17(fd);
   }
 }
 function leftOutEntry(file3, warning, context) {
@@ -328750,7 +329013,7 @@ function relationOf(e6, m) {
 }
 function relativeContext(e6, m, firstAt) {
   if (m.bytes === void 0 && statSync42(m.path).size > CONTEXT_SESSION_BYTES_CEILING) return null;
-  const bytes = m.bytes ?? readFileSync53(m.path);
+  const bytes = m.bytes ?? readFileSync54(m.path);
   if (bytes.length > CONTEXT_SESSION_BYTES_CEILING) return null;
   const { role, depth } = m.relation ?? relationOf(e6.hint, m.hint);
   return {
@@ -328803,7 +329066,7 @@ function parentSessionTakes(files, of, evidence, limits = DEFAULT_CONTEXT_LIMITS
       slicedOf = sliced.session_id;
     } else {
       try {
-        bytes = readFileSync53(abs);
+        bytes = readFileSync54(abs);
       } catch (err) {
         throw new CollectError(`${flag3}: not readable (${err.message})`);
       }
@@ -328864,20 +329127,20 @@ function bundledAsMuseAppCut(f) {
 function openingText(file3) {
   let fd;
   try {
-    fd = openSync16(file3, "r");
+    fd = openSync17(file3, "r");
   } catch {
     return "";
   }
   try {
     const buf = Buffer.alloc(MUSE_APP_OPENING_BYTES);
-    const n8 = readSync14(fd, buf, 0, buf.length, 0);
+    const n8 = readSync15(fd, buf, 0, buf.length, 0);
     const text10 = buf.subarray(0, n8).toString("utf8");
     const nl = text10.lastIndexOf("\n");
     return n8 < buf.length || nl === -1 ? text10 : text10.slice(0, nl);
   } catch {
     return "";
   } finally {
-    closeSync16(fd);
+    closeSync17(fd);
   }
 }
 function museAppWantOf(text10) {
@@ -329125,7 +329388,7 @@ function claudeHeldFamily(file3, guard2) {
     }
     let bytes;
     try {
-      bytes = readFileSync53(m.path);
+      bytes = readFileSync54(m.path);
     } catch {
       out.push({ path: m.path, hint: hintOf4(m) });
       continue;
@@ -329142,7 +329405,7 @@ function claudeHeldFamily(file3, guard2) {
 }
 function recordedCwdsOf(file3) {
   try {
-    return claudeRecordedCwds(readFileSync53(file3, "utf8"));
+    return claudeRecordedCwds(readFileSync54(file3, "utf8"));
   } catch {
     return /* @__PURE__ */ new Set();
   }
@@ -329305,7 +329568,7 @@ function codexFamilyOf(e6, s2, warnings) {
     if (isCompressedCodexRollout(d.path)) {
       let why3 = null;
       try {
-        const plain2 = decodeCodexRollout(readFileSync53(d.path));
+        const plain2 = decodeCodexRollout(readFileSync54(d.path));
         if (typeof plain2 === "string") why3 = `a compressed Codex rollout whose bytes ${decodeFailureText(plain2)}`;
         else bytes = plain2;
       } catch (err) {
@@ -329483,18 +329746,18 @@ function museAppTakenBriefOf(text10) {
 function headText2(file3) {
   let fd;
   try {
-    fd = openSync16(file3, "r");
+    fd = openSync17(file3, "r");
   } catch {
     return "";
   }
   try {
     const buf = Buffer.alloc(16 * 1024);
-    const n8 = readSync14(fd, buf, 0, buf.length, 0);
+    const n8 = readSync15(fd, buf, 0, buf.length, 0);
     return buf.subarray(0, n8).toString("utf8");
   } catch {
     return "";
   } finally {
-    closeSync16(fd);
+    closeSync17(fd);
   }
 }
 function museAppRequesterSearch(file3, sub, cache2) {
@@ -329519,7 +329782,7 @@ function museAppRequesterSearch(file3, sub, cache2) {
       let r = cache2.records.get(f);
       if (r === void 0) {
         try {
-          r = museAppRecords(new TextDecoder("utf-8", { fatal: true }).decode(readFileSync53(f)));
+          r = museAppRecords(new TextDecoder("utf-8", { fatal: true }).decode(readFileSync54(f)));
         } catch (err) {
           r = null;
           cache2.unreadable.set(f, err.message);
@@ -329535,7 +329798,7 @@ function museAppRequesterSearch(file3, sub, cache2) {
 }
 function museAppIndexEntry(file3, header4) {
   try {
-    return museAppIndexEntryOf(JSON.parse(readFileSync53(path43.join(path43.dirname(file3), MUSE_APP_INDEX_FILE), "utf8")), header4);
+    return museAppIndexEntryOf(JSON.parse(readFileSync54(path43.join(path43.dirname(file3), MUSE_APP_INDEX_FILE), "utf8")), header4);
   } catch {
     return null;
   }
@@ -330054,7 +330317,7 @@ function addMuseAppRequesters(takes, warnings = [], opening = null) {
     let bytes;
     let text10;
     try {
-      bytes = readFileSync53(parent);
+      bytes = readFileSync54(parent);
       text10 = bytes.toString("utf8");
     } catch (err) {
       warnings.push(museAppRequesterWarning(t.file, { why: "unreadable", requester: sub.requester, parent, message: err.message }));
@@ -330206,7 +330469,7 @@ function readMuseAppUsage(file3) {
   const flag3 = `--muse-usage ${file3}`;
   let text10;
   try {
-    text10 = readFileSync53(file3, "utf8");
+    text10 = readFileSync54(file3, "utf8");
   } catch (err) {
     throw new CollectError(`${flag3}: ${err.code === "ENOENT" ? "no such file" : "not a readable file"}`);
   }
@@ -330640,7 +330903,7 @@ function geminiRegistry(tmp) {
   const out = /* @__PURE__ */ new Map();
   let projects = null;
   try {
-    projects = asRecord(asRecord(JSON.parse(readFileSync53(path43.join(path43.dirname(tmp), "projects.json"), "utf8")))?.projects);
+    projects = asRecord(asRecord(JSON.parse(readFileSync54(path43.join(path43.dirname(tmp), "projects.json"), "utf8")))?.projects);
   } catch {
     return out;
   }
@@ -330665,7 +330928,7 @@ function geminiChatFiles(project) {
 }
 function geminiHashes(paths) {
   const out = /* @__PURE__ */ new Map();
-  for (const p of paths) for (const v of /* @__PURE__ */ new Set([p, realOrSelf13(p)])) out.set(createHash71("sha256").update(v).digest("hex"), p);
+  for (const p of paths) for (const v of /* @__PURE__ */ new Set([p, realOrSelf13(p)])) out.set(createHash72("sha256").update(v).digest("hex"), p);
   return out;
 }
 function geminiChatRoot(file3, hashes, resolver) {
@@ -330969,7 +331232,7 @@ function collectReadSources(o3) {
     if (f.source !== "muse-app" || k2 === void 0) continue;
     let bytes;
     try {
-      bytes = readFileSync53(f.file);
+      bytes = readFileSync54(f.file);
     } catch {
       continue;
     }
@@ -331031,7 +331294,7 @@ function collectReadSources(o3) {
     readBytes8 += c.size;
     let bytes;
     try {
-      bytes = readFileSync53(c.path);
+      bytes = readFileSync54(c.path);
     } catch {
       continue;
     }
@@ -331108,7 +331371,7 @@ function collectSessions(opts) {
     const real3 = realOrSelf13(abs);
     if (seen2.has(real3)) continue;
     seen2.add(real3);
-    let bytes = readFileSync53(abs);
+    let bytes = readFileSync54(abs);
     let detectName = abs;
     if (isCompressedCodexRollout(abs) && bytes.subarray(0, ZSTD_MAGIC6.length).equals(ZSTD_MAGIC6)) {
       const decoded2 = decodeCodexRollout(bytes);
@@ -331171,7 +331434,7 @@ function collectSessions(opts) {
       let bytes;
       let source2;
       try {
-        bytes = m.bytes ?? readFileSync53(m.path);
+        bytes = m.bytes ?? readFileSync54(m.path);
         source2 = m.source ?? detectSource(m.path, bytes);
       } catch (err) {
         warnings.push(`${m.path} (of --session ${e6.file}'s session): ${detectFailureText(err, m.path)}; not collected`);
@@ -331213,7 +331476,7 @@ function collectSessions(opts) {
       searched.add(c.path);
       let bytes;
       try {
-        bytes = readFileSync53(c.path);
+        bytes = readFileSync54(c.path);
       } catch {
         continue;
       }
@@ -331225,7 +331488,7 @@ function collectSessions(opts) {
     for (const f of discoverCodexFiles(opts.codexRoots)) {
       let bytes;
       try {
-        bytes = readFileSync53(f.path);
+        bytes = readFileSync54(f.path);
       } catch {
         continue;
       }
@@ -331266,7 +331529,7 @@ function collectSessions(opts) {
       if (plain2) bytes = plain2;
       else {
         try {
-          bytes = readFileSync53(c.path);
+          bytes = readFileSync54(c.path);
         } catch {
           continue;
         }
@@ -331599,8 +331862,8 @@ var init_collect2 = __esm({
 });
 
 // cli/compress.ts
-import { createHash as createHash72 } from "node:crypto";
-import { mkdirSync as mkdirSync16, readFileSync as readFileSync54, realpathSync as realpathSync22, renameSync as renameSync4, statSync as statSync43, writeFileSync as writeFileSync18 } from "node:fs";
+import { createHash as createHash73 } from "node:crypto";
+import { mkdirSync as mkdirSync16, readFileSync as readFileSync55, realpathSync as realpathSync22, renameSync as renameSync4, statSync as statSync43, writeFileSync as writeFileSync18 } from "node:fs";
 import os12 from "node:os";
 import path44 from "node:path";
 function compressStatePath(env, home) {
@@ -331616,7 +331879,7 @@ function isRecord13(v) {
 function readCompressRecords(file3) {
   let text10;
   try {
-    text10 = readFileSync54(file3, "utf8");
+    text10 = readFileSync55(file3, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") return { records: [], problem: null };
     return { records: [], problem: `${file3} cannot be read (${err.message})` };
@@ -331727,7 +331990,7 @@ function compressFile(o3) {
   const refusal = stubRefusal(entryPath, sourcePath);
   if (refusal !== null) throw new CompressError(`${refusal}; nothing was written`);
   const stub = COMPRESS_STUBS[entryRuntimeOf(entryPath)];
-  const source2 = readFileSync54(sourceFile);
+  const source2 = readFileSync55(sourceFile);
   let entry2;
   try {
     entry2 = stub.pack(source2);
@@ -331851,7 +332114,7 @@ var init_compress2 = __esm({
       python: { format: COMPRESS_FORMAT, pack: compressEntry },
       node: null
     };
-    sha2568 = (b) => createHash72("sha256").update(b).digest("hex");
+    sha2568 = (b) => createHash73("sha256").update(b).digest("hex");
     relPosix = (root, p) => path44.relative(root, p).split(path44.sep).join("/");
     OPTIONS = {
       out: { type: "string" },
@@ -331862,8 +332125,8 @@ var init_compress2 = __esm({
 });
 
 // cli/harness-muse-app.ts
-import { createHash as createHash73 } from "node:crypto";
-import { readdirSync as readdirSync36, readFileSync as readFileSync55, realpathSync as realpathSync23, statSync as statSync44 } from "node:fs";
+import { createHash as createHash74 } from "node:crypto";
+import { readdirSync as readdirSync37, readFileSync as readFileSync56, realpathSync as realpathSync23, statSync as statSync44 } from "node:fs";
 import path45 from "node:path";
 function isDir21(p) {
   try {
@@ -331881,7 +332144,7 @@ function realOrSelf14(p) {
 }
 function listDir8(dir) {
   try {
-    return readdirSync36(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync37(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -331952,7 +332215,7 @@ function collectMuseApp(ctx) {
   for (const file3 of candidates) {
     let bytes;
     try {
-      bytes = readFileSync55(file3);
+      bytes = readFileSync56(file3);
     } catch {
       continue;
     }
@@ -331971,7 +332234,7 @@ function collectMuseApp(ctx) {
       unmatched++;
       continue;
     }
-    const digest = createHash73("sha256").update(bytes).digest("hex");
+    const digest = createHash74("sha256").update(bytes).digest("hex");
     if (seenDigest.has(digest)) continue;
     seenDigest.add(digest);
     takes.push({ file: file3, bytes, text: text10, collected_by: "repo-reference", started: [] });
@@ -332005,7 +332268,7 @@ var init_harness_muse_app = __esm({
 });
 
 // cli/harness-omp.ts
-import { closeSync as closeSync17, openSync as openSync17, readFileSync as readFileSync56, readSync as readSync15 } from "node:fs";
+import { closeSync as closeSync18, openSync as openSync18, readFileSync as readFileSync57, readSync as readSync16 } from "node:fs";
 import path46 from "node:path";
 import zlib11 from "node:zlib";
 function gjcShaped(header4) {
@@ -332184,7 +332447,7 @@ function registryTranscripts(registry3) {
     if (!e6.file) continue;
     let target;
     try {
-      target = readFileSync56(path46.join(registry3, e6.name), "utf8").trim();
+      target = readFileSync57(path46.join(registry3, e6.name), "utf8").trim();
     } catch {
       continue;
     }
@@ -332196,18 +332459,18 @@ function registryTranscripts(registry3) {
 function gzipPrefixText(file3, maxBytes = HEADER_SCAN_BYTES) {
   let fd;
   try {
-    fd = openSync17(file3, "r");
+    fd = openSync18(file3, "r");
   } catch {
     return null;
   }
   try {
     const buf = Buffer.alloc(maxBytes);
-    const n8 = readSync15(fd, buf, 0, maxBytes, 0);
+    const n8 = readSync16(fd, buf, 0, maxBytes, 0);
     return zlib11.gunzipSync(buf.subarray(0, n8), { finishFlush: zlib11.constants.Z_SYNC_FLUSH }).toString("utf8");
   } catch {
     return null;
   } finally {
-    closeSync17(fd);
+    closeSync18(fd);
   }
 }
 function ompHeaderOf(file3) {
@@ -332220,7 +332483,7 @@ function ompHeaderOf(file3) {
 function ompTranscriptBytes(file3) {
   let raw2;
   try {
-    raw2 = readFileSync56(file3);
+    raw2 = readFileSync57(file3);
   } catch {
     return "unreadable";
   }
@@ -332350,7 +332613,7 @@ var init_harness_omp = __esm({
 });
 
 // cli/mcp-config.ts
-import { readdirSync as readdirSync37, readFileSync as readFileSync57, realpathSync as realpathSync24, statSync as statSync45 } from "node:fs";
+import { readdirSync as readdirSync38, readFileSync as readFileSync58, realpathSync as realpathSync24, statSync as statSync45 } from "node:fs";
 import path47 from "node:path";
 function claudeManagedDir(platform, env) {
   if (platform === "darwin") return "/Library/Application Support/ClaudeCode";
@@ -332516,7 +332779,7 @@ function readText5(file3) {
   try {
     const st = statSync45(file3);
     if (!st.isFile() || st.size > MAX_CONFIG_BYTES) return null;
-    return readFileSync57(file3, "utf8");
+    return readFileSync58(file3, "utf8");
   } catch {
     return null;
   }
@@ -332820,7 +333083,7 @@ function claudeCodeState(c) {
     const dropIns = managedPath.join(managedPath.dirname(managedSettings), "managed-settings.d");
     let dropped = [];
     try {
-      dropped = readdirSync37(dropIns).filter((n8) => n8.endsWith(".json") && !n8.startsWith(".")).sort().map((n8) => path47.join(dropIns, n8));
+      dropped = readdirSync38(dropIns).filter((n8) => n8.endsWith(".json") && !n8.startsWith(".")).sort().map((n8) => path47.join(dropIns, n8));
     } catch {
       dropped = [];
     }
@@ -333036,7 +333299,7 @@ function declaredPluginServers(root, declared, manifestFile, json5, warnings, qu
 }
 function subdirs(dir) {
   try {
-    return readdirSync37(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    return readdirSync38(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
@@ -333171,7 +333434,7 @@ function cursorPluginServerName(plugin, server) {
 function pluginDirs(dir) {
   let entries5;
   try {
-    entries5 = readdirSync37(dir, { withFileTypes: true });
+    entries5 = readdirSync38(dir, { withFileTypes: true });
   } catch {
     return [];
   }
@@ -333246,7 +333509,7 @@ function geminiExtensionServers(extensionsDir, roots, json5 = jsonReader([])) {
   const seen2 = /* @__PURE__ */ new Set();
   let names5;
   try {
-    names5 = readdirSync37(extensionsDir).sort();
+    names5 = readdirSync38(extensionsDir).sort();
   } catch {
     return [];
   }
@@ -333891,7 +334154,7 @@ var init_stepup = __esm({
 });
 
 // cli/profile.ts
-import { existsSync as existsSync22, readFileSync as readFileSync58, statSync as statSync46 } from "node:fs";
+import { existsSync as existsSync22, readFileSync as readFileSync59, statSync as statSync46 } from "node:fs";
 import { basename as basename13, resolve as resolve15 } from "node:path";
 function suggestionOfHome(home) {
   const s2 = home?.profile_suggestion;
@@ -334110,7 +334373,7 @@ async function profileCommand(args, io, usage, deps = {}) {
     }
     if (!st.isFile()) throw new ProfileUsageError(`--picture ${v.picture} is not a file; nothing was sent`);
     try {
-      bytes = new Uint8Array(readFileSync58(v.picture));
+      bytes = new Uint8Array(readFileSync59(v.picture));
     } catch (err) {
       throw new ProfileUsageError(`--picture ${v.picture}: cannot read it (${err.message}); nothing was sent`);
     }
@@ -334250,8 +334513,8 @@ var init_profile = __esm({
 });
 
 // cli/harness-superbot.ts
-import { createHash as createHash74 } from "node:crypto";
-import { readdirSync as readdirSync38, readFileSync as readFileSync59, realpathSync as realpathSync25, statSync as statSync47 } from "node:fs";
+import { createHash as createHash75 } from "node:crypto";
+import { readdirSync as readdirSync39, readFileSync as readFileSync60, realpathSync as realpathSync25, statSync as statSync47 } from "node:fs";
 import path48 from "node:path";
 function isDir22(p) {
   try {
@@ -334275,7 +334538,7 @@ function expandHome6(p, home) {
 }
 function readBytes3(file3) {
   try {
-    return readFileSync59(file3);
+    return readFileSync60(file3);
   } catch {
     return null;
   }
@@ -334328,7 +334591,7 @@ function superbotSessionsDirs(ctx) {
 function superbotCandidates(dir) {
   let names5;
   try {
-    names5 = readdirSync38(dir, { withFileTypes: true }).filter((e6) => e6.isFile()).map((e6) => e6.name);
+    names5 = readdirSync39(dir, { withFileTypes: true }).filter((e6) => e6.isFile()).map((e6) => e6.name);
   } catch {
     return [];
   }
@@ -334491,7 +334754,7 @@ function collectSuperbot(ctx) {
         superbotArchiveText(metaText, filtered.parts),
         "utf8"
       );
-      const digest = createHash74("sha256").update(bytes).digest("hex");
+      const digest = createHash75("sha256").update(bytes).digest("hex");
       if (seenDigest.has(digest)) continue;
       seenDigest.add(digest);
       const sessionId = (typeof meta4?.session === "string" && meta4.session !== "" ? meta4.session : null) ?? filtered.firstSession ?? cand.stem;
@@ -334556,8 +334819,8 @@ var init_harness_superbot = __esm({
 });
 
 // cli/superbot-attest.ts
-import { createHash as createHash75 } from "node:crypto";
-import { readFileSync as readFileSync60, realpathSync as realpathSync26 } from "node:fs";
+import { createHash as createHash76 } from "node:crypto";
+import { readFileSync as readFileSync61, realpathSync as realpathSync26 } from "node:fs";
 import path49 from "node:path";
 import { gzipSync as gzipSync4 } from "node:zlib";
 function superbotOrigin(origin) {
@@ -334567,7 +334830,7 @@ function readSuperbotPairing(home) {
   const file3 = path49.join(home, SUPERBOT_KEY_FILE);
   let text10;
   try {
-    const bytes = readFileSync60(file3);
+    const bytes = readFileSync61(file3);
     if (bytes.length > KEY_FILE_MAX_BYTES) return { ok: false, why: `${file3} is too large to be Superbot's pairing record` };
     text10 = bytes.toString("utf8");
   } catch {
@@ -334676,7 +334939,7 @@ function superbotUserPartsOf(answer) {
     if (!isSha2564(sha25611) || text10 !== null && typeof text10 !== "string") return null;
     if (!SUPERBOT_USER_PART_KINDS.includes(kind)) continue;
     if (out.some((o3) => o3.kind === kind && o3.sha256 === sha25611)) continue;
-    const held4 = typeof text10 === "string" && text10 !== "" && createHash75("sha256").update(text10, "utf8").digest("hex") === sha25611 ? text10 : null;
+    const held4 = typeof text10 === "string" && text10 !== "" && createHash76("sha256").update(text10, "utf8").digest("hex") === sha25611 ? text10 : null;
     out.push({ kind, sha256: sha25611, text: held4 });
   }
   return out;
@@ -335011,7 +335274,7 @@ var init_superbot_attest = __esm({
 });
 
 // cli/harness-aider.ts
-import { readFileSync as readFileSync61, realpathSync as realpathSync27, statSync as statSync48 } from "node:fs";
+import { readFileSync as readFileSync62, realpathSync as realpathSync27, statSync as statSync48 } from "node:fs";
 import path50 from "node:path";
 function isFile18(p) {
   try {
@@ -335030,7 +335293,7 @@ function isDir23(p) {
 function readSmall(p) {
   try {
     if (!statSync48(p).isFile()) return null;
-    return readFileSync61(p, "utf8");
+    return readFileSync62(p, "utf8");
   } catch {
     return null;
   }
@@ -335137,7 +335400,7 @@ function collectAider(ctx) {
     }
     let bytes;
     try {
-      bytes = readFileSync61(c.file);
+      bytes = readFileSync62(c.file);
     } catch (err) {
       unmatched++;
       warnings.push(`aider chat history ${c.file}: ${err.message}`);
@@ -335190,7 +335453,7 @@ var init_harness_aider = __esm({
 });
 
 // cli/harness-amp.ts
-import { readdirSync as readdirSync39, readFileSync as readFileSync62, realpathSync as realpathSync28, statSync as statSync49 } from "node:fs";
+import { readdirSync as readdirSync40, readFileSync as readFileSync63, realpathSync as realpathSync28, statSync as statSync49 } from "node:fs";
 import path51 from "node:path";
 function isDir24(p) {
   try {
@@ -335293,7 +335556,7 @@ function collectAmpThreads(dirs, resolver) {
   for (const dir of [...new Set(dirs.map(realOrSelf18))]) {
     let names5;
     try {
-      names5 = readdirSync39(dir).filter((n8) => n8.endsWith(".json")).sort();
+      names5 = readdirSync40(dir).filter((n8) => n8.endsWith(".json")).sort();
     } catch {
       continue;
     }
@@ -335317,7 +335580,7 @@ function collectAmpThreads(dirs, resolver) {
       }
       let bytes;
       try {
-        bytes = readFileSync62(file3);
+        bytes = readFileSync63(file3);
       } catch {
         continue;
       }
@@ -335388,7 +335651,7 @@ var init_harness_amp = __esm({
 });
 
 // cli/harness-claude-desktop.ts
-import { readdirSync as readdirSync40, readFileSync as readFileSync63, realpathSync as realpathSync29, statSync as statSync50 } from "node:fs";
+import { readdirSync as readdirSync41, readFileSync as readFileSync64, realpathSync as realpathSync29, statSync as statSync50 } from "node:fs";
 import path52 from "node:path";
 function asRecord11(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -335419,7 +335682,7 @@ function realOrSelf19(p) {
 }
 function listDir9(dir) {
   try {
-    return readdirSync40(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync41(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -335691,7 +335954,7 @@ function decode8(bytes) {
 }
 function readBytes4(file3) {
   try {
-    return readFileSync63(file3);
+    return readFileSync64(file3);
   } catch {
     return null;
   }
@@ -335890,7 +336153,7 @@ var init_harness_claude_desktop = __esm({
 });
 
 // cli/harness-codex-cloud.ts
-import { readFileSync as readFileSync64, statSync as statSync51 } from "node:fs";
+import { readFileSync as readFileSync65, statSync as statSync51 } from "node:fs";
 import path53 from "node:path";
 function asRecord12(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -335990,7 +336253,7 @@ function chatgptAuthClaim(claims2) {
 function credentialsStore(home) {
   let text10;
   try {
-    text10 = readFileSync64(path53.join(home, "config.toml"), "utf8");
+    text10 = readFileSync65(path53.join(home, "config.toml"), "utf8");
   } catch {
     return null;
   }
@@ -336005,7 +336268,7 @@ function readCodexSignIn(home, now = Date.now()) {
   const file3 = path53.join(home, "auth.json");
   let text10;
   try {
-    text10 = readFileSync64(file3, "utf8");
+    text10 = readFileSync65(file3, "utf8");
   } catch {
     const store = credentialsStore(home);
     if (store === "keyring" || store === "auto") {
@@ -336457,7 +336720,7 @@ var init_harness_codex_cloud = __esm({
 });
 
 // cli/harness-continue.ts
-import { readdirSync as readdirSync41, readFileSync as readFileSync65, realpathSync as realpathSync30, statSync as statSync52 } from "node:fs";
+import { readdirSync as readdirSync42, readFileSync as readFileSync66, realpathSync as realpathSync30, statSync as statSync52 } from "node:fs";
 import path54 from "node:path";
 import { fileURLToPath as fileURLToPath14 } from "node:url";
 function isDir27(p) {
@@ -336537,7 +336800,7 @@ function readSessionIndex(sessionsDir) {
   const out = /* @__PURE__ */ new Map();
   let rows;
   try {
-    rows = JSON.parse(readFileSync65(path54.join(sessionsDir, CONTINUE_SESSIONS_INDEX), "utf8"));
+    rows = JSON.parse(readFileSync66(path54.join(sessionsDir, CONTINUE_SESSIONS_INDEX), "utf8"));
   } catch {
     return out;
   }
@@ -336569,7 +336832,7 @@ function continueSessionIdentity(text10) {
 function sessionFiles(sessionsDir) {
   let names5;
   try {
-    names5 = readdirSync41(sessionsDir, { withFileTypes: true }).filter((e6) => e6.isFile() && e6.name.endsWith(".json") && e6.name !== CONTINUE_SESSIONS_INDEX).map((e6) => e6.name);
+    names5 = readdirSync42(sessionsDir, { withFileTypes: true }).filter((e6) => e6.isFile() && e6.name.endsWith(".json") && e6.name !== CONTINUE_SESSIONS_INDEX).map((e6) => e6.name);
   } catch {
     return [];
   }
@@ -336643,7 +336906,7 @@ function collectContinue(ctx) {
       let bytes;
       let text10;
       try {
-        bytes = readFileSync65(file3);
+        bytes = readFileSync66(file3);
         text10 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
       } catch {
         unreadable2++;
@@ -337213,8 +337476,8 @@ var init_harness_copilot_agent = __esm({
 });
 
 // cli/harness-copilot-cli.ts
-import { createHash as createHash76 } from "node:crypto";
-import { closeSync as closeSync18, openSync as openSync18, readdirSync as readdirSync42, readFileSync as readFileSync66, readSync as readSync16, realpathSync as realpathSync31, statSync as statSync53 } from "node:fs";
+import { createHash as createHash77 } from "node:crypto";
+import { closeSync as closeSync19, openSync as openSync19, readdirSync as readdirSync43, readFileSync as readFileSync67, readSync as readSync17, realpathSync as realpathSync31, statSync as statSync53 } from "node:fs";
 import path56 from "node:path";
 function asRecord15(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -337238,7 +337501,7 @@ function realOrSelf21(p) {
 }
 function listDir10(dir) {
   try {
-    return readdirSync42(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync43(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -337301,16 +337564,16 @@ function copilotStoreRoots(ctx) {
 function firstLine13(file3) {
   let fd = null;
   try {
-    fd = openSync18(file3, "r");
+    fd = openSync19(file3, "r");
     const buf = Buffer.alloc(65536);
-    const n8 = readSync16(fd, buf, 0, buf.length, 0);
+    const n8 = readSync17(fd, buf, 0, buf.length, 0);
     const text10 = buf.subarray(0, n8).toString("utf8");
     const nl = text10.indexOf("\n");
     return nl === -1 ? text10 : text10.slice(0, nl);
   } catch {
     return "";
   } finally {
-    if (fd !== null) closeSync18(fd);
+    if (fd !== null) closeSync19(fd);
   }
 }
 function journalPredecessor(line5) {
@@ -337532,7 +337795,7 @@ function decode9(bytes) {
 }
 function readBytes5(file3) {
   try {
-    return readFileSync66(file3);
+    return readFileSync67(file3);
   } catch {
     return null;
   }
@@ -337564,7 +337827,7 @@ function collectCopilotCli(ctx, opts = {}) {
   };
   const firstSight = (file3, bytes) => {
     const real3 = realOrSelf21(file3);
-    const digest = createHash76("sha256").update(bytes).digest("hex");
+    const digest = createHash77("sha256").update(bytes).digest("hex");
     if (seenReal.has(real3) || seenDigest.has(digest)) return false;
     seenReal.add(real3);
     seenDigest.add(digest);
@@ -337700,7 +337963,7 @@ var init_harness_copilot_cli = __esm({
 });
 
 // cli/harness-copilot-vscode.ts
-import { readdirSync as readdirSync43, readFileSync as readFileSync67, realpathSync as realpathSync32, statSync as statSync54 } from "node:fs";
+import { readdirSync as readdirSync44, readFileSync as readFileSync68, realpathSync as realpathSync32, statSync as statSync54 } from "node:fs";
 import path57 from "node:path";
 import { fileURLToPath as fileURLToPath15 } from "node:url";
 function defaultVscodeUserDirs(home, env, platform) {
@@ -337739,7 +338002,7 @@ function realOrSelf22(p) {
 }
 function subdirs2(dir) {
   try {
-    return readdirSync43(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => path57.join(dir, e6.name)).sort();
+    return readdirSync44(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => path57.join(dir, e6.name)).sort();
   } catch {
     return [];
   }
@@ -337766,7 +338029,7 @@ function isCopilotChatStorageName(name2) {
 function copilotChatTranscripts(workspaceDir) {
   let storage = null;
   try {
-    const e6 = readdirSync43(workspaceDir, { withFileTypes: true }).find((x) => x.isDirectory() && isCopilotChatStorageName(x.name));
+    const e6 = readdirSync44(workspaceDir, { withFileTypes: true }).find((x) => x.isDirectory() && isCopilotChatStorageName(x.name));
     if (e6) storage = path57.join(workspaceDir, e6.name);
   } catch {
     return [];
@@ -337775,7 +338038,7 @@ function copilotChatTranscripts(workspaceDir) {
   const dir = path57.join(storage, COPILOT_CHAT_TRANSCRIPTS_DIR);
   let entries5;
   try {
-    entries5 = readdirSync43(dir, { withFileTypes: true });
+    entries5 = readdirSync44(dir, { withFileTypes: true });
   } catch {
     return [];
   }
@@ -337798,7 +338061,7 @@ function copilotChatTranscripts(workspaceDir) {
 function copilotChatTranscriptCallArguments(file3) {
   let text10;
   try {
-    text10 = readFileSync67(file3, "utf8");
+    text10 = readFileSync68(file3, "utf8");
   } catch {
     return [];
   }
@@ -337872,7 +338135,7 @@ function asRecord16(v) {
 function readJson6(file3, jsonc) {
   let text10;
   try {
-    text10 = readFileSync67(file3, "utf8");
+    text10 = readFileSync68(file3, "utf8");
   } catch {
     return null;
   }
@@ -337931,7 +338194,7 @@ function sessionFiles2(workspaceDir) {
   const dir = path57.join(workspaceDir, "chatSessions");
   let entries5;
   try {
-    entries5 = readdirSync43(dir, { withFileTypes: true });
+    entries5 = readdirSync44(dir, { withFileTypes: true });
   } catch {
     return [];
   }
@@ -338074,7 +338337,7 @@ function fuller(a, b) {
 function vscodeCallArguments(file3) {
   let text10;
   try {
-    text10 = readFileSync67(file3, "utf8");
+    text10 = readFileSync68(file3, "utf8");
   } catch {
     return [];
   }
@@ -338218,7 +338481,7 @@ function collectVscodeSessions(ctx) {
   for (const s2 of [...bySession.values()].sort((a, b) => a.file.localeCompare(b.file))) {
     let bytes;
     try {
-      bytes = readFileSync67(s2.file);
+      bytes = readFileSync68(s2.file);
     } catch {
       continue;
     }
@@ -338252,7 +338515,7 @@ function collectVscodeSessions(ctx) {
     if (bySession.has(t.sessionId) || byStateSession.has(t.sessionId)) continue;
     let bytes;
     try {
-      bytes = readFileSync67(t.file);
+      bytes = readFileSync68(t.file);
     } catch {
       continue;
     }
@@ -338308,11 +338571,11 @@ var init_harness_copilot_vscode = __esm({
 });
 
 // cli/harness-cue.ts
-import { readdirSync as readdirSync44, readFileSync as readFileSync68, realpathSync as realpathSync33, statSync as statSync55 } from "node:fs";
+import { readdirSync as readdirSync45, readFileSync as readFileSync69, realpathSync as realpathSync33, statSync as statSync55 } from "node:fs";
 import path58 from "node:path";
 function listDir11(dir) {
   try {
-    return readdirSync44(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync45(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -338401,7 +338664,7 @@ function collectCueSessionDirs(dirs, resolver, home = null) {
       seen2.add(real3);
       let raw2;
       try {
-        raw2 = readFileSync68(file3);
+        raw2 = readFileSync69(file3);
       } catch {
         continue;
       }
@@ -338467,7 +338730,7 @@ var init_harness_cue = __esm({
 });
 
 // cli/cursor.ts
-import { existsSync as existsSync23, readdirSync as readdirSync45, readFileSync as readFileSync69, rmSync as rmSync26 } from "node:fs";
+import { existsSync as existsSync23, readdirSync as readdirSync46, readFileSync as readFileSync70, rmSync as rmSync26 } from "node:fs";
 import os13 from "node:os";
 import path59 from "node:path";
 function cursorBaseOf(dir, home, platform = process.platform, env = process.env) {
@@ -338504,7 +338767,7 @@ function matchingCursorWorkspaces(base2, resolver, home = os13.homedir()) {
   const root = path59.join(base2, "workspaceStorage");
   let names5;
   try {
-    names5 = readdirSync45(root, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    names5 = readdirSync46(root, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
@@ -338681,7 +338944,7 @@ function extractCursorWorkspace(ws, base2, out) {
     } finally {
       dst.close();
     }
-    return { workspace: ws, bytes: readFileSync69(out), composerIds: [...ids].sort(), tabIds: chat?.tabIds ?? [] };
+    return { workspace: ws, bytes: readFileSync70(out), composerIds: [...ids].sort(), tabIds: chat?.tabIds ?? [] };
   } finally {
     local2.close();
     global2?.close();
@@ -338748,7 +339011,7 @@ var init_harness_cursor = __esm({
 });
 
 // cli/harness-cursor-cloud.ts
-import { readdirSync as readdirSync46, readFileSync as readFileSync70, statSync as statSync56 } from "node:fs";
+import { readdirSync as readdirSync47, readFileSync as readFileSync71, statSync as statSync56 } from "node:fs";
 import path61 from "node:path";
 function repoKeyOf(url2) {
   let u = stripCredentials(url2.trim());
@@ -338985,7 +339248,7 @@ function collectFromDirs(dirs, keys) {
       if (depth > 4) return;
       let names5;
       try {
-        names5 = readdirSync46(p).sort();
+        names5 = readdirSync47(p).sort();
       } catch {
         warnings.push(`Cursor Cloud Agents: cannot read ${p}`);
         return;
@@ -338997,7 +339260,7 @@ function collectFromDirs(dirs, keys) {
     let bytes;
     let doc;
     try {
-      bytes = readFileSync70(p);
+      bytes = readFileSync71(p);
       const text10 = bytes.toString("utf8");
       if (!text10.includes(CURSOR_CLOUD_ENVELOPE_KEY)) return;
       doc = JSON.parse(text10);
@@ -339148,8 +339411,8 @@ var init_harness_cursor_cloud = __esm({
 });
 
 // cli/harness-cursor-transcripts.ts
-import { createHash as createHash77 } from "node:crypto";
-import { readdirSync as readdirSync47, readFileSync as readFileSync71, realpathSync as realpathSync34, rmSync as rmSync27, statSync as statSync57 } from "node:fs";
+import { createHash as createHash78 } from "node:crypto";
+import { readdirSync as readdirSync48, readFileSync as readFileSync72, realpathSync as realpathSync34, rmSync as rmSync27, statSync as statSync57 } from "node:fs";
 import path62 from "node:path";
 function isDir31(p) {
   try {
@@ -339167,7 +339430,7 @@ function isFile21(p) {
 }
 function entries4(dir) {
   try {
-    return readdirSync47(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() }));
+    return readdirSync48(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() }));
   } catch {
     return [];
   }
@@ -339181,7 +339444,7 @@ function realOf4(p) {
 }
 function readJsonRecord(file3) {
   try {
-    const v = JSON.parse(readFileSync71(file3, "utf8"));
+    const v = JSON.parse(readFileSync72(file3, "utf8"));
     return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
   } catch {
     return null;
@@ -339350,13 +339613,13 @@ function extractCursorAgentStore(file3, out) {
     }
     const sub = meta4.subagentInfo !== null && typeof meta4.subagentInfo === "object" ? meta4.subagentInfo : null;
     const parent = typeof sub?.parentAgentId === "string" && sub.parentAgentId ? sub.parentAgentId : null;
-    return { bytes: readFileSync71(out), agentId: String(meta4.agentId), parentAgentId: parent, workspaces: root.workspaces };
+    return { bytes: readFileSync72(out), agentId: String(meta4.agentId), parentAgentId: parent, workspaces: root.workspaces };
   } finally {
     src.close();
   }
 }
 function md52(s2) {
-  return createHash77("md5").update(s2).digest("hex");
+  return createHash78("md5").update(s2).digest("hex");
 }
 function storeBelongs(dir, resolver, hashes) {
   const meta4 = readJsonRecord(path62.join(dir, STORE_META));
@@ -339513,7 +339776,7 @@ function projectDirOfTranscript(file3) {
 }
 function readText6(file3) {
   try {
-    return readFileSync71(file3, "utf8");
+    return readFileSync72(file3, "utf8");
   } catch {
     return "";
   }
@@ -339533,7 +339796,7 @@ function transcriptFile(file3) {
     file: file3,
     source: "cursor",
     collected_by: "repo-match",
-    bytes: readFileSync71(file3),
+    bytes: readFileSync72(file3),
     keptLines: null,
     droppedLines: null,
     hint: { session_id: ids.session_id, parent_session_id: ids.parent_session_id, agent_id: ids.agent_id }
@@ -339669,7 +339932,7 @@ var init_harness_cursor_transcripts = __esm({
 });
 
 // cli/harness-devin-cloud.ts
-import { mkdirSync as mkdirSync17, readdirSync as readdirSync48, readFileSync as readFileSync72, statSync as statSync58, writeFileSync as writeFileSync19 } from "node:fs";
+import { mkdirSync as mkdirSync17, readdirSync as readdirSync49, readFileSync as readFileSync73, statSync as statSync58, writeFileSync as writeFileSync19 } from "node:fs";
 import path63 from "node:path";
 function repositoryOfRemote(url2) {
   if (!url2) return null;
@@ -339975,7 +340238,7 @@ function recordFilesUnder(p, depth, out) {
   if (!st.isDirectory() || depth < 0) return;
   let names5;
   try {
-    names5 = readdirSync48(p).sort();
+    names5 = readdirSync49(p).sort();
   } catch {
     return;
   }
@@ -339998,7 +340261,7 @@ function fromDirs(dirs, repositories) {
       let bytes;
       let doc;
       try {
-        bytes = readFileSync72(file3);
+        bytes = readFileSync73(file3);
         const text10 = bytes.toString("utf8");
         if (!text10.includes(DEVIN_CLOUD_RECORD_FORMAT)) continue;
         doc = JSON.parse(text10);
@@ -340055,7 +340318,7 @@ var init_harness_devin_cloud = __esm({
 });
 
 // cli/harness-factory-droid.ts
-import { closeSync as closeSync19, openSync as openSync19, readdirSync as readdirSync49, readFileSync as readFileSync73, readSync as readSync17, realpathSync as realpathSync35, statSync as statSync59 } from "node:fs";
+import { closeSync as closeSync20, openSync as openSync20, readdirSync as readdirSync50, readFileSync as readFileSync74, readSync as readSync18, realpathSync as realpathSync35, statSync as statSync59 } from "node:fs";
 import path64 from "node:path";
 function isDir32(p) {
   try {
@@ -340073,7 +340336,7 @@ function realOrSelf24(p) {
 }
 function listDir12(dir) {
   try {
-    return readdirSync49(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync50(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -340137,12 +340400,12 @@ function droidStoreRoots(ctx) {
 function readFirstLine(file3, limit = FIRST_LINE_LIMIT) {
   let fd = null;
   try {
-    fd = openSync19(file3, "r");
+    fd = openSync20(file3, "r");
     const chunks = [];
     let total = 0;
     const buf = Buffer.alloc(65536);
     for (; ; ) {
-      const got = readSync17(fd, buf, 0, buf.length, total);
+      const got = readSync18(fd, buf, 0, buf.length, total);
       if (got === 0) break;
       const part = buf.subarray(0, got);
       const nl = part.indexOf(10);
@@ -340158,7 +340421,7 @@ function readFirstLine(file3, limit = FIRST_LINE_LIMIT) {
   } catch {
     return null;
   } finally {
-    if (fd !== null) closeSync19(fd);
+    if (fd !== null) closeSync20(fd);
   }
 }
 function decode10(bytes) {
@@ -340269,7 +340532,7 @@ function collectFactoryDroid(ctx) {
   for (const c of [...byId.values()].sort((a, b) => a.file < b.file ? -1 : a.file > b.file ? 1 : 0)) {
     let bytes;
     try {
-      bytes = readFileSync73(c.file);
+      bytes = readFileSync74(c.file);
     } catch {
       continue;
     }
@@ -340285,7 +340548,7 @@ function collectFactoryDroid(ctx) {
     let settings;
     let hasSettings = false;
     try {
-      const raw2 = readFileSync73(path64.join(path64.dirname(c.file), settingsFile));
+      const raw2 = readFileSync74(path64.join(path64.dirname(c.file), settingsFile));
       const t = decode10(raw2);
       settings = t === null ? void 0 : JSON.parse(t);
       if (settings !== null && typeof settings === "object" && !Array.isArray(settings)) hasSettings = true;
@@ -340351,7 +340614,7 @@ var init_harness_factory_droid = __esm({
 });
 
 // cli/harness-grok-build.ts
-import { readdirSync as readdirSync50, readFileSync as readFileSync74, realpathSync as realpathSync36, statSync as statSync60 } from "node:fs";
+import { readdirSync as readdirSync51, readFileSync as readFileSync75, realpathSync as realpathSync36, statSync as statSync60 } from "node:fs";
 import path65 from "node:path";
 function isDir33(p) {
   try {
@@ -340376,14 +340639,14 @@ function realOrSelf25(p) {
 }
 function subdirs3(dir) {
   try {
-    return readdirSync50(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    return readdirSync51(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
 }
 function readText7(file3) {
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync74(file3));
+    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync75(file3));
   } catch {
     return null;
   }
@@ -340551,7 +340814,7 @@ function collectGrokBuild(ctx) {
     const updatesFile = path65.join(dir, GROK_UPDATES_FILE);
     let updates;
     try {
-      updates = readFileSync74(updatesFile);
+      updates = readFileSync75(updatesFile);
     } catch {
       empty++;
       continue;
@@ -340632,8 +340895,8 @@ var init_harness_grok_build = __esm({
 });
 
 // cli/harness-jan-agent.ts
-import { createHash as createHash78 } from "node:crypto";
-import { readdirSync as readdirSync51, readFileSync as readFileSync75, realpathSync as realpathSync37, statSync as statSync61 } from "node:fs";
+import { createHash as createHash79 } from "node:crypto";
+import { readdirSync as readdirSync52, readFileSync as readFileSync76, realpathSync as realpathSync37, statSync as statSync61 } from "node:fs";
 import path66 from "node:path";
 function isDir34(p) {
   try {
@@ -340658,14 +340921,14 @@ function realOrSelf26(p) {
 }
 function listDir13(dir) {
   try {
-    return readdirSync51(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync52(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
 }
 function readBytes6(file3) {
   try {
-    return readFileSync75(file3);
+    return readFileSync76(file3);
   } catch {
     return null;
   }
@@ -340787,7 +341050,7 @@ function collectJanAgent(ctx) {
   let legacy = 0;
   const firstSight = (file3, bytes) => {
     const real3 = realOrSelf26(file3);
-    const digest = createHash78("sha256").update(bytes).digest("hex");
+    const digest = createHash79("sha256").update(bytes).digest("hex");
     if (seenReal.has(real3) || seenDigest.has(digest)) return false;
     seenReal.add(real3);
     seenDigest.add(digest);
@@ -340917,7 +341180,7 @@ var init_harness_jan_agent = __esm({
 });
 
 // cli/harness-jules-cloud.ts
-import { readdirSync as readdirSync52, readFileSync as readFileSync76, realpathSync as realpathSync38, statSync as statSync62 } from "node:fs";
+import { readdirSync as readdirSync53, readFileSync as readFileSync77, realpathSync as realpathSync38, statSync as statSync62 } from "node:fs";
 import path67 from "node:path";
 function githubRepoOfRemote(url2) {
   if (url2 === null) return null;
@@ -341083,7 +341346,7 @@ function archiveCandidates(dirs) {
     }
     let names5;
     try {
-      names5 = readdirSync52(abs, { withFileTypes: true }).filter((e6) => e6.isFile() && e6.name.endsWith(".json")).map((e6) => e6.name).sort();
+      names5 = readdirSync53(abs, { withFileTypes: true }).filter((e6) => e6.isFile() && e6.name.endsWith(".json")).map((e6) => e6.name).sort();
     } catch {
       continue;
     }
@@ -341100,7 +341363,7 @@ function collectFromDirs2(dirs, repo, warnings) {
     let bytes;
     let doc;
     try {
-      bytes = readFileSync76(file3);
+      bytes = readFileSync77(file3);
       doc = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
     } catch {
       notArchives++;
@@ -341203,7 +341466,7 @@ var init_harness_jules_cloud = __esm({
 });
 
 // cli/harness-junie.ts
-import { readdirSync as readdirSync53, readFileSync as readFileSync77, realpathSync as realpathSync39, statSync as statSync63 } from "node:fs";
+import { readdirSync as readdirSync54, readFileSync as readFileSync78, realpathSync as realpathSync39, statSync as statSync63 } from "node:fs";
 import path68 from "node:path";
 function isDir35(p) {
   try {
@@ -341228,7 +341491,7 @@ function realOrSelf28(p) {
 }
 function listDirs3(dir) {
   try {
-    return readdirSync53(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    return readdirSync54(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
@@ -341242,7 +341505,7 @@ function decode12(bytes) {
 }
 function readText8(file3) {
   try {
-    return decode12(readFileSync77(file3));
+    return decode12(readFileSync78(file3));
   } catch {
     return null;
   }
@@ -341392,7 +341655,7 @@ function collectJunie(ctx) {
     const loadEvents = () => {
       if (events2 === null) {
         try {
-          events2 = decode12(readFileSync77(path68.join(c.dir, JUNIE_EVENTS_FILE)));
+          events2 = decode12(readFileSync78(path68.join(c.dir, JUNIE_EVENTS_FILE)));
         } catch {
           events2 = null;
         }
@@ -341472,7 +341735,7 @@ var init_harness_junie = __esm({
 });
 
 // cli/harness-kimi-code.ts
-import { readdirSync as readdirSync54, readFileSync as readFileSync78, realpathSync as realpathSync40, statSync as statSync64, openSync as openSync20, readSync as readSync18, closeSync as closeSync20 } from "node:fs";
+import { readdirSync as readdirSync55, readFileSync as readFileSync79, realpathSync as realpathSync40, statSync as statSync64, openSync as openSync21, readSync as readSync19, closeSync as closeSync21 } from "node:fs";
 import path69 from "node:path";
 function isDir36(p) {
   try {
@@ -341497,7 +341760,7 @@ function realOrSelf29(p) {
 }
 function listDir14(dir) {
   try {
-    return readdirSync54(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync55(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -341522,7 +341785,7 @@ function decode13(bytes) {
 }
 function readText9(file3) {
   try {
-    return decode13(readFileSync78(file3));
+    return decode13(readFileSync79(file3));
   } catch {
     return null;
   }
@@ -341598,9 +341861,9 @@ function readSessionState(dir) {
 function head(file3, max2) {
   let fd = null;
   try {
-    fd = openSync20(file3, "r");
+    fd = openSync21(file3, "r");
     const buf = Buffer.alloc(max2);
-    const got = readSync18(fd, buf, 0, max2, 0);
+    const got = readSync19(fd, buf, 0, max2, 0);
     const text10 = buf.subarray(0, got).toString("utf8");
     if (got < max2) return text10;
     const nl = text10.lastIndexOf("\n");
@@ -341608,7 +341871,7 @@ function head(file3, max2) {
   } catch {
     return null;
   } finally {
-    if (fd !== null) closeSync20(fd);
+    if (fd !== null) closeSync21(fd);
   }
 }
 function wireDisclosedCwd(text10) {
@@ -341752,8 +342015,8 @@ var init_harness_kimi_code = __esm({
 });
 
 // cli/harness-kiro.ts
-import { createHash as createHash79 } from "node:crypto";
-import { readdirSync as readdirSync55, readFileSync as readFileSync79, realpathSync as realpathSync41, statSync as statSync65 } from "node:fs";
+import { createHash as createHash80 } from "node:crypto";
+import { readdirSync as readdirSync56, readFileSync as readFileSync80, realpathSync as realpathSync41, statSync as statSync65 } from "node:fs";
 import path70 from "node:path";
 function asRecord20(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -341781,14 +342044,14 @@ function realOrSelf30(p) {
 }
 function listDir15(dir) {
   try {
-    return readdirSync55(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync56(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
 }
 function readBytes7(file3) {
   try {
-    return readFileSync79(file3);
+    return readFileSync80(file3);
   } catch {
     return null;
   }
@@ -342045,7 +342308,7 @@ function collectKiro(ctx) {
   let migrated = 0;
   const firstSight = (file3, bytes) => {
     const real3 = realOrSelf30(file3);
-    const digest = createHash79("sha256").update(bytes).digest("hex");
+    const digest = createHash80("sha256").update(bytes).digest("hex");
     if (seenReal.has(real3) || seenDigest.has(digest)) return false;
     seenReal.add(real3);
     seenDigest.add(digest);
@@ -342182,7 +342445,7 @@ var init_harness_kiro = __esm({
 });
 
 // cli/harness-openhands.ts
-import { readdirSync as readdirSync56, readFileSync as readFileSync80, realpathSync as realpathSync42, statSync as statSync66 } from "node:fs";
+import { readdirSync as readdirSync57, readFileSync as readFileSync81, realpathSync as realpathSync42, statSync as statSync66 } from "node:fs";
 import path71 from "node:path";
 function isDir38(p) {
   try {
@@ -342207,7 +342470,7 @@ function realOrSelf31(p) {
 }
 function listDir16(dir) {
   try {
-    return readdirSync56(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync57(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -342258,7 +342521,7 @@ function decode15(bytes) {
 function readBaseState(dir) {
   let bytes;
   try {
-    bytes = readFileSync80(path71.join(dir, BASE_STATE_FILE));
+    bytes = readFileSync81(path71.join(dir, BASE_STATE_FILE));
   } catch {
     return null;
   }
@@ -342287,7 +342550,7 @@ function readEvents(dir) {
     let bytes;
     let mtimeMs;
     try {
-      bytes = readFileSync80(file3);
+      bytes = readFileSync81(file3);
       mtimeMs = statSync66(file3).mtimeMs;
     } catch {
       continue;
@@ -342308,7 +342571,7 @@ function v0WorkingDir(dir) {
   for (const name2 of v0EventFiles(dir).slice(0, V0_CONTEXT_SCAN)) {
     let text10;
     try {
-      text10 = readFileSync80(path71.join(dir, EVENTS_DIR, name2), "utf8");
+      text10 = readFileSync81(path71.join(dir, EVENTS_DIR, name2), "utf8");
     } catch {
       continue;
     }
@@ -342327,7 +342590,7 @@ function v0WorkingDir(dir) {
 }
 function readText10(file3) {
   try {
-    return decode15(readFileSync80(file3));
+    return decode15(readFileSync81(file3));
   } catch {
     return null;
   }
@@ -342448,7 +342711,7 @@ var init_harness_openhands = __esm({
 });
 
 // cli/harness-openhands-cloud.ts
-import { readFileSync as readFileSync81 } from "node:fs";
+import { readFileSync as readFileSync82 } from "node:fs";
 import path72 from "node:path";
 function nonBlank6(v) {
   return v !== void 0 && v.trim() !== "" ? v.trim() : null;
@@ -342469,7 +342732,7 @@ function openhandsCloudApiKey(home, env) {
   }
   const file3 = path72.join(openhandsPersistenceDir(home, env), "cloud", "api_key.txt");
   try {
-    const v = readFileSync81(file3, "utf8").trim();
+    const v = readFileSync82(file3, "utf8").trim();
     if (v !== "") return { key: v, from: file3 };
   } catch {
   }
@@ -342711,11 +342974,11 @@ var init_harness_openhands_cloud = __esm({
 });
 
 // cli/harness-qoder.ts
-import { readdirSync as readdirSync57, readFileSync as readFileSync82, realpathSync as realpathSync43, statSync as statSync67 } from "node:fs";
+import { readdirSync as readdirSync58, readFileSync as readFileSync83, realpathSync as realpathSync43, statSync as statSync67 } from "node:fs";
 import path73 from "node:path";
 function listDir17(dir) {
   try {
-    return readdirSync57(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    return readdirSync58(dir, { withFileTypes: true }).map((e6) => ({ name: e6.name, dir: e6.isDirectory(), file: e6.isFile() })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   } catch {
     return [];
   }
@@ -342736,7 +342999,7 @@ function realOrSelf32(p) {
 }
 function readText11(file3) {
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync82(file3));
+    return new TextDecoder("utf-8", { fatal: true }).decode(readFileSync83(file3));
   } catch {
     return null;
   }
@@ -342855,7 +343118,7 @@ function collectQoderRoots(roots, resolver, home = null) {
       const t = s2.transcript;
       let named4 = false;
       try {
-        named4 = t !== null && needles.some((n8) => readFileSync82(t).includes(n8));
+        named4 = t !== null && needles.some((n8) => readFileSync83(t).includes(n8));
       } catch {
         named4 = false;
       }
@@ -342945,7 +343208,7 @@ var init_harness_qoder = __esm({
 });
 
 // cli/harness-warp-cloud.ts
-import { mkdirSync as mkdirSync18, readdirSync as readdirSync58, readFileSync as readFileSync83, statSync as statSync68, writeFileSync as writeFileSync20 } from "node:fs";
+import { mkdirSync as mkdirSync18, readdirSync as readdirSync59, readFileSync as readFileSync84, statSync as statSync68, writeFileSync as writeFileSync20 } from "node:fs";
 import path74 from "node:path";
 function warpProtoSchema() {
   if (messageTable === null || enumTable === null) {
@@ -343759,7 +344022,7 @@ function recordFilesUnder2(p, depth, out) {
   if (!st.isDirectory() || depth < 0) return;
   let names5;
   try {
-    names5 = readdirSync58(p).sort();
+    names5 = readdirSync59(p).sort();
   } catch {
     return;
   }
@@ -343792,7 +344055,7 @@ function fromSavedRecords(dirs, ctx, kind, repositories) {
       let bytes;
       let doc;
       try {
-        bytes = readFileSync83(file3);
+        bytes = readFileSync84(file3);
         const text10 = bytes.toString("utf8");
         if (!text10.includes(tag)) continue;
         doc = JSON.parse(text10);
@@ -344336,7 +344599,7 @@ var init_harness_warp_cloud = __esm({
 });
 
 // cli/harness-zazen.ts
-import { readdirSync as readdirSync59, readFileSync as readFileSync84, realpathSync as realpathSync44, statSync as statSync69 } from "node:fs";
+import { readdirSync as readdirSync60, readFileSync as readFileSync85, realpathSync as realpathSync44, statSync as statSync69 } from "node:fs";
 import path75 from "node:path";
 function isDir41(p) {
   try {
@@ -344361,7 +344624,7 @@ function realOrSelf33(p) {
 }
 function listDirs4(dir) {
   try {
-    return readdirSync59(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
+    return readdirSync60(dir, { withFileTypes: true }).filter((e6) => e6.isDirectory()).map((e6) => e6.name).sort();
   } catch {
     return [];
   }
@@ -344409,7 +344672,7 @@ function zazenProjectNames(resolver) {
 }
 function readJson7(file3) {
   try {
-    return JSON.parse(readFileSync84(file3, "utf8"));
+    return JSON.parse(readFileSync85(file3, "utf8"));
   } catch {
     return void 0;
   }
@@ -344493,7 +344756,7 @@ function collectZazen(ctx) {
     let bytes;
     let text10;
     try {
-      bytes = readFileSync84(file3);
+      bytes = readFileSync85(file3);
       text10 = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch {
       unreadable2++;
@@ -344516,7 +344779,7 @@ function collectZazen(ctx) {
       if (doc.length === 0) continue;
       if (!recording2 && isFile30(traceFile)) {
         try {
-          const traceBytes = readFileSync84(traceFile);
+          const traceBytes = readFileSync85(traceFile);
           const traceText = new TextDecoder("utf-8", { fatal: true }).decode(traceBytes);
           const over2 = zazenTraceOverChat(doc, traceText);
           if (over2.system && over2.missingPrompts === 0) {
@@ -344666,7 +344929,7 @@ function zazenSystemlessChats(ctx, sinceMs, cache2 = /* @__PURE__ */ new Map()) 
     if (verdict === null) {
       let text10;
       try {
-        text10 = readFileSync84(trace, "utf8");
+        text10 = readFileSync85(trace, "utf8");
       } catch {
         continue;
       }
@@ -344982,7 +345245,7 @@ var init_harnesses2 = __esm({
 
 // cli/bundle.ts
 import { spawn as spawn6, spawnSync as spawnSync7 } from "node:child_process";
-import { existsSync as existsSync24, mkdirSync as mkdirSync19, mkdtempSync as mkdtempSync13, readdirSync as readdirSync60, readFileSync as readFileSync85, realpathSync as realpathSync45, rmSync as rmSync28, statSync as statSync70, writeFileSync as writeFileSync21 } from "node:fs";
+import { existsSync as existsSync24, mkdirSync as mkdirSync19, mkdtempSync as mkdtempSync13, readdirSync as readdirSync61, readFileSync as readFileSync86, realpathSync as realpathSync45, rmSync as rmSync28, statSync as statSync70, writeFileSync as writeFileSync21 } from "node:fs";
 import os14 from "node:os";
 import path76 from "node:path";
 import { fileURLToPath as fileURLToPath16 } from "node:url";
@@ -345179,7 +345442,7 @@ function readSidecars(owner) {
   for (const found of sidecarsOf2(owner)) {
     if (found.size > MAX_ATTACHMENT_BYTES) continue;
     try {
-      const bytes = readFileSync85(found.file);
+      const bytes = readFileSync86(found.file);
       if (bytes.length > MAX_ATTACHMENT_BYTES || !isContextText(bytes)) continue;
       out.push({ key: found.key, text: bytes.toString("utf8") });
     } catch {
@@ -345430,7 +345693,7 @@ function fitUploadLimit(staged, context, max2 = MAX_TRANSCRIPT_UPLOAD_BYTES, kee
 function readExcludeSpec(file3) {
   let doc;
   try {
-    doc = JSON.parse(readFileSync85(file3, "utf8"));
+    doc = JSON.parse(readFileSync86(file3, "utf8"));
   } catch (err) {
     throw new BundleCliError(`--exclude-turns ${file3}: not readable JSON (${err.message})`);
   }
@@ -345516,7 +345779,7 @@ function redactTerms(terms, files) {
   for (const file3 of files) {
     let text10;
     try {
-      text10 = readFileSync85(file3, "utf8");
+      text10 = readFileSync86(file3, "utf8");
     } catch (err) {
       throw new BundleCliError(`--redact-file ${file3}: not readable (${err.message})`);
     }
@@ -345552,7 +345815,7 @@ function namedSecretsGiven(values, files) {
   for (const file3 of files) {
     let text10;
     try {
-      text10 = readFileSync85(file3, "utf8");
+      text10 = readFileSync86(file3, "utf8");
     } catch (err) {
       throw new BundleCliError(`--redact-secret-file ${file3}: not readable (${err.message})`);
     }
@@ -345570,7 +345833,7 @@ function keypairFileBytes(file3) {
   try {
     const st = statSync70(file3);
     if (!st.isFile() || st.size > KEYPAIR_FILE_MAX_BYTES) return null;
-    const v = JSON.parse(readFileSync85(file3, "utf8"));
+    const v = JSON.parse(readFileSync86(file3, "utf8"));
     if (!Array.isArray(v) || v.length !== 64 || !v.every((b) => Number.isInteger(b) && b >= 0 && b <= 255)) return null;
     return Uint8Array.from(v);
   } catch {
@@ -345593,7 +345856,7 @@ function heldCredentials(env, o3 = {}) {
   }
   const keypairsDir = path76.join(loginDir(credentialsFile), "keypairs");
   try {
-    for (const name2 of readdirSync60(keypairsDir)) files.add(path76.join(keypairsDir, name2));
+    for (const name2 of readdirSync61(keypairsDir)) files.add(path76.join(keypairsDir, name2));
   } catch {
   }
   files.add(path76.resolve(cwd, KIT_KEYPAIR_FILE));
@@ -345849,7 +346112,7 @@ function systemTarGz(tar, stage, entries5, scratch) {
     const retry = flavor === "bsd" ? spawnSync7(tar, ["--numeric-owner", "-czf", out, "-T", list2], run3) : r;
     if (retry.status !== 0) throw new BundleCliError(`${tar} failed: ${(retry.stderr || r.stderr || "").trim().split("\n")[0]}`);
   }
-  return readFileSync85(path76.join(scratch, "bundle.tar.gz"));
+  return readFileSync86(path76.join(scratch, "bundle.tar.gz"));
 }
 function checkBundle(gz) {
   if (gz.length > MAX_TRANSCRIPT_UPLOAD_BYTES) throw new BundleCliError(`the bundle is ${gz.length} bytes, over the ${MAX_TRANSCRIPT_UPLOAD_BYTES}-byte upload limit`);
@@ -346025,7 +346288,7 @@ function routeAntigravityStreams(opts) {
     let text10 = null;
     if (!skipped) {
       try {
-        if (statSync70(file3).isFile()) text10 = new TextDecoder("utf-8").decode(readFileSync85(file3));
+        if (statSync70(file3).isFile()) text10 = new TextDecoder("utf-8").decode(readFileSync86(file3));
       } catch {
         text10 = null;
       }
@@ -346111,11 +346374,11 @@ function kitOpening(kitJson = new URL("../kit.json", import.meta.url)) {
   let doc;
   try {
     const file3 = typeof kitJson === "string" ? kitJson : fileURLToPath16(kitJson);
-    const files = JSON.parse(readFileSync85(file3, "utf8"))?.files;
+    const files = JSON.parse(readFileSync86(file3, "utf8"))?.files;
     const listed4 = new Set(Array.isArray(files) ? files.map((f) => f !== null && typeof f === "object" ? f.path : null) : []);
     const name2 = KIT_COMPETITION_FILES.find((n8) => listed4.has(n8));
     if (name2 === void 0) return null;
-    const text10 = readFileSync85(path76.join(path76.dirname(file3), name2), "utf8");
+    const text10 = readFileSync86(path76.join(path76.dirname(file3), name2), "utf8");
     doc = name2.endsWith(".json") ? JSON.parse(text10) : (0, import_yaml6.parse)(text10, { schema: "core", maxAliasCount: 0, logLevel: "error" });
   } catch {
     return null;
@@ -346184,7 +346447,7 @@ function packSources(o3) {
   const read = readCompressRecords(state);
   if (read.problem !== null) o3.warnings.push(`the records ${CLI} compress keeps: ${read.problem}; no pack source is taken from it (--compress-source <entry>=<file> names one by hand)`);
   const heads = /* @__PURE__ */ new Map();
-  const headOf = (rel) => {
+  const headOf2 = (rel) => {
     if (!heads.has(rel)) heads.set(rel, o3.repo.commit === null ? null : headFileBytes(top, rel));
     return heads.get(rel);
   };
@@ -346194,7 +346457,7 @@ function packSources(o3) {
     if (!isInside(r.entry, top) || pathKey2(r.entry) === pathKey2(top)) continue;
     const rel = path76.relative(top, r.entry).split(path76.sep).join("/");
     if (packRepoPathIssue(rel) !== null || chosen.has(rel)) continue;
-    const head2 = headOf(rel);
+    const head2 = headOf2(rel);
     if (head2 !== null && sha256Hex3(head2) === r.entry_sha256) chosen.set(rel, { file: r.source, from: "compress" });
     else if (!stale.has(rel)) stale.set(rel, r.entry_sha256);
   }
@@ -346204,7 +346467,7 @@ function packSources(o3) {
   }
   for (const [rel, sha] of stale) {
     if (chosen.has(rel)) continue;
-    const head2 = headOf(rel);
+    const head2 = headOf2(rel);
     o3.warnings.push(
       `${CLI} compress wrote ${rel} (sha256 ${sha}), but ${rel} at HEAD is ${head2 === null ? "not there" : `other bytes (sha256 ${sha256Hex3(head2)})`}, so no source is sent for it: if ${rel} is packed, commit the ${rel} it wrote and bundle again, or name its source with --compress-source ${rel}=<source>`
     );
@@ -346241,7 +346504,7 @@ function packSources(o3) {
     let bytes;
     try {
       if (!statSync70(real3).isFile()) throw new Error("not a regular file");
-      bytes = readFileSync85(real3);
+      bytes = readFileSync86(real3);
     } catch (err) {
       if (c.from === "flag") throw new BundleCliError(`${how2}: ${err.message}`);
       o3.warnings.push(`${how2}, ${sourcePath}, cannot be read (${err.message}), so it is not sent`);
@@ -346255,7 +346518,7 @@ function packSources(o3) {
       o3.warnings.push(`${how2}, ${sourcePath}, is not sent: a bundle carries at most ${MAX_PACKS} pack sources`);
       continue;
     }
-    const head2 = headOf(entry2);
+    const head2 = headOf2(entry2);
     let verified = false;
     if (head2 === null) {
       o3.warnings.push(`${entry2} is not a file at the repository's HEAD${o3.repo.commit === null ? " (no commit yet)" : ""}, so its source ${sourcePath} packs into nothing the site will see: commit the ${entry2} ${CLI} compress wrote (${sourcePath} is sent all the same)`);
@@ -346521,7 +346784,7 @@ function parseMcpSpec(spec) {
 function readMcpFile(file3) {
   let doc;
   try {
-    doc = JSON.parse(readFileSync85(file3, "utf8").replace(/^\uFEFF/, ""));
+    doc = JSON.parse(readFileSync86(file3, "utf8").replace(/^\uFEFF/, ""));
   } catch (err) {
     throw new BundleCliError(`--mcp-file ${file3}: not readable JSON (${err.message})`);
   }
@@ -346570,7 +346833,7 @@ function readRunRecordFlags(f) {
   if (f.promptFile !== void 0) {
     let text10;
     try {
-      text10 = readFileSync85(f.promptFile, "utf8");
+      text10 = readFileSync86(f.promptFile, "utf8");
     } catch (err) {
       throw new BundleCliError(`--prompt-file ${f.promptFile}: not readable (${err.message})`);
     }
@@ -348050,8 +348313,8 @@ var init_bundle3 = __esm({
 });
 
 // cli/gate-precheck.ts
-import { createHash as createHash80 } from "node:crypto";
-import { mkdtempSync as mkdtempSync14, readFileSync as readFileSync86, rmSync as rmSync29 } from "node:fs";
+import { createHash as createHash81 } from "node:crypto";
+import { mkdtempSync as mkdtempSync14, readFileSync as readFileSync87, rmSync as rmSync29 } from "node:fs";
 import os15 from "node:os";
 import path77 from "node:path";
 import { pathToFileURL as pathToFileURL4 } from "node:url";
@@ -348061,10 +348324,10 @@ function kitBaseOf(kit, files = null) {
   for (const f of kit.manifest.files) {
     const isStarter = f.path.startsWith(starter) && f.path.length > starter.length;
     if (!isStarter && (KIT_BASE_SKIP.some((d) => f.path.startsWith(d)) || languageOf2(f.path) === null)) continue;
-    out.set(f.path, new Uint8Array(readFileSync86(path77.join(kit.dir, ...f.path.split("/")))));
+    out.set(f.path, new Uint8Array(readFileSync87(path77.join(kit.dir, ...f.path.split("/")))));
   }
   if (files === null) return out;
-  for (const [key3, bytes] of kitRootBaseOf(kit, files)) out.set(out.has(key3) ? `${key3}#${createHash80("sha256").update(bytes).digest("hex")}` : key3, bytes);
+  for (const [key3, bytes] of kitRootBaseOf(kit, files)) out.set(out.has(key3) ? `${key3}#${createHash81("sha256").update(bytes).digest("hex")}` : key3, bytes);
   return out;
 }
 function isKitRootFile(p) {
@@ -348074,18 +348337,18 @@ function kitRootBaseOf(kit, files) {
   const out = /* @__PURE__ */ new Map();
   let manifest2;
   try {
-    manifest2 = new Uint8Array(readFileSync86(path77.join(kit.dir, KIT_FILE)));
+    manifest2 = new Uint8Array(readFileSync87(path77.join(kit.dir, KIT_FILE)));
   } catch {
     return out;
   }
-  const manifestSha = createHash80("sha256").update(manifest2).digest("hex");
+  const manifestSha = createHash81("sha256").update(manifest2).digest("hex");
   const held4 = new Set(files.filter((f) => f.kind === "file").map((f) => f.sha256));
   if (!files.some((f) => f.kind === "file" && f.sha256 === manifestSha && (f.path === KIT_FILE || f.path.endsWith(`/${KIT_FILE}`)))) return out;
   out.set(KIT_FILE, manifest2);
   for (const f of kit.manifest.files) {
     if (!isKitRootFile(f.path) || out.has(f.path)) continue;
-    const bytes = new Uint8Array(readFileSync86(path77.join(kit.dir, ...f.path.split("/"))));
-    if (held4.has(createHash80("sha256").update(bytes).digest("hex"))) out.set(f.path, bytes);
+    const bytes = new Uint8Array(readFileSync87(path77.join(kit.dir, ...f.path.split("/"))));
+    if (held4.has(createHash81("sha256").update(bytes).digest("hex"))) out.set(f.path, bytes);
   }
   return new Map([...out].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 }
@@ -348377,8 +348640,8 @@ var init_terms = __esm({
 });
 
 // cli/sign-entry.ts
-import { createHash as createHash81 } from "node:crypto";
-import { readFileSync as readFileSync87 } from "node:fs";
+import { createHash as createHash82 } from "node:crypto";
+import { readFileSync as readFileSync88 } from "node:fs";
 function uploadTranscriptsSha256(o3) {
   if (o3.bundle !== void 0 && o3.bundle !== "") return transcriptsSha2562({ bundleSha256: fileSha2563(o3.bundle), files: null });
   return transcriptsSha2562({ bundleSha256: null, files: (o3.transcripts ?? []).map((f) => ({ sha256: fileSha2563(f) })) });
@@ -348457,7 +348720,7 @@ var init_sign_entry = __esm({
     SignEntryError = class extends Error {
       name = "SignEntryError";
     };
-    fileSha2563 = (file3) => createHash81("sha256").update(readFileSync87(file3)).digest("hex");
+    fileSha2563 = (file3) => createHash82("sha256").update(readFileSync88(file3)).digest("hex");
   }
 });
 
@@ -348511,7 +348774,7 @@ var init_watched_stores = __esm({
 });
 
 // cli/seal-narrow.ts
-import { closeSync as closeSync21, lstatSync as lstatSync21, openSync as openSync21, readSync as readSync19, realpathSync as realpathSync47, statSync as statSync71 } from "node:fs";
+import { closeSync as closeSync22, lstatSync as lstatSync21, openSync as openSync22, readSync as readSync20, realpathSync as realpathSync47, statSync as statSync71 } from "node:fs";
 import os16 from "node:os";
 import path78 from "node:path";
 function earliestDatedMs(parsed5) {
@@ -348555,7 +348818,7 @@ function storeChangedAt(s2) {
 function headFirstDatedMs(file3, source2, headBytes2, scratch) {
   let fd;
   try {
-    fd = openSync21(file3, "r");
+    fd = openSync22(file3, "r");
   } catch {
     return null;
   }
@@ -348564,7 +348827,7 @@ function headFirstDatedMs(file3, source2, headBytes2, scratch) {
     const buf = Buffer.alloc(headBytes2);
     let got = 0;
     while (got < headBytes2) {
-      const n8 = readSync19(fd, buf, got, headBytes2 - got, got);
+      const n8 = readSync20(fd, buf, got, headBytes2 - got, got);
       if (n8 === 0) break;
       got += n8;
     }
@@ -348572,7 +348835,7 @@ function headFirstDatedMs(file3, source2, headBytes2, scratch) {
   } catch {
     return null;
   } finally {
-    closeSync21(fd);
+    closeSync22(fd);
   }
   if (isGzip(head2) || isZstdStream(head2)) return null;
   const end = head2.lastIndexOf(10);
@@ -349257,8 +349520,8 @@ setInterval(() => {
 
 // cli/record.ts
 import { spawn as spawn8 } from "node:child_process";
-import { createHash as createHash82, randomBytes as randomBytes21 } from "node:crypto";
-import { chmodSync as chmodSync8, closeSync as closeSync22, existsSync as existsSync25, fstatSync as fstatSync2, fsyncSync, lstatSync as lstatSync22, mkdirSync as mkdirSync20, mkdtempSync as mkdtempSync15, openSync as openSync22, readdirSync as readdirSync61, readFileSync as readFileSync88, readlinkSync as readlinkSync2, readSync as readSync20, realpathSync as realpathSync48, renameSync as renameSync5, rmSync as rmSync30, statSync as statSync72, utimesSync, writeFileSync as writeFileSync22 } from "node:fs";
+import { createHash as createHash83, randomBytes as randomBytes21 } from "node:crypto";
+import { chmodSync as chmodSync8, closeSync as closeSync23, existsSync as existsSync25, fstatSync as fstatSync2, fsyncSync, lstatSync as lstatSync22, mkdirSync as mkdirSync20, mkdtempSync as mkdtempSync15, openSync as openSync23, readdirSync as readdirSync62, readFileSync as readFileSync89, readlinkSync as readlinkSync2, readSync as readSync21, realpathSync as realpathSync48, renameSync as renameSync5, rmSync as rmSync30, statSync as statSync72, utimesSync, writeFileSync as writeFileSync22 } from "node:fs";
 import os17 from "node:os";
 import path80 from "node:path";
 import { fileURLToPath as fileURLToPath18 } from "node:url";
@@ -349362,7 +349625,7 @@ function recordingsStatePath(env, home) {
 function readSavedRecordings(file3) {
   let parsed5;
   try {
-    parsed5 = JSON.parse(readFileSync88(file3, "utf8"));
+    parsed5 = JSON.parse(readFileSync89(file3, "utf8"));
   } catch {
     return [];
   }
@@ -349392,7 +349655,7 @@ function readLeafLog(file3) {
   const chunks = [];
   let text10 = "";
   try {
-    text10 = readFileSync88(file3, "utf8");
+    text10 = readFileSync89(file3, "utf8");
   } catch {
     text10 = "";
   }
@@ -349430,7 +349693,7 @@ function readLock(file3) {
   let text10;
   try {
     mtimeMs = statSync72(file3).mtimeMs;
-    text10 = readFileSync88(file3, "utf8");
+    text10 = readFileSync89(file3, "utf8");
   } catch {
     return null;
   }
@@ -349464,7 +349727,7 @@ function requestStop(receipts, id4, holder) {
 }
 function stopRequestToken(file3) {
   try {
-    const v = JSON.parse(readFileSync88(file3, "utf8"));
+    const v = JSON.parse(readFileSync89(file3, "utf8"));
     return typeof v.token === "string" ? v.token : null;
   } catch {
     return null;
@@ -349478,7 +349741,7 @@ function takeRecordingLock(receipts, id4, o3 = {}) {
   for (let attempt = 0; attempt < 3; attempt++) {
     let fd;
     try {
-      fd = openSync22(file3, "wx", 384);
+      fd = openSync23(file3, "wx", 384);
     } catch (err) {
       if (err.code !== "EEXIST") throw err;
       const held5 = readLock(file3);
@@ -349491,7 +349754,7 @@ function takeRecordingLock(receipts, id4, o3 = {}) {
 `);
       fsyncSync(fd);
     } finally {
-      closeSync22(fd);
+      closeSync23(fd);
     }
     syncDir3(path80.dirname(file3));
     if (onStop !== void 0) rmSync30(stop, { force: true });
@@ -349538,12 +349801,12 @@ function writePrivate(file3, text10) {
   const dir = path80.dirname(file3);
   mkdirSync20(dir, { recursive: true, mode: 448 });
   const tmp = `${file3}.${process.pid}.tmp`;
-  const fd = openSync22(tmp, "w", 384);
+  const fd = openSync23(tmp, "w", 384);
   try {
     writeFileSync22(fd, text10);
     fsyncSync(fd);
   } finally {
-    closeSync22(fd);
+    closeSync23(fd);
   }
   chmodSync8(tmp, 384);
   renameSync5(tmp, file3);
@@ -349551,25 +349814,25 @@ function writePrivate(file3, text10) {
 }
 function appendDurably(file3, text10) {
   const made = !existsSync25(file3);
-  const fd = openSync22(file3, "a", 384);
+  const fd = openSync23(file3, "a", 384);
   try {
     writeFileSync22(fd, text10);
     fsyncSync(fd);
   } finally {
-    closeSync22(fd);
+    closeSync23(fd);
   }
   if (made) syncDir3(path80.dirname(file3));
 }
 function syncDir3(dir) {
   if (process.platform === "win32") return;
-  const fd = openSync22(dir, "r");
+  const fd = openSync23(dir, "r");
   try {
     fsyncSync(fd);
   } catch (err) {
     const code2 = err.code;
     if (code2 !== "EINVAL" && code2 !== "ENOTSUP") throw err;
   } finally {
-    closeSync22(fd);
+    closeSync23(fd);
   }
 }
 function repoKeyOf2(dir, env = process.env) {
@@ -349661,9 +349924,9 @@ function treeFileDigest(abs, budget) {
     return null;
   }
   if (!st.isSymbolicLink() && !st.isFile()) return null;
-  const bytes = st.isSymbolicLink() ? readTreeFile(() => readlinkSync2(abs, { encoding: "buffer" }), budget) : readTreeFile(() => readFileSync88(abs), budget);
+  const bytes = st.isSymbolicLink() ? readTreeFile(() => readlinkSync2(abs, { encoding: "buffer" }), budget) : readTreeFile(() => readFileSync89(abs), budget);
   if (bytes === null || !Buffer.isBuffer(bytes)) return bytes;
-  return createHash82("sha256").update(bytes).digest("hex");
+  return createHash83("sha256").update(bytes).digest("hex");
 }
 function treeFileSha256(abs) {
   const d = treeFileDigest(abs, { leftMs: TREE_READ_RETRY_BUDGET_MS });
@@ -349689,7 +349952,7 @@ function countsTowardAuthorship(abs, rel, sha, budget = { leftMs: TREE_READ_RETR
   if (!st.isFile()) return false;
   if (rule === "vendored" && vendoredExcluded({ path: rel, kind: "file", sha256: sha })) return false;
   const whole2 = st.size <= COUNTED_READ_BYTES;
-  const read = readTreeFile(() => whole2 ? readFileSync88(abs) : readRange2(abs, 0, COUNTED_READ_BYTES), budget);
+  const read = readTreeFile(() => whole2 ? readFileSync89(abs) : readRange2(abs, 0, COUNTED_READ_BYTES), budget);
   if (read === null || !Buffer.isBuffer(read)) return false;
   let bytes = read;
   if (!whole2) bytes = bytes.subarray(0, bytes.lastIndexOf(10) + 1);
@@ -349729,7 +349992,7 @@ function kitBaseDigests(kitDir2, competition2) {
 function kitRootDigests(kitDir2, competition2) {
   const read = kitOfCompetition(kitDir2, competition2);
   if (read === null) return null;
-  const manifest2 = createHash82("sha256").update(read.json).digest("hex");
+  const manifest2 = createHash83("sha256").update(read.json).digest("hex");
   const digests = /* @__PURE__ */ new Set([manifest2]);
   for (const f of read.manifest.files) {
     const p = f.path;
@@ -349743,7 +350006,7 @@ function kitOfCompetition(kitDir2, competition2) {
 }
 function kitBundleRead(kitDir2, competition2) {
   try {
-    const json5 = readFileSync88(path80.join(kitDir2, KIT_FILE));
+    const json5 = readFileSync89(path80.join(kitDir2, KIT_FILE));
     const parsed5 = KitManifest.safeParse(normalizeKitJson(JSON.parse(json5.toString("utf8"))));
     if (!parsed5.success) return null;
     const manifest2 = parsed5.data;
@@ -349751,10 +350014,10 @@ function kitBundleRead(kitDir2, competition2) {
     const listed4 = new Set(manifest2.files.map((f) => f.path));
     let bundle2;
     if (listed4.has(KIT_COMPETITION_JSON)) {
-      const v = validateBundle(JSON.parse(readFileSync88(path80.join(kitDir2, KIT_COMPETITION_JSON), "utf8")));
+      const v = validateBundle(JSON.parse(readFileSync89(path80.join(kitDir2, KIT_COMPETITION_JSON), "utf8")));
       if (!v.ok) return null;
       bundle2 = v.bundle;
-    } else if (listed4.has(KIT_COMPETITION_YAML)) bundle2 = parseCompetitionYaml(readFileSync88(path80.join(kitDir2, KIT_COMPETITION_YAML), "utf8"), KIT_COMPETITION_YAML);
+    } else if (listed4.has(KIT_COMPETITION_YAML)) bundle2 = parseCompetitionYaml(readFileSync89(path80.join(kitDir2, KIT_COMPETITION_YAML), "utf8"), KIT_COMPETITION_YAML);
     else return null;
     if (bundleSha256(bundle2) !== manifest2.bundle_sha256 || bundle2.competition.slug !== competition2) return null;
     return { json: json5, manifest: manifest2, bundle: bundle2 };
@@ -349828,18 +350091,18 @@ function idKey2(id4) {
 }
 function readRange2(file3, start, end) {
   if (end <= start) return Buffer.alloc(0);
-  const fd = openSync22(file3, "r");
+  const fd = openSync23(file3, "r");
   try {
     const buf = Buffer.alloc(end - start);
     let n8 = 0;
     while (n8 < buf.length) {
-      const got = readSync20(fd, buf, n8, buf.length - n8, start + n8);
+      const got = readSync21(fd, buf, n8, buf.length - n8, start + n8);
       if (got <= 0) break;
       n8 += got;
     }
     return buf.subarray(0, n8);
   } finally {
-    closeSync22(fd);
+    closeSync23(fd);
   }
 }
 function realOrSelf37(p) {
@@ -350006,12 +350269,12 @@ function splitComplete(raw2, decode16, carry) {
 }
 function countLines3(file3, size, decode16) {
   if (decode16 === "dsh-zstd") return lineRecords(splitComplete(readRange2(file3, 0, size), decode16, Buffer.alloc(0)).complete).length;
-  const fd = openSync22(file3, "r");
+  const fd = openSync23(file3, "r");
   try {
     const buf = Buffer.alloc(Math.min(size, 4 * 1024 * 1024));
     let n8 = 0;
     for (let at2 = 0; at2 < size; ) {
-      const got = readSync20(fd, buf, 0, Math.min(buf.length, size - at2), at2);
+      const got = readSync21(fd, buf, 0, Math.min(buf.length, size - at2), at2);
       if (got <= 0) break;
       const block2 = buf.subarray(0, got);
       for (let i = block2.indexOf(10); i !== -1; i = block2.indexOf(10, i + 1)) n8++;
@@ -350019,7 +350282,7 @@ function countLines3(file3, size, decode16) {
     }
     return n8;
   } finally {
-    closeSync22(fd);
+    closeSync23(fd);
   }
 }
 function inOrder(want, have) {
@@ -350418,7 +350681,7 @@ async function letGo(receipts, id4, sleep8) {
 function recordingsBeside(receipts) {
   let names5;
   try {
-    names5 = readdirSync61(path80.dirname(receipts));
+    names5 = readdirSync62(path80.dirname(receipts));
   } catch {
     return [];
   }
@@ -350430,7 +350693,7 @@ function recordingsBeside(receipts) {
   return [...ids].sort().map((id4) => {
     let competition2 = null;
     try {
-      const v = JSON.parse(readFileSync88(recordingStateFiles(receipts, id4).state, "utf8"));
+      const v = JSON.parse(readFileSync89(recordingStateFiles(receipts, id4).state, "utf8"));
       if (typeof v.competition === "string") competition2 = v.competition;
     } catch {
     }
@@ -350822,7 +351085,7 @@ var init_record2 = __esm({
         const files = recordingStateFiles(receipts, id4);
         let state;
         try {
-          state = JSON.parse(readFileSync88(files.state, "utf8"));
+          state = JSON.parse(readFileSync89(files.state, "utf8"));
         } catch {
           return null;
         }
@@ -351445,7 +351708,7 @@ var init_record2 = __esm({
         s2.lines = 0;
         s2.consumed = 0;
         s2.carry = Buffer.alloc(0);
-        s2.hash = createHash82("sha256");
+        s2.hash = createHash83("sha256");
         s2.tail = Buffer.alloc(0);
         s2.lastId = null;
         s2.startUnread = true;
@@ -351499,7 +351762,7 @@ var init_record2 = __esm({
           consumed: 0,
           lines: 0,
           carry: Buffer.alloc(0),
-          hash: createHash82("sha256"),
+          hash: createHash83("sha256"),
           tail: Buffer.alloc(0),
           lastId: null,
           pending: null,
@@ -351599,7 +351862,7 @@ var init_record2 = __esm({
         s2.lines = locators.length;
         s2.consumed = split3.consumed;
         s2.carry = split3.carry;
-        s2.hash = createHash82("sha256").update(raw2.subarray(0, split3.consumed));
+        s2.hash = createHash83("sha256").update(raw2.subarray(0, split3.consumed));
         s2.tail = Buffer.from(raw2.subarray(0, split3.consumed).subarray(-SAMPLE_BYTES));
         if (split3.error !== void 0) s2.dropped = true;
         return locators;
@@ -352062,7 +352325,7 @@ var init_record2 = __esm({
         const sample = readRange2(s2.ref.path, s2.consumed - s2.tail.length, s2.consumed);
         if (!sample.equals(s2.tail)) return false;
         if (!full) return true;
-        return createHash82("sha256").update(readRange2(s2.ref.path, 0, s2.consumed)).digest("hex") === s2.hash.copy().digest("hex");
+        return createHash83("sha256").update(readRange2(s2.ref.path, 0, s2.consumed)).digest("hex") === s2.hash.copy().digest("hex");
       }
       /** A JSONL store read whole: its complete lines' stable bytes, and the state reading through them leaves. */
       readWhole(ref) {
@@ -352115,7 +352378,7 @@ var init_record2 = __esm({
         s2.lines = now.lines.length;
         s2.consumed = now.split.consumed;
         s2.carry = now.split.carry;
-        s2.hash = createHash82("sha256").update(now.raw.subarray(0, now.split.consumed));
+        s2.hash = createHash83("sha256").update(now.raw.subarray(0, now.split.consumed));
         s2.tail = Buffer.from(now.raw.subarray(0, now.split.consumed).subarray(-SAMPLE_BYTES));
         s2.lastId = now.id;
         if (!rotated && s2.vanished) {
@@ -352553,8 +352816,8 @@ var init_record2 = __esm({
 });
 
 // cli/submit.ts
-import { createHash as createHash83 } from "node:crypto";
-import { accessSync as accessSync2, constants as fsConstants4, createReadStream as createReadStream7, existsSync as existsSync26, mkdirSync as mkdirSync21, mkdtempSync as mkdtempSync16, openAsBlob, readFileSync as readFileSync89, realpathSync as realpathSync49, rmSync as rmSync31, statSync as statSync73, writeFileSync as writeFileSync23 } from "node:fs";
+import { createHash as createHash84 } from "node:crypto";
+import { accessSync as accessSync2, constants as fsConstants4, createReadStream as createReadStream7, existsSync as existsSync26, mkdirSync as mkdirSync21, mkdtempSync as mkdtempSync16, openAsBlob, readFileSync as readFileSync90, realpathSync as realpathSync49, rmSync as rmSync31, statSync as statSync73, writeFileSync as writeFileSync23 } from "node:fs";
 import { homedir as homedir3, tmpdir as tmpdir7 } from "node:os";
 import path81 from "node:path";
 import { fileURLToPath as fileURLToPath19 } from "node:url";
@@ -352571,7 +352834,7 @@ function httpOrigin(value) {
 function kitSiteOrigin(file3 = new URL(`./${KIT_SITE_FILE}`, import.meta.url)) {
   let raw2;
   try {
-    raw2 = JSON.parse(readFileSync89(file3, "utf8"));
+    raw2 = JSON.parse(readFileSync90(file3, "utf8"));
   } catch {
     return null;
   }
@@ -352747,7 +353010,7 @@ function readBeaconRoot(repo, commit, env = gitEnv()) {
 }
 function sha256File(file3) {
   return new Promise((resolve22, reject) => {
-    const h = createHash83("sha256");
+    const h = createHash84("sha256");
     createReadStream7(file3).on("data", (c) => h.update(c)).on("error", reject).on("end", () => resolve22(h.digest("hex")));
   });
 }
@@ -353232,7 +353495,7 @@ function readUpload(file3, what) {
   }
   if (!st.isFile()) throw new SubmitError(`${what} ${file3}: not a regular file`);
   if (st.size > MAX_TRANSCRIPT_UPLOAD_BYTES) throw new SubmitError(`${what} ${file3}: ${st.size} bytes, over the ${MAX_TRANSCRIPT_UPLOAD_BYTES}-byte limit`);
-  return { name: path81.basename(file3), bytes: readFileSync89(file3) };
+  return { name: path81.basename(file3), bytes: readFileSync90(file3) };
 }
 function submissionForm(o3) {
   if (!Slug.safeParse(o3.competition).success) throw new SubmitError(`--competition ${o3.competition}: expected a competition slug`);
@@ -353513,7 +353776,7 @@ function witnessLagOf(r) {
 function firstDatedOfFile(source2, file3, scratch) {
   let parsed5;
   try {
-    parsed5 = parseStaged(source2, decompressLog(readFileSync89(file3), file3), path81.basename(file3), scratch);
+    parsed5 = parseStaged(source2, decompressLog(readFileSync90(file3), file3), path81.basename(file3), scratch);
   } catch {
     return null;
   }
@@ -353692,10 +353955,10 @@ async function recordingRunFile(o3, recorded, limits = DEFAULT_CONTEXT_LIMITS) {
         storeOf.set(s2.files[0], s2.files[0]);
         continue;
       }
-      const parts3 = s2.files.map((f) => ({ name: path81.basename(f), lines: readFileSync89(f, "utf8").split("\n") }));
+      const parts3 = s2.files.map((f) => ({ name: path81.basename(f), lines: readFileSync90(f, "utf8").split("\n") }));
       const archive = path81.join(scratch, String(i), `${path81.basename(s2.files.at(-1)).replace(/\.jsonl\.1$/, ".jsonl")}`);
       mkdirSync21(path81.dirname(archive), { recursive: true, mode: 448 });
-      writeFileSync23(archive, superbotArchiveText(s2.meta === null ? null : readFileSync89(s2.meta, "utf8"), parts3), { mode: 384 });
+      writeFileSync23(archive, superbotArchiveText(s2.meta === null ? null : readFileSync90(s2.meta, "utf8"), parts3), { mode: 384 });
       storeOf.set(archive, s2.files[0]);
     }
     const named3 = o3.parentSessions ?? [];
@@ -353707,7 +353970,7 @@ async function recordingRunFile(o3, recorded, limits = DEFAULT_CONTEXT_LIMITS) {
     const chain = parentChatsOf2({
       evidence: [...storeOf.keys()].flatMap((file4) => {
         try {
-          return [{ file: file4, bytes: readFileSync89(file4) }];
+          return [{ file: file4, bytes: readFileSync90(file4) }];
         } catch {
           return [];
         }
@@ -353765,7 +354028,7 @@ async function recordingRunFile(o3, recorded, limits = DEFAULT_CONTEXT_LIMITS) {
     const run3 = { ...worked, record: record7, prompt: record7.prompt };
     const evidence = [...storeOf].flatMap(([read, store]) => {
       try {
-        const bytes2 = readFileSync89(read);
+        const bytes2 = readFileSync90(read);
         const source2 = detectSource(read, bytes2);
         return source2 === "superbot" ? [{ file: store, source: source2, parsed: parseStaged(source2, bytes2, path81.basename(read), scratch) }] : [];
       } catch {
@@ -353881,7 +354144,7 @@ function strictContextParts(i) {
     try {
       if (statSync73(file3).size > caps.sessionBytes * 2) continue;
       const name3 = path81.basename(file3).replace(/\.(?:gz|zst|zstd)$/i, "");
-      const bytes = decompressLog(readFileSync89(file3), file3, caps.sessionBytes * 2);
+      const bytes = decompressLog(readFileSync90(file3), file3, caps.sessionBytes * 2);
       const source2 = detectSource(name3, bytes);
       sessions.push({ file: file3, name: name3, source: source2, bytes, parsed: parseStaged(source2, bytes, name3, i.scratch) });
     } catch {
@@ -354207,7 +354470,7 @@ function looseInside(run3, files) {
     if (starter === null) continue;
     let text10;
     try {
-      text10 = dshTextOf(readFileSync89(starter.file));
+      text10 = dshTextOf(readFileSync90(starter.file));
     } catch {
       text10 = null;
     }
@@ -354254,7 +354517,7 @@ function antigravityRecordedDocuments(files, o3) {
       }
       let transcript;
       try {
-        transcript = readFileSync89(w.file, "utf8");
+        transcript = readFileSync90(w.file, "utf8");
       } catch {
         continue;
       }
@@ -354541,7 +354804,7 @@ function kitCliSha256Of(doc) {
 function kitCopyFactsOf(kitJson) {
   let bytes;
   try {
-    bytes = readFileSync89(kitJson);
+    bytes = readFileSync90(kitJson);
   } catch {
     return null;
   }
@@ -356262,7 +356525,7 @@ var init_status = __esm({
 });
 
 // cli/register.ts
-import { chmodSync as chmodSync9, existsSync as existsSync27, mkdirSync as mkdirSync22, readFileSync as readFileSync90, renameSync as renameSync6, rmSync as rmSync32, writeFileSync as writeFileSync24 } from "node:fs";
+import { chmodSync as chmodSync9, existsSync as existsSync27, mkdirSync as mkdirSync22, readFileSync as readFileSync91, renameSync as renameSync6, rmSync as rmSync32, writeFileSync as writeFileSync24 } from "node:fs";
 import { homedir as homedir4 } from "node:os";
 import { dirname as dirname13, join as join48, resolve as resolve16 } from "node:path";
 function keyStatementOf(methods) {
@@ -356343,7 +356606,7 @@ function storedDelegationOf(access2, stored) {
 function readCredentials(file3) {
   let text10;
   try {
-    text10 = readFileSync90(file3, "utf8");
+    text10 = readFileSync91(file3, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") return emptyCredentials();
     throw new RegisterError(`cannot read the credentials file ${file3}: ${err.message}`);
@@ -356404,7 +356667,7 @@ function originKey(origin) {
 function kitSiteFirstOrigin(file3 = new URL(`./${KIT_SITE_FILE}`, import.meta.url)) {
   let raw2;
   try {
-    raw2 = JSON.parse(readFileSync90(file3, "utf8"));
+    raw2 = JSON.parse(readFileSync91(file3, "utf8"));
   } catch {
     return null;
   }
@@ -359652,7 +359915,7 @@ var init_house = __esm({
 });
 
 // server/repos/known-sdk.ts
-import { readFileSync as readFileSync92 } from "node:fs";
+import { readFileSync as readFileSync93 } from "node:fs";
 function isStableSdkVersion(version4) {
   return STABLE_VERSION.test(version4) && version4.split(".").every((p) => Number.isSafeInteger(Number(p)));
 }
@@ -359752,7 +360015,7 @@ function knownSdkIndexOf(doc) {
   return Object.freeze({ doc, releasesOf: (sha25611) => by.get(sha25611) ?? none2 });
 }
 function knownSdkIndex() {
-  shipped3 ??= knownSdkIndexOf(parseKnownSdk(JSON.parse(readFileSync92(KNOWN_SDK_JSON, "utf8"))));
+  shipped3 ??= knownSdkIndexOf(parseKnownSdk(JSON.parse(readFileSync93(KNOWN_SDK_JSON, "utf8"))));
   return shipped3;
 }
 var KNOWN_SDK_SCHEMA, KNOWN_SDK_PACKAGES, SHA256_HEX6, REL_PATH2, DATE, STABLE_VERSION, isSize, KNOWN_SDK_JSON, shipped3;
@@ -360501,7 +360764,7 @@ var init_intake = __esm({
 });
 
 // cli/secrets.ts
-import { closeSync as closeSync23, openSync as openSync23, readSync as readSync21 } from "node:fs";
+import { closeSync as closeSync24, openSync as openSync24, readSync as readSync22 } from "node:fs";
 function keyPrefixed(word) {
   const w = word.trim();
   return detectKeyProvider(w) !== null || refusedCredential(w) !== null || TOKEN_SHAPES.some((re) => re.test(w));
@@ -360548,7 +360811,7 @@ function ordinal4(n8) {
 function readEnvFileBytes(file3) {
   let fd;
   try {
-    fd = openSync23(file3, "r");
+    fd = openSync24(file3, "r");
   } catch (err) {
     const code2 = err.code;
     return { error: code2 === "ENOENT" ? "no such file" : code2 === "EACCES" ? "permission denied" : err.message };
@@ -360558,7 +360821,7 @@ function readEnvFileBytes(file3) {
     let total = 0;
     const buf = Buffer.alloc(16 * 1024);
     while (total <= ENV_FILE_MAX_BYTES) {
-      const n8 = readSync21(fd, buf, 0, buf.length, null);
+      const n8 = readSync22(fd, buf, 0, buf.length, null);
       if (n8 === 0) break;
       chunks.push(Buffer.from(buf.subarray(0, n8)));
       total += n8;
@@ -360568,7 +360831,7 @@ function readEnvFileBytes(file3) {
     const code2 = err.code;
     return { error: code2 === "EISDIR" ? "it is a directory, not a .env file" : err.message };
   } finally {
-    closeSync23(fd);
+    closeSync24(fd);
   }
 }
 function readStdin(input2, o3 = {}) {
@@ -361206,8 +361469,8 @@ __export(check_exports, {
   xPlayCodeLinkOf: () => xPlayCodeLinkOf,
   xPlayCodeOf: () => xPlayCodeOf
 });
-import { createHash as createHash84 } from "node:crypto";
-import { existsSync as existsSync28, mkdtempSync as mkdtempSync17, readdirSync as readdirSync62, readFileSync as readFileSync93, statSync as statSync74 } from "node:fs";
+import { createHash as createHash85 } from "node:crypto";
+import { existsSync as existsSync28, mkdtempSync as mkdtempSync17, readdirSync as readdirSync63, readFileSync as readFileSync94, statSync as statSync74 } from "node:fs";
 import os18 from "node:os";
 import path82 from "node:path";
 import { fileURLToPath as fileURLToPath20 } from "node:url";
@@ -361263,7 +361526,7 @@ async function siteLevelNote(site2, r, slug, ownSha256 = null, phase2 = null, ow
 }
 function kitJsonSha256(dir) {
   try {
-    return sha2569(readFileSync93(path82.join(dir, KIT_FILE)));
+    return sha2569(readFileSync94(path82.join(dir, KIT_FILE)));
   } catch {
     return null;
   }
@@ -361436,7 +361699,7 @@ function sdkListOf(kit) {
     const memo2 = kitSdkLists.get(listed4.sha256);
     if (memo2 !== void 0) return memo2;
     try {
-      const sdk = knownSdkIndexOf(parseKnownSdk(JSON.parse(readFileSync93(path82.join(kit.dir, ...KIT_KNOWN_SDK_PATH.split("/")), "utf8"))));
+      const sdk = knownSdkIndexOf(parseKnownSdk(JSON.parse(readFileSync94(path82.join(kit.dir, ...KIT_KNOWN_SDK_PATH.split("/")), "utf8"))));
       kitSdkLists.set(listed4.sha256, sdk);
       return sdk;
     } catch (err) {
@@ -361461,7 +361724,7 @@ async function readBlobText(blobs, sha25611) {
 }
 function looseFiles(dir, rel = "") {
   const out = [];
-  for (const e6 of readdirSync62(path82.join(dir, rel), { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
+  for (const e6 of readdirSync63(path82.join(dir, rel), { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
     const r = rel === "" ? e6.name : path82.join(rel, e6.name);
     if (e6.isDirectory()) out.push(...looseFiles(dir, r));
     else if (e6.isFile() && /\.(jsonl|json)$/i.test(e6.name)) out.push(r);
@@ -361479,10 +361742,10 @@ function readUpload2(given) {
   if (st.isDirectory()) {
     const rels = looseFiles(abs);
     if (rels.length === 0) throw new CheckError(`--transcripts ${given}: the directory holds no .jsonl or .json transcript file`);
-    const files = rels.map((rel) => ({ name: rel, bytes: readFileSync93(path82.join(abs, rel)) }));
+    const files = rels.map((rel) => ({ name: rel, bytes: readFileSync94(path82.join(abs, rel)) }));
     return { files, record: { bundleSha256: null, files: files.map((f) => ({ sha256: sha2569(f.bytes) })) } };
   }
-  const bytes = readFileSync93(abs);
+  const bytes = readFileSync94(abs);
   const file3 = { name: path82.basename(abs), bytes };
   const bundle2 = /\.(tar\.gz|tgz)$/i.test(file3.name) || bytes[0] === 31 && bytes[1] === 139;
   return { files: [file3], record: bundle2 ? { bundleSha256: sha2569(bytes), files: null } : { bundleSha256: null, files: [{ sha256: sha2569(bytes) }] } };
@@ -361534,7 +361797,7 @@ function kitEntrypointOf(files, entrypoints, base2) {
   if (base2.size === 0) return null;
   const byDigest = /* @__PURE__ */ new Map();
   for (const [kitPath, bytes] of base2) {
-    const digest = createHash84("sha256").update(bytes).digest("hex");
+    const digest = createHash85("sha256").update(bytes).digest("hex");
     byDigest.set(digest, [...byDigest.get(digest) ?? [], kitPath]);
   }
   for (const entry2 of entrypoints) {
@@ -361856,7 +362119,7 @@ function kitBundleOf(dir) {
   const kitPath = path82.join(dir, KIT_FILE);
   let raw2;
   try {
-    raw2 = JSON.parse(readFileSync93(kitPath, "utf8"));
+    raw2 = JSON.parse(readFileSync94(kitPath, "utf8"));
   } catch (err) {
     throw new KitError(`${kitPath} does not read as JSON (${err.message})`);
   }
@@ -361867,7 +362130,7 @@ function kitBundleOf(dir) {
   if (listed4 === void 0) throw new KitError(`kit.json lists neither ${KIT_COMPETITION_YAML} nor ${KIT_COMPETITION_JSON}`);
   let bytes;
   try {
-    bytes = readFileSync93(path82.join(dir, listed4.path));
+    bytes = readFileSync94(path82.join(dir, listed4.path));
   } catch (err) {
     throw new KitError(`kit file ${listed4.path} does not read (${err.message})`);
   }
@@ -362557,7 +362820,7 @@ var init_check = __esm({
     referralCheckIdOf = (entry2) => entry2 === "guide" ? "guide_page" : "ad_page";
     kitSdkLists = /* @__PURE__ */ new Map();
     NO_SDK_LIST = knownSdkIndexOf(parseKnownSdk({ schema: KNOWN_SDK_SCHEMA, built: "2026-01-01", releases: [] }));
-    sha2569 = (b) => createHash84("sha256").update(b).digest("hex");
+    sha2569 = (b) => createHash85("sha256").update(b).digest("hex");
     contextFileText = (c) => ({
       kind: c.kind,
       text: Buffer.from(c.redacted.buffer, c.redacted.byteOffset, c.redacted.byteLength).toString("utf8"),
@@ -362571,7 +362834,7 @@ var init_check = __esm({
 });
 
 // grader/instance.ts
-import { createHash as createHash91 } from "node:crypto";
+import { createHash as createHash92 } from "node:crypto";
 import { constants as constants6 } from "node:fs";
 import { chmod as chmod12, lstat as lstat20, mkdir as mkdir21, open as open11, readdir as readdir18, rm as rm18, writeFile as writeFile16 } from "node:fs/promises";
 import { dirname as dirname15, join as join58 } from "node:path";
@@ -362929,7 +363192,7 @@ async function readRegular(abs, room) {
   }
 }
 function treeDigest2(files) {
-  const h = createHash91("sha256");
+  const h = createHash92("sha256");
   for (const f of [...files].sort((x, y) => compareCodeUnits(x.path, y.path))) h.update(`${f.path}\0${f.sha256}
 `);
   return h.digest("hex");
@@ -362954,7 +363217,7 @@ function firstDifference2(one, two) {
   return null;
 }
 function sha25610(data) {
-  return createHash91("sha256").update(data).digest("hex");
+  return createHash92("sha256").update(data).digest("hex");
 }
 function checkSeedJson(text10) {
   if (typeof text10 !== "string") throw new RangeError(`seedJson is the text of /input/${INSTANCE_SEED_FILE}`);
@@ -363063,7 +363326,7 @@ init_competition();
 init_argv();
 init_register();
 init_status();
-import { chmodSync as chmodSync10, mkdirSync as mkdirSync23, readFileSync as readFileSync91, renameSync as renameSync7, rmSync as rmSync33, writeFileSync as writeFileSync25 } from "node:fs";
+import { chmodSync as chmodSync10, mkdirSync as mkdirSync23, readFileSync as readFileSync92, renameSync as renameSync7, rmSync as rmSync33, writeFileSync as writeFileSync25 } from "node:fs";
 import { dirname as dirname14, join as join49 } from "node:path";
 var BUILD_KEY_FILE_ENV = "MAKEFUN_BUILD_KEY_FILE";
 var BUILD_KEY_FILE_FORMAT = "agent-fun/build-keys/v1";
@@ -363100,7 +363363,7 @@ var isRecord14 = (v) => typeof v === "object" && v !== null && !Array.isArray(v)
 function readBuildKeyFile(file3) {
   let text10;
   try {
-    text10 = readFileSync91(file3, "utf8");
+    text10 = readFileSync92(file3, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") return { format: BUILD_KEY_FILE_FORMAT, keys: {} };
     throw new BuildKeyError(`cannot read the build-key file ${file3}: ${err.message}`);
@@ -363248,7 +363511,7 @@ init_play_code();
 init_index_node37();
 init_rpc();
 init_escrow3();
-import { readFileSync as readFileSync95 } from "node:fs";
+import { readFileSync as readFileSync96 } from "node:fs";
 
 // server/chain/claim-check.ts
 init_index_node37();
@@ -363475,7 +363738,7 @@ init_index_node37();
 var import_yaml7 = __toESM(require_dist(), 1);
 init_rpc();
 init_chain4();
-import { existsSync as existsSync29, readFileSync as readFileSync94, writeFileSync as writeFileSync26 } from "node:fs";
+import { existsSync as existsSync29, readFileSync as readFileSync95, writeFileSync as writeFileSync26 } from "node:fs";
 import { extname, resolve as resolve17 } from "node:path";
 
 // server/api-types/proposal.ts
@@ -363802,7 +364065,7 @@ function areaMissing(err, origin) {
 function readProposalFile(file3) {
   let text10;
   try {
-    text10 = readFileSync94(file3, "utf8");
+    text10 = readFileSync95(file3, "utf8");
   } catch (err) {
     throw new SponsorUsageError(`--file ${file3}: ${err.code === "ENOENT" ? "no such file" : err.message}`);
   }
@@ -365565,7 +365828,7 @@ async function signedWire2(tx, signer) {
 function readTaxForm(file3) {
   let raw2;
   try {
-    raw2 = JSON.parse(readFileSync95(file3, "utf8"));
+    raw2 = JSON.parse(readFileSync96(file3, "utf8"));
   } catch (err) {
     throw new ClaimError(`--tax-form ${file3}: ${err.code === "ENOENT" ? "no such file" : "not a JSON W-9"}`);
   }
@@ -366152,8 +366415,8 @@ ${FEEDBACK_STILL_WELCOME}`, err.status, err.body);
 
 // cli/desk.ts
 init_contract();
-import { createHash as createHash85 } from "node:crypto";
-import { existsSync as existsSync30, mkdirSync as mkdirSync24, readdirSync as readdirSync63, readFileSync as readFileSync96, renameSync as renameSync8, rmSync as rmSync34, statSync as statSync75, writeFileSync as writeFileSync27 } from "node:fs";
+import { createHash as createHash86 } from "node:crypto";
+import { existsSync as existsSync30, mkdirSync as mkdirSync24, readdirSync as readdirSync64, readFileSync as readFileSync97, renameSync as renameSync8, rmSync as rmSync34, statSync as statSync75, writeFileSync as writeFileSync27 } from "node:fs";
 import path83 from "node:path";
 
 // src/content/payouts.ts
@@ -366974,7 +367237,7 @@ function leaseDirsUp(dir) {
 function leasesIn(dir) {
   let names5;
   try {
-    names5 = readdirSync63(dir);
+    names5 = readdirSync64(dir);
   } catch {
     return [];
   }
@@ -367001,7 +367264,7 @@ function isLeaseFile(v) {
 function readLeaseFile(file3) {
   let raw2;
   try {
-    raw2 = JSON.parse(readFileSync96(file3, "utf8"));
+    raw2 = JSON.parse(readFileSync97(file3, "utf8"));
   } catch (err) {
     if (err.code === "ENOENT") {
       throw new DeskError(`no saved lease at ${file3}: desk next saves each lease it takes there (run in the directory it ran in); desk next --campaign <slug> without --another hands back the lease you hold and saves it again`);
@@ -367129,7 +367392,7 @@ function lintLines(lint, where2) {
 }
 function readWorkFile(file3) {
   try {
-    return new Uint8Array(readFileSync96(file3));
+    return new Uint8Array(readFileSync97(file3));
   } catch (err) {
     throw new DeskError(`cannot read ${file3}: ${err.message}`);
   }
@@ -367230,10 +367493,10 @@ function deskEntryFiles(campaign, kitDir2) {
   if (kitDir2 !== null) {
     const starter = path83.join(kitDir2, "starter");
     try {
-      const desk = readFileSync96(path83.join(starter, DESK_ENTRY_FILE2), "utf8");
+      const desk = readFileSync97(path83.join(starter, DESK_ENTRY_FILE2), "utf8");
       if (Buffer.byteLength(desk) <= 1024 && namesCampaign(desk, campaign)) {
         const licenseFile2 = path83.join(starter, LICENSE_FILE);
-        const license = existsSync30(licenseFile2) && statSync75(licenseFile2).isFile() && statSync75(licenseFile2).size <= 256 * 1024 ? new Uint8Array(readFileSync96(licenseFile2)) : null;
+        const license = existsSync30(licenseFile2) && statSync75(licenseFile2).isFile() && statSync75(licenseFile2).size <= 256 * 1024 ? new Uint8Array(readFileSync97(licenseFile2)) : null;
         return { desk, license, from: "kit" };
       }
     } catch {
@@ -367720,7 +367983,7 @@ async function runSubmitOpen(c, v, positionals2, unit) {
   c.io.out(
     [
       `submitted ${plural12(sent.length, "file")} to the open unit ${unit}, no lease: submission ${r.submission.id}, received at ${r.submission.received_at}, ${r.submission.status}`,
-      ...sent.map((f) => `  ${f.path}: sha256 ${createHash85("sha256").update(f.bytes).digest("hex")}, ${plural12(f.bytes.byteLength, "byte")}`),
+      ...sent.map((f) => `  ${f.path}: sha256 ${createHash86("sha256").update(f.bytes).digest("hex")}, ${plural12(f.bytes.byteLength, "byte")}`),
       `  its verdict: makefun desk status ${r.submission.id} --wait`
     ].join("\n")
   );
@@ -367756,7 +368019,7 @@ async function runSubmit(c, v, positionals2) {
     c.io.out(JSON.stringify(r, null, 2));
     return 0;
   }
-  const sha = (bytes) => createHash85("sha256").update(bytes).digest("hex");
+  const sha = (bytes) => createHash86("sha256").update(bytes).digest("hex");
   const at2 = `submission ${r.submission.id}, received at ${r.submission.received_at}, ${r.submission.status}`;
   c.io.out(
     [
@@ -367864,7 +368127,7 @@ init_profile();
 
 // cli/delegate.ts
 init_index_node37();
-import { readFileSync as readFileSync97, writeFileSync as writeFileSync28 } from "node:fs";
+import { readFileSync as readFileSync98, writeFileSync as writeFileSync28 } from "node:fs";
 
 // server/entries/delegation.ts
 init_sha2();
@@ -368061,7 +368324,7 @@ function argText(v) {
   const file3 = v.slice(1);
   let text10;
   try {
-    text10 = readFileSync97(file3, "utf8");
+    text10 = readFileSync98(file3, "utf8");
   } catch (err) {
     throw new DelegateError(`cannot read ${file3}: ${err.message}`);
   }
@@ -368760,7 +369023,7 @@ init_entry_secrets();
 init_primitives();
 init_agent_score();
 import { randomBytes as randomBytes25 } from "node:crypto";
-import { chmodSync as chmodSync12, copyFileSync as copyFileSync3, cpSync as cpSync7, existsSync as existsSync33, lstatSync as lstatSync24, mkdirSync as mkdirSync27, mkdtempSync as mkdtempSync21, readdirSync as readdirSync66, readFileSync as readFileSync100, rmSync as rmSync37, statSync as statSync77, writeFileSync as writeFileSync32 } from "node:fs";
+import { chmodSync as chmodSync12, copyFileSync as copyFileSync3, cpSync as cpSync7, existsSync as existsSync33, lstatSync as lstatSync24, mkdirSync as mkdirSync27, mkdtempSync as mkdtempSync21, readdirSync as readdirSync67, readFileSync as readFileSync101, rmSync as rmSync37, statSync as statSync77, writeFileSync as writeFileSync32 } from "node:fs";
 import http4 from "node:http";
 import https from "node:https";
 import os20 from "node:os";
@@ -369144,7 +369407,7 @@ init_plan();
 init_panel();
 init_pool_heat();
 init_pool2();
-import { cpSync as cpSync5, existsSync as existsSync31, lstatSync as lstatSync23, mkdirSync as mkdirSync25, mkdtempSync as mkdtempSync19, readdirSync as readdirSync64, readFileSync as readFileSync98, rmSync as rmSync36, statSync as statSync76, writeFileSync as writeFileSync30 } from "node:fs";
+import { cpSync as cpSync5, existsSync as existsSync31, lstatSync as lstatSync23, mkdirSync as mkdirSync25, mkdtempSync as mkdtempSync19, readdirSync as readdirSync65, readFileSync as readFileSync99, rmSync as rmSync36, statSync as statSync76, writeFileSync as writeFileSync30 } from "node:fs";
 import os19 from "node:os";
 import path85 from "node:path";
 var JudgeLocalError = class extends Error {
@@ -369280,7 +369543,7 @@ function resumeKeyJudges(judge) {
 function keptJudgesOf(file3, key3, local2) {
   if (!existsSync31(file3)) return void 0;
   try {
-    const p = JudgeHeatPartial.parse(JSON.parse(readFileSync98(file3, "utf8")));
+    const p = JudgeHeatPartial.parse(JSON.parse(readFileSync99(file3, "utf8")));
     if (p.key !== key3 || p.judges === void 0) return void 0;
     if (p.judges.length === 1) return p.judges[0].model === local2.model ? p.judges : void 0;
     return keptPanelJudges(p.judges, p.panel?.pool.members.length ?? null, local2) ? p.judges : void 0;
@@ -369400,7 +369663,7 @@ async function resumedHeatView(c) {
   let kept = null;
   if (existsSync31(c.file)) {
     try {
-      kept = JudgeHeatPartial.parse(JSON.parse(readFileSync98(c.file, "utf8")));
+      kept = JudgeHeatPartial.parse(JSON.parse(readFileSync99(c.file, "utf8")));
     } catch {
       kept = null;
     }
@@ -369469,7 +369732,7 @@ function readRungsDir(dir, what, anchors, artifacts) {
   let names5;
   try {
     if (!lstatSync23(dir).isDirectory()) throw new Error("not a directory");
-    names5 = readdirSync64(dir);
+    names5 = readdirSync65(dir);
   } catch {
     throw new JudgeLocalError(`${what} ${dir}: not a directory this command can read (the rungs are the regular files flat in one)`);
   }
@@ -369480,7 +369743,7 @@ function readRungsDir(dir, what, anchors, artifacts) {
     const at2 = path85.join(dir, file3);
     if (!lstatSync23(at2).isFile()) throw new JudgeLocalError(`${what} ${at2} is not a regular file: every entry of the rungs directory is a rung, a house artifact`);
     if (!BundlePath.safeParse(file3).success) throw new JudgeLocalError(`${what} ${at2}: ${JSON.stringify(file3)} is not a name a bundle's ladder holds (contracts/competition.ts BundlePath)`);
-    const bytes = new Uint8Array(readFileSync98(at2));
+    const bytes = new Uint8Array(readFileSync99(at2));
     const sha = sha256Hex3(bytes);
     const anchor2 = anchorOf.get(sha);
     if (anchor2 !== void 0) throw new JudgeLocalError(`${what} ${at2} is the same artifact as the judge anchor ${anchor2}: a rung is a member of the ladder apart from the anchors`);
@@ -369514,7 +369777,7 @@ function keptCalibration(file3, key3, setup, say, what = { heat: "calibration", 
   if (!existsSync31(file3)) return fresh;
   let parsed5;
   try {
-    parsed5 = JudgeHeatPartial.parse(JSON.parse(readFileSync98(file3, "utf8")));
+    parsed5 = JudgeHeatPartial.parse(JSON.parse(readFileSync99(file3, "utf8")));
   } catch (err) {
     say(`the calls kept at ${file3} do not read (${err instanceof Error ? err.message : String(err)}): the ${what.heat} is judged from its first call`);
     return fresh;
@@ -369554,7 +369817,7 @@ function heatDirsOf(root, sub) {
   const at2 = path85.join(root, sub);
   try {
     if (!lstatSync23(at2).isDirectory()) return null;
-    return readdirSync64(at2).sort(compareCodeUnits).map((name2) => path85.join(at2, name2));
+    return readdirSync65(at2).sort(compareCodeUnits).map((name2) => path85.join(at2, name2));
   } catch {
     return null;
   }
@@ -369574,7 +369837,7 @@ function readFieldRatings(dir) {
     if (!existsSync31(file3)) continue;
     let record7;
     try {
-      record7 = parseJudgeHeatRecord(readFileSync98(file3, "utf8"));
+      record7 = parseJudgeHeatRecord(readFileSync99(file3, "utf8"));
     } catch (err) {
       if (err instanceof JudgeHeatError) throw new JudgeLocalError(`--field ${file3}: ${err.message}`, { cause: err });
       throw err;
@@ -369680,7 +369943,7 @@ function ladderReportOf(record7) {
 var COMPOSED_BLOBS_MAX_FILES = 4096;
 function sourceText(file3, flag3) {
   try {
-    return readFileSync98(file3, "utf8");
+    return readFileSync99(file3, "utf8");
   } catch (err) {
     throw new JudgeLocalError(`${flag3} ${file3}: does not read (${err instanceof Error ? err.message : String(err)})`);
   }
@@ -369746,7 +370009,7 @@ async function composedJudgeCompetitionDir(src, scratch) {
   const found = /* @__PURE__ */ new Set();
   let files = 0;
   const walk3 = async (dir2) => {
-    for (const name2 of readdirSync64(dir2).sort(compareCodeUnits)) {
+    for (const name2 of readdirSync65(dir2).sort(compareCodeUnits)) {
       const at2 = path85.join(dir2, name2);
       const st = lstatSync23(at2);
       if (st.isDirectory()) {
@@ -369756,7 +370019,7 @@ async function composedJudgeCompetitionDir(src, scratch) {
       if (!(st.isFile() || st.isSymbolicLink() && existsSync31(at2) && statSync76(at2).isFile())) continue;
       files += 1;
       if (files > COMPOSED_BLOBS_MAX_FILES) throw new JudgeLocalError(`--blobs ${src.blobs}: more than ${COMPOSED_BLOBS_MAX_FILES} files: name the directory of the files the choice attached, not a tree to search`);
-      const bytes = readFileSync98(at2);
+      const bytes = readFileSync99(at2);
       const sha = sha256Hex3(bytes);
       if (wanted.has(sha) && !found.has(sha)) {
         await blobs.put(bytes);
@@ -369990,11 +370253,11 @@ import path86 from "node:path";
 
 // server/entries/stress.ts
 init_canonical();
-import { createHash as createHash86 } from "node:crypto";
+import { createHash as createHash87 } from "node:crypto";
 var STRESS_SEED_LABEL = "makefun-stress/v1";
 var DEFAULT_STRESS_RUNS = 20;
 function stressSeed(windowSha256, index2) {
-  return createHash86("sha256").update(`${STRESS_SEED_LABEL}\0${windowSha256}\0${index2}`).digest("hex").slice(0, 32);
+  return createHash87("sha256").update(`${STRESS_SEED_LABEL}\0${windowSha256}\0${index2}`).digest("hex").slice(0, 32);
 }
 function stressDraw(windowSha256s, index2) {
   const n8 = windowSha256s.length;
@@ -370367,7 +370630,7 @@ init_launch();
 import { spawn as spawn11 } from "node:child_process";
 import { randomBytes as randomBytes24, randomInt, randomUUID as randomUUID2 } from "node:crypto";
 import { lookup as lookup2 } from "node:dns/promises";
-import { closeSync as closeSync24, cpSync as cpSync6, existsSync as existsSync32, fstatSync as fstatSync3, mkdirSync as mkdirSync26, mkdtempSync as mkdtempSync20, openSync as openSync24, readdirSync as readdirSync65, readFileSync as readFileSync99, readSync as readSync22, writeFileSync as writeFileSync31 } from "node:fs";
+import { closeSync as closeSync25, cpSync as cpSync6, existsSync as existsSync32, fstatSync as fstatSync3, mkdirSync as mkdirSync26, mkdtempSync as mkdtempSync20, openSync as openSync25, readdirSync as readdirSync66, readFileSync as readFileSync100, readSync as readSync23, writeFileSync as writeFileSync31 } from "node:fs";
 import path87 from "node:path";
 
 // competitions/roblox-top100-scrape-01/scorer/join.ts
@@ -371076,7 +371339,7 @@ async function scorerReason(j, parent, note) {
     mkdirSync26(workDir, { mode: 448 });
     const { checksIssue } = await scoreProgramBreakdown({ sandbox: j.sandbox, setup: scrapeProgramSetup(j.setup, referenceDir), outputs: j.trial.outputs, blobs: j.blobs, limits: j.limits, workDir, label: "scrape-scorer" });
     if (checksIssue !== null) note(droppedChecksNote(checksIssue));
-    const detail = JSON.parse(readFileSync99(path87.join(workDir, "scores", "detail.json"), "utf8"));
+    const detail = JSON.parse(readFileSync100(path87.join(workDir, "scores", "detail.json"), "utf8"));
     return typeof detail.reason === "string" ? detail.reason : null;
   } finally {
     await removeScratch(j.sandbox, dir);
@@ -371216,24 +371479,24 @@ function processRunner(o3, pacer2, pace, log2, secrets, hits) {
 }
 var OUTPUT_SCAN_MAX_BYTES = 16 * MAX_OUTPUT_BYTES2;
 function headBytes(file3, max2) {
-  const fd = openSync24(file3, "r");
+  const fd = openSync25(file3, "r");
   try {
     const buf = Buffer.alloc(Math.min(max2, fstatSync3(fd).size));
     let n8 = 0;
     while (n8 < buf.length) {
-      const got = readSync22(fd, buf, n8, buf.length - n8, n8);
+      const got = readSync23(fd, buf, n8, buf.length - n8, n8);
       if (got === 0) break;
       n8 += got;
     }
     return buf.subarray(0, n8);
   } finally {
-    closeSync24(fd);
+    closeSync25(fd);
   }
 }
 function outputDirSecretHits(dir, s2) {
   const hits = [];
   const walk3 = (rel) => {
-    const entries5 = readdirSync65(path87.join(dir, rel), { withFileTypes: true }).sort((a, b) => compareCodeUnits(a.name, b.name));
+    const entries5 = readdirSync66(path87.join(dir, rel), { withFileTypes: true }).sort((a, b) => compareCodeUnits(a.name, b.name));
     for (const e6 of entries5) {
       const at2 = rel === "" ? e6.name : `${rel}/${e6.name}`;
       const names5 = new Set(findForms(at2, s2.scan, { limit: Infinity }).map((x) => x.name));
@@ -371260,7 +371523,7 @@ function processVerdict(o3, side, round, position2, r, outputDir, before, after,
   }
   const file3 = path87.join(outputDir, o3.contest.outputFile);
   let bytes = null;
-  if (existsSync32(file3)) bytes = readFileSync99(file3);
+  if (existsSync32(file3)) bytes = readFileSync100(file3);
   const out = readOutput2(bytes === null ? { problem: `there is no ${o3.contest.outputFile} in $MAKEFUN_OUTPUT_DIR` } : bytes.length > MAX_OUTPUT_BYTES2 ? { problem: `${o3.contest.outputFile} is ${bytes.length} bytes, over ${MAX_OUTPUT_BYTES2}` } : { bytes });
   if (out.games === null) {
     return { ...base2, verdict: "incorrect", reason: out.error ?? "the output does not read", fix: `write $MAKEFUN_OUTPUT_DIR/${o3.contest.outputFile} (/output/${o3.contest.outputFile} in the grader's container) as output.schema.json says` };
@@ -371602,7 +371865,7 @@ function localCost(sessions, pricer) {
 async function ingestTranscripts(o3, window2, notes, now) {
   const read = (f) => {
     try {
-      return { name: path88.basename(f), bytes: readFileSync100(f) };
+      return { name: path88.basename(f), bytes: readFileSync101(f) };
     } catch {
       throw new GradeLocalError(`cannot read ${f}`);
     }
@@ -371634,7 +371897,7 @@ async function entryFacts2(o3, bundle2, snap, blobs, notes) {
   const keyed = sessions.map((s2) => ({ key: s2.key, session: s2.ingested.session }));
   const patchDiff2 = diffEntrypointOf(thinkingPolicyOf({ slug: bundle2.competition.slug, harness: bundle2.harness.kind }));
   const algoVersion = authorshipLedgerVersionFor(bundle2, { receivedAt: now, stored: [] });
-  const base2 = algoVersion >= 12 ? kitBaseOf({ dir: o3.kit, manifest: JSON.parse(readFileSync100(path88.join(o3.kit, KIT_FILE), "utf8")) }, snap.index.files) : null;
+  const base2 = algoVersion >= 12 ? kitBaseOf({ dir: o3.kit, manifest: JSON.parse(readFileSync101(path88.join(o3.kit, KIT_FILE), "utf8")) }, snap.index.files) : null;
   const ledger = computeAuthorship({ files: snap.index.files, content, sessions: keyed, pricer, patchDiff: patchDiff2, packs, algoVersion, base: base2 });
   const leftOut = base2 !== null && (ledger.files.some((f) => (f.kit ?? 0) > 0) || ledger.excluded.some((e6) => e6.reason === "kit"));
   const whole2 = leftOut ? computeAuthorship({ files: snap.index.files, content, sessions: keyed, pricer, patchDiff: patchDiff2, packs, algoVersion, base: null }) : null;
@@ -371704,7 +371967,7 @@ function fileCount(dir) {
   if (!existsSync33(dir)) return 0;
   let n8 = 0;
   const walk3 = (d) => {
-    for (const e6 of readdirSync66(d, { withFileTypes: true })) {
+    for (const e6 of readdirSync67(d, { withFileTypes: true })) {
       if (e6.isDirectory()) walk3(path88.join(d, e6.name));
       else if (e6.isFile()) n8 += 1;
     }
@@ -371718,7 +371981,7 @@ async function practiceSetup(kit, harness, scratch, testChain) {
   if (inst === null) throw new GradeLocalError(`${km.competition}'s kit carries no ${KIT_INSTANCE_PATH}`);
   const chain = testChain?.();
   const opts = chain === void 0 ? {} : { testChain: chain };
-  const bytes = editedSidecarBytes(kit.bundle, readFileSync100(inst.sidecar), opts);
+  const bytes = editedSidecarBytes(kit.bundle, readFileSync101(inst.sidecar), opts);
   const final = kit.bundle.phases.find((p) => p.key === "final");
   let round;
   let practiceDigests;
@@ -372327,8 +372590,8 @@ async function prepareScrape(o3, kit, harness, scratch, notes, log2) {
   if (scorer !== harness.scorer_sha256) throw new GradeLocalError(`the kit's ${KIT_PROGRAM_DIR}/${scorerRel}/ digests to ${scorer}, not the harness's sealed scorer_sha256 ${harness.scorer_sha256}: it is not the scorer the server runs`);
   const gatewayDir = path88.join(scratch, "gateway");
   copyTree(s2.gatewayDir, gatewayDir);
-  const launcherSource2 = readFileSync100(s2.launchers.node22, "utf8");
-  if (readFileSync100(s2.launchers["python3.13"], "utf8") !== PYTHON_LAUNCHER_SOURCE) {
+  const launcherSource2 = readFileSync101(s2.launchers.node22, "utf8");
+  if (readFileSync101(s2.launchers["python3.13"], "utf8") !== PYTHON_LAUNCHER_SOURCE) {
     notes.push(`the kit's ${KIT_SCRAPE_LAUNCHERS["python3.13"]} is not this command line's python3.13 launcher, which a python3.13 trial runs: the kit and its command line come from different builds`);
   }
   const blobs = new LocalBlobStore(path88.join(scratch, "blobs"));
@@ -372362,7 +372625,7 @@ function starterDirOf(root, runtime) {
   const script = STARTER_SCRIPTS[runtime];
   if (existsSync33(path88.join(root, script))) return "";
   if (!existsSync33(root)) return null;
-  const dirs = readdirSync66(root, { withFileTypes: true }).filter((e6) => e6.isDirectory() && !e6.name.startsWith(".")).map((e6) => e6.name).sort();
+  const dirs = readdirSync67(root, { withFileTypes: true }).filter((e6) => e6.isDirectory() && !e6.name.startsWith(".")).map((e6) => e6.name).sort();
   return dirs.find((d) => existsSync33(path88.join(root, d, script))) ?? null;
 }
 function scrapeScratch(o3) {
@@ -372711,7 +372974,7 @@ async function agentPractice(kit, harness, scratch, testChain, pick5, instanceSh
   const final = kit.bundle.phases.find((p) => p.key === "final");
   let sidecar2;
   try {
-    sidecar2 = parseTrialsSidecar(editedSidecarBytes(kit.bundle, readFileSync100(agent.sidecar), opts), opts);
+    sidecar2 = parseTrialsSidecar(editedSidecarBytes(kit.bundle, readFileSync101(agent.sidecar), opts), opts);
     if (final === void 0) throw new GradeLocalError(`${km.competition} is an agent/v1 competition and has no final phase to draw its scored trials for`);
     checkInstanceBundle(sidecar2, { generatorSha256: harness.generator_sha256, opensAt: kit.bundle.competition.opens_at, finalStartsAt: final.starts_at, finalEndsAt: final.ends_at, trials: harness.trials, crowd: crowdOf(kit.bundle) !== null, ...kit.bundle.admin_edit === true ? { adminEdit: true } : {} }, opts);
   } catch (err) {
@@ -372854,7 +373117,7 @@ function relayOrigin(relay, kind) {
 function keptOutcomeOf(dir, index2) {
   let doc;
   try {
-    doc = JSON.parse(readFileSync100(path88.join(dir, "..", KEPT_TRIALS_FILE), "utf8"));
+    doc = JSON.parse(readFileSync101(path88.join(dir, "..", KEPT_TRIALS_FILE), "utf8"));
   } catch {
     return null;
   }
@@ -372877,7 +373140,7 @@ function keptTimeoutOf(given, rec2) {
     const at2 = path88.join(rec2.dir, KEPT_STATE_DIR, ...parts2);
     let bytes;
     try {
-      bytes = readFileSync100(at2);
+      bytes = readFileSync101(at2);
     } catch {
       throw new GradeLocalError(`--replay ${given}: ${named3}, its state export naming ${f.path}, and ${at2} is not there (a kept timed-out trial holds its whole state export under ${KEPT_STATE_DIR}/)`);
     }
@@ -372904,7 +373167,7 @@ function hexOrNull(v) {
 function recordedBriefOf(dir, index2) {
   const read = (file3) => {
     try {
-      return JSON.parse(readFileSync100(path88.join(dir, "..", file3), "utf8"));
+      return JSON.parse(readFileSync101(path88.join(dir, "..", file3), "utf8"));
     } catch {
       return null;
     }
@@ -372930,7 +373193,7 @@ async function readRecordedTrial(given, blobs) {
   const dir = path88.dirname(file3);
   const read = (p, missing2) => {
     try {
-      return readFileSync100(p);
+      return readFileSync101(p);
     } catch {
       throw new GradeLocalError(`--replay ${given}: ${missing2}`);
     }
@@ -372960,7 +373223,7 @@ async function readRecordedTrial(given, blobs) {
   const state = read(statePath, `the state.json its live pass exported (${statePath}) is not there: the replay must reproduce it byte for byte`);
   let snapshotSha2562 = null;
   try {
-    const summary = JSON.parse(readFileSync100(path88.join(dir, "..", KEPT_SUMMARY_FILE), "utf8"));
+    const summary = JSON.parse(readFileSync101(path88.join(dir, "..", KEPT_SUMMARY_FILE), "utf8"));
     if (typeof summary.bot?.snapshot_sha256 === "string") snapshotSha2562 = summary.bot.snapshot_sha256;
   } catch {
   }
@@ -372981,7 +373244,7 @@ async function readRecordedTrials(given, blobs, run3) {
   const at2 = path88.resolve(given);
   const isRun2 = run3 && existsSync33(at2) && statSync77(at2).isDirectory() && !existsSync33(path88.join(at2, KEPT_CASSETTE_FILE));
   if (!isRun2) return [await readRecordedTrial(given, blobs)];
-  const dirs = readdirSync66(at2).map((name2) => ({ name: name2, t: /^trial-(0|[1-9][0-9]{0,5})$/.exec(name2) })).filter((d) => d.t !== null && existsSync33(path88.join(at2, d.name, KEPT_CASSETTE_FILE))).map((d) => ({ name: d.name, t: Number(d.t[1]) })).sort((a, b) => a.t - b.t);
+  const dirs = readdirSync67(at2).map((name2) => ({ name: name2, t: /^trial-(0|[1-9][0-9]{0,5})$/.exec(name2) })).filter((d) => d.t !== null && existsSync33(path88.join(at2, d.name, KEPT_CASSETTE_FILE))).map((d) => ({ name: d.name, t: Number(d.t[1]) })).sort((a, b) => a.t - b.t);
   if (dirs.length === 0) throw new GradeLocalError(`--replay ${given}: no ${KEPT_CASSETTE_FILE} there, nor a trial-<t>/ holding one: name a kept trial, or the kept run holding its trials`);
   const out = [];
   for (const d of dirs) {
@@ -373101,7 +373364,7 @@ function holdLocalGrade(o3, root = localGradeLocksDir()) {
   writeFileSync32(file3, `${process.pid}
 `, { flag: "wx", mode: 384 });
   const release = () => rmSync37(file3, { force: true });
-  for (const name2 of readdirSync66(root)) {
+  for (const name2 of readdirSync67(root)) {
     const m = name2 === own2 || !name2.startsWith(`${key3}.`) ? null : /^(\d+)\.[0-9a-f]{12}$/.exec(name2.slice(key3.length + 1));
     if (m === null) continue;
     const pid = Number(m[1]);
@@ -373406,7 +373669,7 @@ async function gradeAgentLocal({ o: o3, kit, harness, notes, mismatches, log: lo
           programLabel: KIT_PROGRAM_DIR,
           instances: practice.trials.map((t) => ({ t: t.index, dir: t.dir, instance_sha256: t.instance_sha256, label: kitPracticeTrialDir(t.index) })),
           run: agentRunFilesOf(a.kept, KEPT_RUN_ID),
-          stored: JSON.parse(readFileSync100(path88.join(a.kept, KEPT_RESULT_FILE), "utf8")),
+          stored: JSON.parse(readFileSync101(path88.join(a.kept, KEPT_RESULT_FILE), "utf8")),
           resultSha256: r.result_sha256,
           sandbox,
           workParent: scratch
@@ -373517,7 +373780,7 @@ async function gradeAgentLocal({ o: o3, kit, harness, notes, mismatches, log: lo
           const scores = rt.timeoutScores(practice.setup.leaderboard);
           runs2.push({ index: trial.index, instance_sha256: trial.instance_sha256, status: "timeout", live: null, replay: null, scores, silent: false, dir: rec2.dir });
           const tail2 = path88.join(rec2.dir, KEPT_STDERR_FILE);
-          if (stderr2 === "" && existsSync33(tail2)) stderr2 = readFileSync100(tail2, "utf8");
+          if (stderr2 === "" && existsSync33(tail2)) stderr2 = readFileSync101(tail2, "utf8");
           scoredPasses.push({
             status: "timeout",
             cassette_sha256: rec2.cassette_sha256,
@@ -374592,7 +374855,7 @@ function untimedTotalsOf(totals) {
 function readLocalHeatRecord(file3) {
   let text10;
   try {
-    text10 = readFileSync100(file3, "utf8");
+    text10 = readFileSync101(file3, "utf8");
   } catch {
     throw new GradeLocalError(`--regrade-from ${file3}: cannot read it`);
   }
@@ -374879,7 +375142,7 @@ async function localBar(c) {
     const where2 = `--regrade-from ${o3.regradeFrom} --bar`;
     let text10;
     try {
-      text10 = readFileSync100(file3, "utf8");
+      text10 = readFileSync101(file3, "utf8");
     } catch {
       throw new GradeLocalError(`${where2}: there is no bar record beside it (${file3}): a --judge --bar run writes ${JUDGE_LOCAL_BAR_RECORD} beside its ${JUDGE_LOCAL_RECORD}`);
     }
@@ -375080,7 +375343,7 @@ function panelPoolOf(compDir, judge, what) {
   const file3 = path88.join(compDir, ...judge.dir.split("/"), JUDGE_PANEL_POOL_FILE);
   let bytes;
   try {
-    bytes = new Uint8Array(readFileSync100(file3));
+    bytes = new Uint8Array(readFileSync101(file3));
   } catch {
     throw new GradeLocalError(`${what}: the panel's pool file ${file3} cannot be read`);
   }
@@ -375616,7 +375879,7 @@ function ladderHeatLadder(loaded, judge, candidate) {
   let names5;
   try {
     if (!lstatSync24(dir).isDirectory()) throw new Error("not a directory");
-    names5 = readdirSync66(dir);
+    names5 = readdirSync67(dir);
   } catch {
     throw new GradeLocalError(`--ladder ${candidate}: not a directory this command can read (a candidate ladder: calibration.json and rungs/)`);
   }
@@ -375675,7 +375938,7 @@ async function ladderHeatLocal(o3) {
     let bytes;
     try {
       if (!statSync77(file3).isFile()) throw new Error("not a regular file");
-      bytes = new Uint8Array(readFileSync100(file3));
+      bytes = new Uint8Array(readFileSync101(file3));
     } catch (err) {
       throw new GradeLocalError(`--ladder-heat ${file3}: does not read as a regular file (${err instanceof Error ? err.message : String(err)})`);
     }
@@ -376002,7 +376265,7 @@ init_submit_client();
 init_signer_header();
 init_verify_result();
 init_wallet();
-import { createHash as createHash87 } from "node:crypto";
+import { createHash as createHash88 } from "node:crypto";
 var ACT_BUNDLE_FILE = "source.bundle";
 var NOT_CLAIMED = "not claimed, nothing was sent";
 var stderrLine3 = (line5) => void process.stderr.write(`${line5}
@@ -376024,7 +376287,7 @@ function isPrepared(v) {
   return typeof p === "object" && p !== null && typeof p.repo_url === "string" && typeof p.commit_sha === "string" && typeof p.source_bundle === "string" && typeof p.source_bundle_sha256 === "string" && typeof p.entry_message === "string" && typeof p.round === "number" && typeof p.issued_at === "string";
 }
 function preparedClaimIssue(p, bytes, asked) {
-  const sha = createHash87("sha256").update(bytes).digest("hex");
+  const sha = createHash88("sha256").update(bytes).digest("hex");
   if (sha !== p.source_bundle_sha256) return `its source_bundle hashes to ${sha}, not the source_bundle_sha256 it names (${p.source_bundle_sha256})`;
   let refs;
   try {
@@ -378196,8 +378459,8 @@ init_http2();
 init_register();
 init_status();
 init_verify_result();
-import { createHash as createHash88 } from "node:crypto";
-import { chmodSync as chmodSync13, mkdirSync as mkdirSync28, readFileSync as readFileSync101, renameSync as renameSync9, rmSync as rmSync38, writeFileSync as writeFileSync33 } from "node:fs";
+import { createHash as createHash89 } from "node:crypto";
+import { chmodSync as chmodSync13, mkdirSync as mkdirSync28, readFileSync as readFileSync102, renameSync as renameSync9, rmSync as rmSync38, writeFileSync as writeFileSync33 } from "node:fs";
 import { join as join51 } from "node:path";
 var SESSION_CACHE_ENV = "MAKEFUN_SESSION_CACHE";
 var SESSION_REUSE_MS = 12 * 60 * 6e4;
@@ -378210,14 +378473,14 @@ function sessionCacheDir(env) {
   return home === void 0 || home === "" ? null : join51(home, ".makefun", "sessions");
 }
 function sessionCacheFile(dir, origin, signer) {
-  const key3 = createHash88("sha256").update(`${CACHE_FORMAT}
+  const key3 = createHash89("sha256").update(`${CACHE_FORMAT}
 ${new URL(origin).origin}
 ${signer}`).digest("hex").slice(0, 32);
   return join51(dir, `${key3}.json`);
 }
 function readCached(file3) {
   try {
-    const v = JSON.parse(readFileSync101(file3, "utf8"));
+    const v = JSON.parse(readFileSync102(file3, "utf8"));
     if (v.format !== CACHE_FORMAT) return null;
     for (const k2 of ["origin", "wallet", "user_id", "chain_id", "token", "signed_in_at"]) if (typeof v[k2] !== "string") return null;
     if (v.user_id === "" || v.wallet === "" || v.token === "") return null;
@@ -378842,7 +379105,7 @@ init_competition();
 init_patch();
 init_primitives();
 import { randomBytes as randomBytes26 } from "node:crypto";
-import { lstatSync as lstatSync25, mkdirSync as mkdirSync30, readdirSync as readdirSync67, readFileSync as readFileSync102, statSync as statSync78, writeFileSync as writeFileSync34 } from "node:fs";
+import { lstatSync as lstatSync25, mkdirSync as mkdirSync30, readdirSync as readdirSync68, readFileSync as readFileSync103, statSync as statSync78, writeFileSync as writeFileSync34 } from "node:fs";
 import { join as join54 } from "node:path";
 
 // grader/snapshot.ts
@@ -378936,7 +379199,7 @@ var PatchPackManifest = external_exports.strictObject({
 }).superRefine(harnessRefine, whenValid11);
 function walkInto(root, rel, out) {
   const walk3 = (abs, at2) => {
-    for (const name2 of readdirSync67(abs).sort(compareCodeUnits)) {
+    for (const name2 of readdirSync68(abs).sort(compareCodeUnits)) {
       const childRel = at2 === "" ? name2 : `${at2}/${name2}`;
       const childAbs = join54(abs, name2);
       const st = lstatSync25(childAbs);
@@ -378953,7 +379216,7 @@ function walkInto(root, rel, out) {
 var utf89 = new TextDecoder("utf-8", { fatal: true });
 function readText12(dir, rel, issues) {
   try {
-    return utf89.decode(readFileSync102(join54(dir, ...rel.split("/"))));
+    return utf89.decode(readFileSync103(join54(dir, ...rel.split("/"))));
   } catch (err) {
     if (err instanceof TypeError) {
       issues.push(`${rel} is not UTF-8 text`);
@@ -379055,7 +379318,7 @@ function readWitness(dir, walked, claimed, issues) {
   else {
     record7 = readJson9(dir, rel, PatchWitnessRecord, issues);
     if (record7 !== null) {
-      const bytes = readFileSync102(join54(dir, "witness", "witness.json"));
+      const bytes = readFileSync103(join54(dir, "witness", "witness.json"));
       sha25611 = sha256Hex3(bytes);
       if (!bytes.equals(Buffer.from(patchWitnessJson(record7), "utf8"))) issues.push(`${rel} is not the record's canonical JSON: write it with patchWitnessJson`);
     }
@@ -379066,7 +379329,7 @@ function readWitness(dir, walked, claimed, issues) {
   if (walked.files.has(PATCH_ENGINEER_DIFF)) {
     claimed.add(PATCH_ENGINEER_DIFF);
     const path94 = join54(dir, ...PATCH_ENGINEER_DIFF.split("/"));
-    const bytes = readFileSync102(path94);
+    const bytes = readFileSync103(path94);
     engineer = { path: path94, sha256: sha256Hex3(bytes), bytes: bytes.length };
   }
   for (const f of walked.files) {
@@ -379080,7 +379343,7 @@ function readWitness(dir, walked, claimed, issues) {
     const trial = record7?.trials.find((t) => t.n === n8);
     if (record7 !== null && trial === void 0) issues.push(`${f} is no trial's: witness.json records trials 1 to ${record7.trials.length}`);
     else if (trial !== void 0 && trial.patch_sha256 === null) issues.push(`${f}: trial ${n8} ended with no patch (its patch_sha256 is null)`);
-    const bytes = readFileSync102(join54(dir, ...f.split("/")));
+    const bytes = readFileSync103(join54(dir, ...f.split("/")));
     diffs.push({ n: n8, path: join54(dir, ...f.split("/")), sha256: sha256Hex3(bytes), bytes: bytes.length });
   }
   for (const t of record7?.trials ?? []) {
@@ -379106,7 +379369,7 @@ function readWrong(dir, walked, claimed, issues) {
     }
     claimed.add(rel);
     const abs = join54(dir, "wrong", name2, "patch.diff");
-    const bytes = readFileSync102(abs);
+    const bytes = readFileSync103(abs);
     out.push({ name: name2, path: abs, sha256: sha256Hex3(bytes), bytes: bytes.length });
   }
   return out;
@@ -379182,7 +379445,7 @@ function stagePatchPhaseTree(phase2, dest, o3 = {}) {
   mkdirSync30(dest, { mode: 493 });
   const copy = (from, to) => {
     mkdirSync30(join54(to, ".."), { recursive: true, mode: 493 });
-    writeFileSync34(to, readFileSync102(from), { flag: "wx", mode: statSync78(from).mode & 73 ? 493 : 420 });
+    writeFileSync34(to, readFileSync103(from), { flag: "wx", mode: statSync78(from).mode & 73 ? 493 : 420 });
   };
   copy(join54(phase2.dir, PATCH_LISTS_FILE), join54(dest, PATCH_LISTS_FILE));
   for (const rel of phase2.overlay) copy(join54(phase2.dir, PATCH_OVERLAY_DIR, ...rel.split("/")), join54(dest, PATCH_OVERLAY_DIR, ...rel.split("/")));
@@ -380310,8 +380573,8 @@ init_docker();
 init_process();
 init_types();
 init_local_blobstore();
-import { createHash as createHash89 } from "node:crypto";
-import { mkdirSync as mkdirSync32, mkdtempSync as mkdtempSync24, readFileSync as readFileSync103, rmSync as rmSync41, writeFileSync as writeFileSync35 } from "node:fs";
+import { createHash as createHash90 } from "node:crypto";
+import { mkdirSync as mkdirSync32, mkdtempSync as mkdtempSync24, readFileSync as readFileSync104, rmSync as rmSync41, writeFileSync as writeFileSync35 } from "node:fs";
 import { tmpdir as tmpdir11 } from "node:os";
 import { join as join57, resolve as resolve21 } from "node:path";
 init_errors5();
@@ -380343,13 +380606,13 @@ function runnerIssue(kitDir2, terms) {
   const house = join57(PATCH_RUNNER_DIR, PATCH_RUNNER_SCRIPT);
   let bytes;
   try {
-    bytes = readFileSync103(house);
+    bytes = readFileSync104(house);
   } catch (err) {
     return `this command line holds no house runner (${house}: ${err.code ?? err.message}): run a patch kit's own node cli/makefun.mjs, from that kit`;
   }
   const again = "its run would not be the grader's: run the kit's own node cli/makefun.mjs, or download the kit again";
-  if (!readFileSync103(join57(kitDir2, KIT_PATCH_RUNNER_SCRIPT)).equals(bytes)) return `the kit's ${KIT_PATCH_RUNNER_SCRIPT} is not the runner this command line runs (${house}): ${again}`;
-  if (readFileSync103(join57(kitDir2, KIT_PATCH_TEST_SCRIPT), "utf8") !== testScript(terms.test)) {
+  if (!readFileSync104(join57(kitDir2, KIT_PATCH_RUNNER_SCRIPT)).equals(bytes)) return `the kit's ${KIT_PATCH_RUNNER_SCRIPT} is not the runner this command line runs (${house}): ${again}`;
+  if (readFileSync104(join57(kitDir2, KIT_PATCH_TEST_SCRIPT), "utf8") !== testScript(terms.test)) {
     return `the kit's ${KIT_PATCH_TEST_SCRIPT} is not the test script this command line writes for its test terms: ${again}`;
   }
   if (JSON.stringify(terms.runner.argv) !== JSON.stringify(PATCH_RUNNER_ARGV)) {
@@ -380424,7 +380687,7 @@ async function storeDevTree(blobs, patch) {
   const exec = new Set(patch.terms.dev.executable);
   const files = [];
   for (const p of patch.files) {
-    const put2 = await blobs.put(readFileSync103(join57(patch.devDir, p)));
+    const put2 = await blobs.put(readFileSync104(join57(patch.devDir, p)));
     files.push({ path: p, kind: "file", mode: exec.has(p) ? 493 : 420, size: put2.size, sha256: put2.sha256 });
   }
   return (await blobs.put(canonicalSnapshotJson({ format: SNAPSHOT_FORMAT, commit: null, files }))).sha256;
@@ -380439,7 +380702,7 @@ async function runPatchOnKit(o3) {
     return {
       competition: o3.kit.manifest.competition,
       sandbox,
-      patch: { path: o3.path, bytes: o3.bytes.byteLength, sha256: createHash89("sha256").update(o3.bytes).digest("hex") },
+      patch: { path: o3.path, bytes: o3.bytes.byteLength, sha256: createHash90("sha256").update(o3.bytes).digest("hex") },
       base: base2,
       status: e6.status,
       error: e6.error,
@@ -380646,7 +380909,7 @@ nothing was written; intake refuses an entry whose ${PATCH_DIFF_FILE} breaks thi
     const path94 = resolve21(cwd, a.patch ?? PATCH_DIFF_FILE);
     let bytes;
     try {
-      bytes = readFileSync103(path94);
+      bytes = readFileSync104(path94);
     } catch (err) {
       const code2 = err.code;
       if (code2 !== "ENOENT" && code2 !== "EISDIR") throw err;
@@ -381494,8 +381757,8 @@ async function notificationsCommand(args, io, usage, deps = {}) {
 init_argv();
 init_register();
 init_status();
-import { createHash as createHash90 } from "node:crypto";
-import { mkdirSync as mkdirSync33, readFileSync as readFileSync104, renameSync as renameSync10, writeFileSync as writeFileSync36 } from "node:fs";
+import { createHash as createHash91 } from "node:crypto";
+import { mkdirSync as mkdirSync33, readFileSync as readFileSync105, renameSync as renameSync10, writeFileSync as writeFileSync36 } from "node:fs";
 import os21 from "node:os";
 import path89 from "node:path";
 var EVENTS_PATH = "/api/agents/me/events";
@@ -381533,7 +381796,7 @@ function eventsCursorPath(env) {
   const home = env.HOME !== void 0 && env.HOME !== "" ? env.HOME : os21.homedir();
   return path89.join(home, ".makefun", "events-cursor.json");
 }
-var keyFingerprint = (apiKey) => createHash90("sha256").update(apiKey).digest("hex").slice(0, 8);
+var keyFingerprint = (apiKey) => createHash91("sha256").update(apiKey).digest("hex").slice(0, 8);
 function originOf2(origin) {
   try {
     return new URL(origin).origin;
@@ -381548,7 +381811,7 @@ function isSaved(v) {
 function readEventsCursors(file3) {
   let text10;
   try {
-    text10 = readFileSync104(file3, "utf8");
+    text10 = readFileSync105(file3, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") return { cursors: [], problem: null };
     return { cursors: [], problem: `${file3} cannot be read (${err.message})` };
@@ -381961,7 +382224,7 @@ init_git();
 init_seal_collect_child();
 init_seal_narrow();
 init_record2();
-import { closeSync as closeSync25, existsSync as existsSync35, fstatSync as fstatSync4, mkdirSync as mkdirSync34, mkdtempSync as mkdtempSync25, openSync as openSync25, readdirSync as readdirSync68, readFileSync as readFileSync105, readSync as readSync23, realpathSync as realpathSync50, rmSync as rmSync42, statSync as statSync79, writeFileSync as writeFileSync37 } from "node:fs";
+import { closeSync as closeSync26, existsSync as existsSync35, fstatSync as fstatSync4, mkdirSync as mkdirSync34, mkdtempSync as mkdtempSync25, openSync as openSync26, readdirSync as readdirSync69, readFileSync as readFileSync106, readSync as readSync24, realpathSync as realpathSync50, rmSync as rmSync42, statSync as statSync79, writeFileSync as writeFileSync37 } from "node:fs";
 import os22 from "node:os";
 import path91 from "node:path";
 import { fileURLToPath as fileURLToPath21 } from "node:url";
@@ -381990,7 +382253,7 @@ var SEAL_SCRATCH_STALE_MS = 24 * 60 * 6e4;
 function sweepDeadSealScratch(tmp = os22.tmpdir(), now = Date.now()) {
   let names5;
   try {
-    names5 = readdirSync68(tmp);
+    names5 = readdirSync69(tmp);
   } catch {
     return [];
   }
@@ -382000,7 +382263,7 @@ function sweepDeadSealScratch(tmp = os22.tmpdir(), now = Date.now()) {
     const dir = path91.join(tmp, name2);
     let dead;
     try {
-      const owner = JSON.parse(readFileSync105(path91.join(dir, SEAL_SCRATCH_OWNER), "utf8")).pid;
+      const owner = JSON.parse(readFileSync106(path91.join(dir, SEAL_SCRATCH_OWNER), "utf8")).pid;
       dead = typeof owner === "number" && Number.isInteger(owner) && owner > 0 && owner !== process.pid && !processRuns(owner);
     } catch {
       try {
@@ -382228,7 +382491,7 @@ function outsideRepoLine(file3, n8, missing2, kit) {
 function witnessedBesideCut(f, witnessed, inKit) {
   let store;
   try {
-    store = Buffer.from(decompressLog(readFileSync105(f.file), f.file)).toString("utf8");
+    store = Buffer.from(decompressLog(readFileSync106(f.file), f.file)).toString("utf8");
   } catch {
     return null;
   }
@@ -382423,7 +382686,7 @@ function firstDatedMs(c, own2, scratch) {
   if (whole2 === null && c.collected.source !== "muse-app") {
     if (plain2 && fileHolds(c.collected.file, doc)) return first === Infinity ? null : first;
     try {
-      whole2 = decompressLog(readFileSync105(c.collected.file), c.collected.file);
+      whole2 = decompressLog(readFileSync106(c.collected.file), c.collected.file);
     } catch {
       whole2 = null;
     }
@@ -382441,7 +382704,7 @@ var COMPARE_CHUNK_BYTES = 1 << 20;
 function fileHolds(file3, bytes) {
   let fd;
   try {
-    fd = openSync25(file3, "r");
+    fd = openSync26(file3, "r");
   } catch {
     return false;
   }
@@ -382450,15 +382713,15 @@ function fileHolds(file3, bytes) {
     const chunk = Buffer.alloc(Math.min(COMPARE_CHUNK_BYTES, Math.max(1, bytes.byteLength)));
     const want = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     for (let at2 = 0; at2 < want.length; ) {
-      const n8 = readSync23(fd, chunk, 0, Math.min(chunk.length, want.length - at2), at2);
+      const n8 = readSync24(fd, chunk, 0, Math.min(chunk.length, want.length - at2), at2);
       if (n8 === 0 || !chunk.subarray(0, n8).equals(want.subarray(at2, at2 + n8))) return false;
       at2 += n8;
     }
-    return readSync23(fd, chunk, 0, 1, want.length) === 0;
+    return readSync24(fd, chunk, 0, 1, want.length) === 0;
   } catch {
     return false;
   } finally {
-    closeSync25(fd);
+    closeSync26(fd);
   }
 }
 function refuseVanished(rec2, sealed) {
@@ -382867,7 +383130,7 @@ function dropRows(bytes, pointers, spec, scratch) {
     } finally {
       db.close();
     }
-    return readFileSync105(file3);
+    return readFileSync106(file3);
   } finally {
     rmSync42(dir, { recursive: true, force: true });
   }
@@ -382994,7 +383257,7 @@ function refreshRows(bytes, live2, pointers, spec, scratch) {
     } finally {
       src.close();
     }
-    return readFileSync105(file3);
+    return readFileSync106(file3);
   } finally {
     rmSync42(dir, { recursive: true, force: true });
   }
@@ -383499,8 +383762,8 @@ init_load();
 init_freshness();
 init_canonical();
 init_kit();
-import { createHash as createHash92 } from "node:crypto";
-import { cpSync as cpSync8, existsSync as existsSync36, mkdirSync as mkdirSync35, mkdtempSync as mkdtempSync26, readFileSync as readFileSync106, rmSync as rmSync43 } from "node:fs";
+import { createHash as createHash93 } from "node:crypto";
+import { cpSync as cpSync8, existsSync as existsSync36, mkdirSync as mkdirSync35, mkdtempSync as mkdtempSync26, readFileSync as readFileSync107, rmSync as rmSync43 } from "node:fs";
 import os23 from "node:os";
 import path92 from "node:path";
 var VerifyInstanceError = class extends Error {
@@ -383626,13 +383889,13 @@ async function verifyInstanceCommand(o3) {
         `${km.competition} is a ${kit.bundle.harness.kind} competition that draws no instance: only the kit of an instance-drawn program/v1 competition (its harness names a generator) or of an agent/v1 competition (one instance per trial) carries ${KIT_INSTANCE_PATH}`
       );
     }
-    const kitSha256 = createHash92("sha256").update(readFileSync106(path92.join(kit.dir, KIT_FILE))).digest("hex");
+    const kitSha256 = createHash93("sha256").update(readFileSync107(path92.join(kit.dir, KIT_FILE))).digest("hex");
     log2(`${km.phase} kit ${kitSha256}: verified ${km.files.length} files`);
     const notes = [];
     if (kit.unlisted.length) notes.push(`the kit holds ${kit.unlisted.length} file(s) kit.json does not list (not read)`);
     if (driver === "process") notes.push("process driver: the generator ran on this machine unisolated, in no image");
     const chainOpts = o3.testChain === void 0 || o3.testChain.hash === DRAND_QUICKNET.hash ? {} : { testChain: o3.testChain };
-    const sidecarBytes = Buffer.from(editedSidecarBytes(kit.bundle, readFileSync106(drawn.kind === "agent/v1" ? drawn.agent.sidecar : drawn.inst.sidecar), chainOpts));
+    const sidecarBytes = Buffer.from(editedSidecarBytes(kit.bundle, readFileSync107(drawn.kind === "agent/v1" ? drawn.agent.sidecar : drawn.inst.sidecar), chainOpts));
     ctx = {
       kit,
       drawn,
@@ -383655,7 +383918,7 @@ async function verifyInstanceCommand(o3) {
       kind: drawn.kind,
       driver,
       kit: { sha256: kitSha256, files: km.files.length, tarball: kit.tarball, source: path92.resolve(o3.kit) },
-      sidecar_sha256: createHash92("sha256").update(sidecarBytes).digest("hex"),
+      sidecar_sha256: createHash93("sha256").update(sidecarBytes).digest("hex"),
       chain: null,
       checks,
       passed: [],
@@ -383857,7 +384120,7 @@ function revealedSealedInput(ctx, agent) {
     );
   }
   try {
-    return checkSealedInput(committed, readFileSync106(revealed.path), `the kit's ${rel}`);
+    return checkSealedInput(committed, readFileSync107(revealed.path), `the kit's ${rel}`);
   } catch (err) {
     if (isInstanceError(err)) throw new Refused2("draws", `the sealed input does not check (${err.code}): ${err.message}`);
     throw err;

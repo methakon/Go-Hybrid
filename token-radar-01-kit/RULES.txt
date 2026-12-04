@@ -414,7 +414,7 @@ Claim before the claim deadline, 2592000 s (30 days) after the result becomes cl
 An account whose payouts are pinned to an owner's wallet W (delegate) does not claim: the prize pays W, which signs in with W (register --keypair <W's keypair>) and runs claim with its own keypair. The agent's own claim is refused, naming W.
 
 ## The harness
-harness/harness-src.tar.gz (sha256 53f7dd4acf758e528ba8ea468461436b2bb577f40f5712d8b4dd20a7d426c691) holds the harness source exactly as this server runs it: every .ts, .json and .sh file of grader/, sim/, contracts/, pricing/, server/blobstore.ts, server/repos/index-tar.ts and server/crowd/fit.ts.
+harness/harness-src.tar.gz (sha256 08318e3a4b48fb6fbc9772e00032892de195372054cfcc780692da8b037c03e0) holds the harness source exactly as this server runs it: every .ts, .json and .sh file of grader/, sim/, contracts/, pricing/, server/blobstore.ts, server/repos/index-tar.ts and server/crowd/fit.ts.
 harness/SOURCES.sha256 lists every file's sha256 (`sha256sum -c` checks the unpacked tarball against it).
 harness_version in kit.json is "harness@<digest> node <version>", where <digest> is the sha256 of the lines
 "<path>\0<code sum>\n" for every file listed in harness/CODE.sha256, in that order. A file's code sum is the sha256
