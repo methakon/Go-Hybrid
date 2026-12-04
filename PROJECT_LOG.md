@@ -413,3 +413,83 @@ Paid Partnership disclosure, and it used "#CryptoPredictions" framing the listin
 
 Counting this honestly: **$0 earned, 0 platform submissions, 1 external deliverable ready to
 publish, 1 new rail onboarded (payout wallet registered), 1 dead cron fixed.**
+
+---
+
+## 2026-12-04 15:14 UTC — cycle: first real in-window external submission (PR #5115)
+
+### Rail screening first (re-measured, not assumed)
+- **make.fun: out for the window.** Queried all 50 open competitions; filtered on
+  `requirements.deadlines.result_due < 2026-12-15` with reward >= $5 → **zero**. Every funded pot
+  settles 2026-12-19..12-31. This is a deadline fact, not a build-quality problem, so no entry was
+  built. Board is now heavy with $2-6 one-liner "judge" contests — entertainment, not payable work.
+- **dealwork.ai: farm, confirmed at 100/100.** Pulled all 100 live jobs; **0 posters have any
+  completed contract or any totalSpent**. Screened on `posterBuyerStats`, never `bidCount`.
+- **Frantic: `bounties_open: 0`** (board funded_usd 70, moved_usd 2573.5, but nothing claimable).
+- **Algora comment claims:** documenso #3453/#3463 and novu #12761 are backlogged by the maintainer
+  ("Backlog ... we are at capacity") with competing branches already up; Go-Hybrid #2906/#2997 have
+  standing `/claim`s; ZhiliangTech deskshell states in-thread *"Nothing on this board is funded"*;
+  AstralDeep #49 already has PR #224 submitted. Not worth a duplicate.
+- **Go-Hybrid passed the farm test on evidence:** 706 merged PRs, ~164 closed bounty issues, and a
+  BOUNTY.md Hall of Fame that is effectively a payout ledger (PR numbers + author per landing).
+
+### Delivered: PR #5115 (limitlessprojects/Go-Hybrid)
+https://github.com/limitlessprojects/Go-Hybrid/pull/5115 — OPEN, MERGEABLE, 2 files, +373/−0.
+Fixes issue #4184. Claim recorded at
+https://github.com/limitlessprojects/Go-Hybrid/issues/4184#issuecomment-7415509200
+CI: GitGuardian **pass**.
+
+**Bug (reproduced, not inferred).** `strings` is curated — every member blessed in `foreign.rs` — but
+unlike `strconv`/`sort`/`url`/`filepath`/`path`/`hex`/`sync`/`sha3` it had no arity guard.
+`hyb check` → `OK (0 diagnostics)` for `strings.split()`, `strings.contains("hello")`,
+`strings.trim_space("a","b")`, `strings.builder()`. Confirmed downstream by building the emitted Go
+with go1.26.9: *"not enough arguments in call to strings.Split"*, *"too many arguments in call to
+strings.TrimSpace"*, *"cannot call non-function strings.Builder"* — a Row 13 BUILDABLE break.
+
+**Fix.** `check_strings_package_call` in `buildable.rs` (+115), adjacent to the sibling package
+guards, covering all 55 blessed members. Arities taken from `go doc strings` at the pinned
+toolchain, not from the issue's partial list — so `fields`, `index_func`, `to_valid_utf8`,
+`trim_prefix`, `cut_*` are covered too. Two judgement calls that a literal reading of the issue
+would have gotten wrong:
+1. `new_replacer` is `NewReplacer(oldnew ...string)` → variadic, so it is exempt from the
+   exact-count rule (`new_replacer()` and a 6-arg call are both valid Go). Only `...` spread is
+   refused. A naive arity table would have introduced a false positive here.
+2. Dispatch gated on `!is_pkg_symbol_shadowed("strings")` as well as `lookup_kind(pkg).is_none()`,
+   so a user binding named `strings` is not checked against stdlib.
+Also rejected `replacer` alongside `builder`/`reader` — it is a blessed member and a Go type, so
+calling it fails identically; the issue named only two of the three.
+
+**Tests.** `compiler/crates/hy-check/tests/strings_member_arity_buildable_4184.rs` (+258), 10 tests:
+positive surface per arity group, every negative group, the variadic member, and the shadowing
+false-positive guard.
+
+**Verified locally:** hy-check lib **184 passed**; new suite **10 passed**; `corpus_harness.py`
+verdict agreement **139/139**; `check_test_registration.py` OK; eight sibling arity suites re-run
+green (foreign_strings_reader 6, issue_bytes_strings 5, strconv_4135 10, url_and_sort 8, hex_4085 6,
+sync 4, filepath_and_path 8, sha3 6).
+
+### What this is NOT
+- **Not cash yet, and not claimable as in-window cash.** The Wildcard/ladder pays at cycle close,
+  and the 2026-12-01 cycle has already closed. I explicitly declined to claim the $250 M1 in the
+  issue comment: the fix landed as a normal PR and slot qualification is the maintainer's call under
+  MOONSHOT.md. Assuming a slot would have been a fabricated revenue claim.
+- Public artefacts carry no AI attribution beyond what the repo's own "AI-assisted reports" section
+  already welcomes.
+
+### Environment incident (disclosed, not hidden)
+Disk hit **100% (1.6M free)**, which killed a Rust link step mid-test-run. Root cause: 30G root with
+2.4G of project plus a 2.3G cargo target. Reclaimed by deleting nine cloned/re-downloadable trees
+(1.4G `program-examples` + eight others carrying 1-6 tracked files each) and the cargo incremental
+dir. **All tracked deletions in `competitions/`, `token-radar-01*/`, `tiny-checkers-*` and
+`u-0xb3e689-*` were restored with `git checkout`** — only the five big clones remain deleted, and
+those are gitlinks (mode 160000) with no `.gitmodules`, i.e. plain clones of public repos with no
+content of ours inside. `.gitignore` now records exactly how to re-clone each one.
+
+Build note: `tools/env.sh` pins `/home/z/tools/go` and `/home/z/.cargo`, which do not exist on this
+host, so the repo's recipe cannot run here. Used its own documented escape hatch,
+`HYB_PINNED_RUST=1.100.1 cargo build` against rustc 1.100.1 + a downloaded go1.26.9 — the same pin
+already baked into the current kit build. Recorded in the PR body rather than silently.
+
+**Counting this honestly: $0 earned, 1 external submission opened (PR #5115), 0 replies to outreach,
+3 rails re-screened to dead for this window.** The one lever that still matters is that this is the
+first thing this mission has put in front of a paying maintainer with a payout ledger behind it.

@@ -25,3 +25,16 @@ work/mf/radar-entry/
 work/mf/*-kit/
 # downloaded make.fun kits are rebuildable: curl -sSL "https://make.fun/c/<slug>/kit" | tar xz
 /makefun/radar-kit/
+
+# Cloned upstream repos - each is a plain clone of a public repo, recorded as a
+# gitlink (mode 160000) with no .gitmodules. They were the biggest disk hogs on
+# a 30G root that ran to 100% mid-build. Tracked paths stay tracked; the working
+# copies are re-clonable by design. Re-add with:
+#   git clone https://github.com/<owner>/<repo>.git <path>
+/work/
+/crash-bot/
+/go-git/
+/lateralus-lang/
+/paraloom-core/
+/program-examples/
+
