@@ -21,3 +21,5 @@ logs/hermes_loop.log
 
 # Local make.fun entry worktree (own git repo, has the makefun anchor); rebuild with the kit
 /token-radar-bounty/
+work/mf/radar-entry/
+work/mf/*-kit/
