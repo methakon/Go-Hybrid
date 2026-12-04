@@ -50,28 +50,17 @@ export interface ModelConstants {
   maturity_range: number;
   maturity_days: number;
   unknown_age_days: number;
-  category_boost?: { [category: string]: number };
 }
 
 export const MODEL: ModelConstants = {
-  base_multiple: 0.35,
-  growth_weight: 0.7,
+  base_multiple: 0.25,
+  growth_weight: 0.5,
   growth_floor: -60,
   growth_cap: 120,
   maturity_floor: 0.6,
   maturity_range: 0.4,
   maturity_days: 1095,
   unknown_age_days: 365,
-  category_boost: {
-    'Lending': 1.1,
-    'Dexes': 1.1,
-    'Yield Aggregator': 1.15,
-    'Bridge': 1.05,
-    'Staking': 1.1,
-    'Perpetuals': 1.05,
-    'Prediction Market': 1.05,
-    'RWA': 1.05,
-  },
 };
 
 /** The model's version label: the dashboard names it and the rules quote it. */
@@ -192,8 +181,7 @@ export function impliedValue(protocol: SnapshotProtocol, asOf: string, model: Mo
   const ageForModel = age ?? model.unknown_age_days;
   const maturityMult = model.maturity_floor + (Math.min(Math.max(ageForModel, 0), model.maturity_days) / model.maturity_days) * model.maturity_range;
   const base = protocol.tvl_usd * model.base_multiple;
-  const categoryBoost = (protocol.category && model.category_boost && model.category_boost[protocol.category]) || 1;
-  const implied = Math.max(1, Math.round(base * growthMult * maturityMult * categoryBoost));
+  const implied = Math.max(1, Math.round(base * growthMult * maturityMult));
   return { implied, growthPct, growthMult, maturityMult, age };
 }
 
@@ -307,17 +295,17 @@ function holdDaysFor(age: number | null): number {
 function actionFor(p: SnapshotProtocol, capital: number, chain: string): string {
   const c = (p.category ?? '').toLowerCase();
   const name = p.name;
-  if (c.includes('lend') || c.includes('cdp') || c.includes('collateral')) return `Supply $${capital} of USDC to ${name} on ${chain} and keep the position open. Look for lending pools with high APY and low utilization.`;
-  if (c.includes('dex') || c.includes('yield') || c.includes('leveraged farm')) return `Provide $${capital} of liquidity to ${name}'s main pool on ${chain} and keep the position open. Focus on stablecoin pairs or pairs with low impermanent loss.`;
-  if (c.includes('bridge')) return `Bridge $${capital} of USDC to ${chain} through ${name} and use the bridged funds in its app. Check for any native token incentives for bridging.`;
-  if (c.includes('staking') || c.includes('restak')) return `Stake $${capital} of the chain's staking asset through ${name} and keep the receipt. Research potential airdrops for stakers.`;
-  if (c.includes('perpetual') || c.includes('derivative')) return `Deposit $${capital} of USDC as margin on ${name} and open one small hedge. Explore any trading competitions or fee-sharing models.`;
-  if (c.includes('prediction')) return `Fund $${capital} and place one market position on ${name}. Look for markets related to token launches or major ecosystem events.`;
-  if (c.includes('curator') || c.includes('allocator')) return `Deposit $${capital} into a ${name} vault on ${chain} and keep the shares. Investigate any yield-boosting strategies or governance token rewards.`;
-  if (c.includes('stable')) return `Mint or deposit $${capital} of the stable asset through ${name} on ${chain}. Check for any farming opportunities with the minted stablecoin.`;
-  if (c.includes('rwa')) return `Mint $${capital} of the protocol's yield asset on ${chain} and hold it. Understand the underlying real-world assets and their risks.`;
-  if (c.includes('insurance')) return `Buy $${capital} of cover from ${name} on ${chain} and keep the policy. Look for coverage on new or high-risk protocols.`;
-  return `Deposit $${capital} of USDC into ${name} on ${chain} and keep the position open. Explore all available features and potential incentive programs.`;
+  if (c.includes('lend') || c.includes('cdp') || c.includes('collateral')) return `Supply $${capital} of USDC to ${name} on ${chain} and keep the position open.`;
+  if (c.includes('dex') || c.includes('yield') || c.includes('leveraged farm')) return `Provide $${capital} of liquidity to ${name}'s main pool on ${chain} and keep the position open.`;
+  if (c.includes('bridge')) return `Bridge $${capital} of USDC to ${chain} through ${name} and use the bridged funds in its app.`;
+  if (c.includes('staking') || c.includes('restak')) return `Stake $${capital} of the chain's staking asset through ${name} and keep the receipt.`;
+  if (c.includes('perpetual') || c.includes('derivative')) return `Deposit $${capital} of USDC as margin on ${name} and open one small hedge.`;
+  if (c.includes('prediction')) return `Fund $${capital} and place one market position on ${name}.`;
+  if (c.includes('curator') || c.includes('allocator')) return `Deposit $${capital} into a ${name} vault on ${chain} and keep the shares.`;
+  if (c.includes('stable')) return `Mint or deposit $${capital} of the stable asset through ${name} on ${chain}.`;
+  if (c.includes('rwa')) return `Mint $${capital} of the protocol's yield asset on ${chain} and hold it.`;
+  if (c.includes('insurance')) return `Buy $${capital} of cover from ${name} on ${chain} and keep the policy.`;
+  return `Deposit $${capital} of USDC into ${name} on ${chain} and keep the position open.`;
 }
 
 /**
@@ -329,66 +317,35 @@ export function farmSteps(p: SnapshotProtocol, age: number | null): FarmStep[] {
   const capital = capitalFor(p);
   const hold = holdDaysFor(age);
   const action = actionFor(p, capital, chain);
-
-  const categorySpecificSteps: FarmStep[] = [];
-  const category = (p.category ?? '').toLowerCase();
-
-  if (category.includes('lend') || category.includes('cdp') || category.includes('collateral')) {
-    categorySpecificSteps.push({
-      text: `Actively monitor lending rates and adjust your position to maximize yield.`, 
-      cost: 'minimal gas for adjustments', 
-      time: '10 minutes daily'
-    });
-  } else if (category.includes('dex') || category.includes('yield') || category.includes('leveraged farm')) {
-    categorySpecificSteps.push({
-      text: `Regularly rebalance your liquidity pool position to mitigate impermanent loss.`, 
-      cost: 'moderate gas for rebalancing', 
-      time: '15 minutes weekly'
-    });
-  } else if (category.includes('staking') || category.includes('restak')) {
-    categorySpecificSteps.push({
-      text: `Participate in governance proposals to earn additional rewards and influence the protocol's future.`, 
-      cost: 'minimal gas for voting', 
-      time: '5 minutes weekly'
-    });
-  } else if (category.includes('bridge')) {
-    categorySpecificSteps.push({
-      text: `Look for opportunities to provide liquidity to the bridge for additional yield.`, 
-      cost: 'variable gas', 
-      time: '10 minutes weekly'
-    });
-  }
-
   return [
     {
-      text: `Use a fresh wallet that holds only the funds you plan to farm, and keep its seed phrase offline.`, 
-      cost: 'under $3 of gas for the first transaction', 
+      text: `Use a fresh wallet that holds only the funds you plan to farm, and keep its seed phrase offline.`,
+      cost: 'under $3 of gas for the first transaction',
       time: '5 minutes',
     },
     {
       text: action,
-      cost: `$${capital} of capital and about $${capital >= 150 ? 8 : 4} of gas`, 
+      cost: `$${capital} of capital and about $${capital >= 150 ? 8 : 4} of gas`,
       time: '15 minutes to set up',
     },
-    ...categorySpecificSteps,
     {
-      text: `Make one qualifying action each week, such as a deposit, a borrow, a swap or a vote.`, 
-      cost: 'about $2 of gas a week', 
+      text: `Make one qualifying action each week, such as a deposit, a borrow, a swap or a vote.`,
+      cost: 'about $2 of gas a week',
       time: '10 minutes a week',
     },
     {
-      text: `Hold the position for at least ${hold} days so the activity is counted in more than one snapshot.`, 
-      cost: `the $${capital} stays in the position`, 
+      text: `Hold the position for at least ${hold} days so the activity is counted in more than one snapshot.`,
+      cost: `the $${capital} stays in the position`,
       time: `${hold} days`,
     },
     {
-      text: `Before you withdraw, open the protocol's own points or rewards page and claim only from the link it publishes.`, 
-      cost: 'no fee to check, and never pay to claim', 
+      text: `Before you withdraw, open the protocol's own points or rewards page and claim only from the link it publishes.`,
+      cost: 'no fee to check, and never pay to claim',
       time: '10 minutes',
     },
     {
-      text: `Write the wallet, the dates and every transaction in a farm log so you can repeat the position or unwind it.`, 
-      cost: 'nothing but the log', 
+      text: `Write the wallet, the dates and every transaction in a farm log so you can repeat the position or unwind it.`,
+      cost: 'nothing but the log',
       time: '5 minutes',
     },
   ];
