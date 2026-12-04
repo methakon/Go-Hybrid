@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Token Launch Radar</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Token Launch Radar</h1>
+          <p class="sub" id="as-of"></p>
+        </div>
+      </div>
+      <div class="model-line">
+        <strong id="model-name"></strong>
+        <span id="model-note"></span>
+      </div>
+    </header>
+
+    <section class="strip" id="strip" aria-label="Board summary"></section>
+
+    <section class="controls" aria-label="Filters and sorting">
+      <label class="field grow">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="protocol, category or chain" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="category"></select>
+      </label>
+      <label class="field">
+        <span>Chain</span>
+        <select id="chain"></select>
+      </label>
+      <label class="field">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="rank">Rank (implied value)</option>
+          <option value="tvl">TVL, largest first</option>
+          <option value="growth">7d growth, fastest first</option>
+          <option value="age">Age, oldest first</option>
+          <option value="name">Name, A to Z</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input id="watch-only" type="checkbox" />
+        <span>Watchlist only</span>
+      </label>
+      <label class="toggle">
+        <input id="live-view" type="checkbox" />
+        <span>Show live tokens too</span>
+      </label>
+    </section>
+
+    <div class="count" id="count"></div>
+
+    <main class="layout">
+      <div class="table-wrap">
+        <table id="board">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Protocol</th>
+              <th>Category</th>
+              <th class="num">TVL</th>
+              <th class="num">7d</th>
+              <th class="num">Age</th>
+              <th class="num">Implied value</th>
+              <th class="bar-col">Share</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <aside class="detail" id="detail" aria-live="polite">
+        <p class="empty">Pick a protocol to see how its implied value is built and what farming it takes.</p>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Implied value is this board's own claim about what a token would be worth if a protocol's record stayed as it is. It is not a
+        forecast of whether or when any protocol issues a token. A protocol is listed here because its DefiLlama record carries no token,
+        never because it has none.
+      </p>
+      <p id="source-line"></p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
