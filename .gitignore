@@ -18,3 +18,6 @@ addonprompt.txt
 logs/hermes_loop.log
 .env
 .env.*
+
+# Local make.fun entry worktree (own git repo, has the makefun anchor); rebuild with the kit
+/token-radar-bounty/
