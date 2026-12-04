@@ -23,3 +23,5 @@ logs/hermes_loop.log
 /token-radar-bounty/
 work/mf/radar-entry/
 work/mf/*-kit/
+# downloaded make.fun kits are rebuildable: curl -sSL "https://make.fun/c/<slug>/kit" | tar xz
+/makefun/radar-kit/
