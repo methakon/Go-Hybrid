@@ -52,3 +52,10 @@
   harness, not of the code. Check it before building. A session that narrates only once per forty tool calls
   cannot pass, and rewriting the code inside the same session does not change that.
 - Nothing was submitted, no money moved. Next attempt must run in a harness that narrates each build step.
+
+## 2026-12-04 Update — GitHub Bounty Search Blocked
+
+- Attempted to find funded GitHub bounties using `gh api`.
+- Parsing of `gh api` output failed due to truncated JSON, even when reading from the full output path.
+- **Lesson:** `gh api` output can be truncated, making programmatic parsing unreliable. Need to find an alternative method for discovering bounties.
+- Pivoting to `web_search` for bounty platforms directly.
