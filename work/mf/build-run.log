@@ -1,0 +1,26 @@
+Done. The anchor line, verbatim:
+
+    makefun anchor 3b0cb117ba9f86947fad5326e3eca7e04120e1a3 round 34527639
+
+## Final state
+
+Commit: **`0180f491c5d2e5116d2f8bc412bc24465fc521c5`** — working tree clean, both anchor commits (`3b0cb11`, `7f07832`) untouched. `node main.ts --input input/snapshot.json --output out` exits 0, and two runs from scratch produce byte-identical output (verified with `diff -r`).
+
+`makefun check --repo . --commit HEAD` prints **5 passed, 1 failed** — the one failure is `transcripts_present` (the operator's `bundle` + `submit` step). `repo_created_after_open` now passes against the commit, anchoring at drand round 34527639.
+
+My own independent gate verifier (`tools/verify-output.mjs`) passes all seven rows: 192 rows, ranks 1..192 once each, all 40 watchlist slugs plus 152 below the floor, 3 screenshots at 341/346/344 KB, dossier 1,424,186 bytes with 47,745 of 65,536 text bytes.
+
+## The model, and why
+
+    implied = tvl × sectorMultiple × (1 + clamp(change_7d, −40, 80)/100 × 0.25)
+                                × (0.70 + min(age, 1460)/1460 × 0.30)
+
+The multiple is the **median mcap/TVL of the protocols that already trade in the same category** — read off the snapshot's own 111 token-bearing comparables, never a fixed constant. It is shrunk toward the market's 0.24x by sample size in **log space** (`w = n/(n+6)`), because a ratio is a multiplier: 0.5x and 2x are equally far from 1x. Growth is a clamped quarter-weight nudge; age (time run with no token) moves only 0.70→1.00 over four years.
+
+I chose a market-comparable over a fixed multiple because a fixed multiple is a hardcoded constant in disguise — it prices a risk curator and a prediction market identically. This one follows from the data: the model reorders **87 of 192 rows more than ten places** against a pure TVL ranking. And I check my own work on the page: every row prints its sector's sample size and the weight its own median carried, and says "the ordering here is soft" when that falls below 50%.
+
+Two things I set aside rather than ranked, because they record no token but aren't launches: the 416 protocols whose token already trades (the calibration set), and wrapped/staked/bridged products — WBTC and USDT0 would top any naive TVL ranking but their TVL is Bitcoin's and Tether's in custody. The house watchlist always wins over the screen, since its coverage is a gate requirement.
+
+## What I'd fix with more time
+
+The screenshots are verified by dimensions, CRC, byte size, DOM-text dumps and a layout audit (no overflow, no overlap, no low-contrast text) — but I could not *see* them; the vision tool 403'd on quota every attempt. A human look at `screenshots/2-detail.jpg` before submitting would close that gap.
