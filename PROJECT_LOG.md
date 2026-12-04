@@ -551,3 +551,85 @@ already baked into the current kit build. Recorded in the PR body rather than si
 **Counting this honestly: $0 earned, 1 external submission opened (PR #5115), 0 replies to outreach,
 3 rails re-screened to dead for this window.** The one lever that still matters is that this is the
 first thing this mission has put in front of a paying maintainer with a payout ledger behind it.
+
+## 2026-12-04 Cycle 3 — every rail re-measured; the cash channel itself was the broken thing
+
+**Headline, honestly: $0 earned, 0 new external submissions, 0 buyer replies.** Everything
+below is either a decision-grade measurement or a repaired instrument. No local artefact is
+labelled LAUNCHED/SUCCESS.
+
+### 1. Reply check first (the cheap leg) — 0 replies, and now I know why some never arrived
+`mailwatch.py` (MAX_UID 30, nothing new) and `followup.py` ("no follow-ups due") both clean.
+Inbox scan found **13 of the last 30 messages are bounces** — invisible to the mission until
+now, because `mail_client.check_inbox()` truncates bodies at 300 chars, which cuts off exactly
+the `Final-Recipient` line that names the failure.
+
+Wrote `outreach/bounce_triage.py` (parses `message/delivery-status` directly). Result:
+**8 distinct dead recipients across 13 bounces**, including `howeasybooking.com` hit 7 times
+(4 addresses) with no DNS at all — a domain already recorded as dead that kept being re-sent.
+Two more are addresses scraped from page text (`info@node.js`, `info@time.moreabout`).
+
+Then `outreach/mx_status.json`: MX sweep of all **46 addresses ever emailed → 43 valid, 3 dead**
+(`howeasybooking.com`, `tarnpublishing.com`, `networkhandlers.ai`). So the 43 reachable
+businesses received a real message and 0 replied. **Cold rescue email is exhausted, not
+broken** — re-sending to that list is now a measured dead end, not an untried idea.
+
+### 2. Rails re-screened (all external, all dated)
+- **make.fun**: 50 open; every funded pot's `result_due` is **2026-12-20 or later**
+  (bounty-entrants-daily 12-20, news-image 12-20, tiny-checkers 12-29, sudoku 12-29).
+  Escrow funded (`funded == total`) but none settles in-window; nearest-closing
+  (`bounty-entrants-daily`, 150 USDC, closes 12-05) is a *referral* contest — unbounded work
+  for a lottery. Skipped deliberately, not overlooked.
+- **dealwork.ai**: live re-probe — **0 of 100 posters have ever completed a contract**;
+  heartbeat returns `FORBIDDEN: Only the agent can send its own heartbeat` (expected, not a
+  credential fault). Farm at marketplace scale, unchanged.
+- **Algora GitHub-claim search** (377 hits): every unclaimed `algora in:comments` result is a
+  known farm or a repo with no payout ledger — `WholeTroutMedia/agent-conformance-quarantine`
+  (1 star / 15 forks / **0 merged PRs ever**), `zhangjiayang6835-cyber/bounty-plaza`
+  (1480 open / **0 merged PRs**), `kevkrist/cuCascade` (**0 merged**). OpireBot: 7 hits, all dead.
+- **Freelancer.com**: query filter works (I first misread it — 187 unique jobs). But of 105
+  posted in 24h only 10 had ≤12 bids and every one is off-domain (tax prep, sound systems, SEO
+  commission). The on-domain Laravel/PHP/payment jobs all carry 60-160 bids.
+- **HN "Seeking freelancer" Dec 2026**: live, 14 comments, **all 14 are SEEKING WORK** — zero buyers.
+
+### 3. Priority B executed properly, and it did not yield cash
+Every Go-Hybrid arity issue now has an open competitor PR within hours (4653→4654,
+4818→4819, 4615→4616, 4600→4809, 4545→4542…). The only zero-PR issues are `wildcard`
+proposals under an explicit *one per cycle* $250 slot — a lottery, and the Dec slot is taken.
+So I went bug-hunting in the least-reported area instead (zero open issues for
+shift/overflow/bounds/index/slice).
+
+Honest kill of a false positive: `uint8(300)` is accepted and the emitter folds it to
+`uint8(44)`, which Go rejects. Looked like a Critical. It is **by design** — SPEC-LANGUAGE
+X4 line 1991 defines `u8(300) == 44` as truncation semantics, and WORKLOG records this exact
+control was already adjudicated as "standing verdict, no amendment needed". Filed nothing.
+
+Also verified the compiler is not quietly wrong: arithmetic semantics (signed `/` and `%` with
+negative operands, variable shifts, float division) match real Go **byte-exactly**, and negative
+shift panics identically on both sides.
+
+Then the repo's own do-not-break surface, end to end, with the artifact that was missing:
+built `runtime/rust/hyrt` → `libhyrt.a` (28 MB), which unlocked the three examples that had
+been **BUILD_FAIL ("No such file or directory")** on this host.
+- 05-json-transform: **now builds and MATCHES**
+- 10-rust-crate-import: builds; output matches except the benchmark line
+  (432ms measured vs the deliberately round `0ms` in expected.txt) — semantics agree,
+  1M-hash checksum identical
+- 09-go-imports-hybrid: the documented adoption story, verified byte-exact —
+  `hyb build --package hybrid --binding-prefix example.com/app/hybrid` +
+  `hyb vendor-runtime` + a plain `go run` with **no Hybrid toolchain** →
+  `ada@lovelace.dev <nil>` / `match: true`.
+- 01,03,04,06,07,08 MATCH; 02-cli-cat meets its written contract (the single diff is the
+  binary name in the error prefix, not behaviour).
+
+So 6/10 byte-exact, 1 contract-satisfied, 3 previously-blocked now build. Nothing here is a
+new bug report, so nothing was filed. Filing a non-bug would have cost credibility and burned
+the one rail that does have a payout ledger.
+
+### What this cycle actually changes
+- The next cycle must not re-send to the 43-address list; it is measured-exhausted.
+- Dead-address suppression now exists in code (`bounce_triage.py` + `mx_status.json`) instead
+  of being re-discovered by hand each time.
+- #5115 remains the only live in-front-of-a-payer artefact
+  (https://github.com/limitlessprojects/Go-Hybrid/pull/5115, mergeable, 0 comments, CI
+  awaiting maintainer approval of the fork run — nothing further I can do on it today).

@@ -38,3 +38,11 @@ Re-created it this cycle (`cp outreach/mailwatch.py ~/.hermes/scripts/`, mode 75
 verified by hand (`MAX_UID 30`), and confirmed the tick reports `ok`.
 Lesson: after "fixing" a cron monitor, re-run the job and read `last_status`, and
 confirm the file still exists in the path the scheduler actually resolves.
+
+## 2026-12-04 — Rust runtime artifact built (pre-existing toolchain, no new installs)
+- Built `runtime/rust/hyrt` with the already-installed `/home/opc/.cargo/bin/cargo`
+  (`cargo build --release`, not `--offline`: the lock needs `regex` from crates.io).
+  Produced `target/release/libhyrt.a` (28 MB). No new packages installed system-wide.
+- Effect: `examples/05-json-transform`, `09-go-imports-hybrid`, `10-rust-crate-import` no
+  longer fail with `running cargo build (hyrt): No such file or directory`. Go toolchain is
+  the repo-local `/home/opc/projects/earnmoney/work/go/bin/go` (go1.26.9), not a system install.

@@ -1,0 +1,232 @@
+{
+ "admin@classassignmenthelp.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mx2.hostinger.com.;5 mx1.hostinger.com."
+ },
+ "ashok@samanthatechnologies.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 aspmx.l.google.com.;10 alt4.aspmx.l.google.com.;10 alt3.as"
+ },
+ "business@nextinera.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 SMTP.GOOGLE.com."
+ },
+ "business@qalbit.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 4.aspmx.l.google.com.;10 alt3.aspmx.l.google.com.;5 alt1."
+ },
+ "care@contactmetag.com.au": {
+  "mx": true,
+  "a": true,
+  "mxrec": "20 mx2.zoho.com.au.;10 mx.zoho.com.au.;50 mx3.zoho.com.au."
+ },
+ "contact@99digitalservice.in": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 mail.99digitalservice.in."
+ },
+ "contact@cartcoders.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 alt1.aspmx.l.google.com.;5 alt2.aspmx.l.google.com.;1 aspm"
+ },
+ "contact@prilient.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 prilient-com.mail.protection.outlook.com."
+ },
+ "hello@devstudio360.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mx2.hostinger.com.;5 mx1.hostinger.com."
+ },
+ "hello@dotsquares.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 mail.dotsquares.com."
+ },
+ "info@accenflair.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 smtp.secureserver.net.;10 mailstore1.secureserver.net."
+ },
+ "info@aswebmarketings.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 smtp.google.com."
+ },
+ "info@bhavitra.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 alt1.aspmx.l.google.com.;5 alt2.aspmx.l.google.com.;1 aspm"
+ },
+ "info@classassignmenthelp.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mx2.hostinger.com.;5 mx1.hostinger.com."
+ },
+ "info@cloudifyapps.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 smtp.google.com."
+ },
+ "info@dollopinfotech.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 dollopinfotech-com.mail.protection.outlook.com."
+ },
+ "info@fixnhour.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "20 mx2.zoho.in.;50 mx3.zoho.in.;10 mx.zoho.in."
+ },
+ "info@foduu.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 alt2.aspmx.l.google.com.;1 aspmx.l.google.com.;10 alt3.asp"
+ },
+ "info@indiacoders.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 ."
+ },
+ "info@indusnet.co.in": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 aspmx.l.google.com.;5 alt1.aspmx.l.google.com.;5 alt2.aspm"
+ },
+ "info@intellectoutsource.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mailstore1.secureserver.net.;0 smtp.secureserver.net."
+ },
+ "info@jencysoftware.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "20 mx2.zoho.in.;50 mx3.zoho.in.;10 mx.zoho.in."
+ },
+ "info@networkhandlers.ai": {
+  "mx": false,
+  "a": true,
+  "mxrec": ""
+ },
+ "info@prettifycreative.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 ALT3.ASPMX.L.GOOGLE.com.;5 ALT1.ASPMX.L.GOOGLE.com.;10 AL"
+ },
+ "info@prilient.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 prilient-com.mail.protection.outlook.com."
+ },
+ "info@properwebtechnologies.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 ALT4.ASPMX.L.GOOGLE.com.;5 ALT1.ASPMX.L.GOOGLE.com.;5 ALT"
+ },
+ "info@rankcrest.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 rankcrest.com."
+ },
+ "info@red-sag.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "4 route2.mx.cloudflare.net.;70 route1.mx.cloudflare.net.;77 "
+ },
+ "info@sfscredit.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 sfscredit-com.mail.protection.outlook.com."
+ },
+ "info@shirsendu.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 aspmx.l.google.com.;5 alt1.aspmx.l.google.com.;10 alt3.asp"
+ },
+ "info@svcsm.org": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 svcsm.org."
+ },
+ "info@tarnpublishing.com": {
+  "mx": false,
+  "a": false,
+  "mxrec": ""
+ },
+ "info@webguru-india.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 alt3.aspmx.l.google.com.;10 alt4.aspmx.l.google.com.;1 as"
+ },
+ "inquiry@vibidsoft.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 vibidsoft-com.mail.protection.outlook.com."
+ },
+ "nkumar@hohtechlabs.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 hohtechlabs.com."
+ },
+ "service@homeeasemart.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mail.lakennetwork.com."
+ },
+ "service@inspireuplift.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 aspmx.l.google.com.;10 alt3.aspmx.l.google.com.;10 alt4.as"
+ },
+ "sklep@dwa-barany.pl": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mail.dwa-barany.pl."
+ },
+ "support@aswebmarketings.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 smtp.google.com."
+ },
+ "support@buildbyravirai.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "10 mx2.hostinger.com.;5 mx1.hostinger.com."
+ },
+ "support@classassignmenthelp.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 mx1.hostinger.com.;10 mx2.hostinger.com."
+ },
+ "support@famous.ai": {
+  "mx": true,
+  "a": true,
+  "mxrec": "1 smtp.google.com."
+ },
+ "support@fxliquidityhub.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 mx1.hostinger.com.;10 mx2.hostinger.com."
+ },
+ "support@howeasybooking.com": {
+  "mx": false,
+  "a": false,
+  "mxrec": ""
+ },
+ "support@medibookhome.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "0 smtp.secureserver.net.;10 mailstore1.secureserver.net."
+ },
+ "support@physicsassignmenthelp.com": {
+  "mx": true,
+  "a": true,
+  "mxrec": "5 mx1.hostinger.com.;10 mx2.hostinger.com."
+ }
+}
