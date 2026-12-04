@@ -71,3 +71,11 @@
 
 - **Algora:** Confirmed that direct bounty boards are retired. GitHub issue claims are the only viable path, but `gh api` is currently blocked.
 - **IssueHunt:** Appears to have active public bug bounty programs with cash rewards (e.g., "¥5000 - ¥5000000 per vulnerability"). This is a promising lead.
+
+## 2026-12-04 Update — IssueHunt bitbank,inc. Bounty (Expired)
+
+- Investigated IssueHunt bitbank,inc. program on BugBounty.jp.
+- **Finding:** The program period was 2022/01/01 〜 2022/12/31, meaning it is expired.
+- **Finding:** Requires opening an account with bitbank.cc, which is a human gate.
+- **Lesson:** Always check program dates and eligibility requirements before investing time.
+- Pivoting to other bounty opportunities.
