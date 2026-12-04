@@ -107,3 +107,62 @@ Not done / honest gaps:
   a Vercel bot auth notice, not a human. No new funded bounty cleared the farm screen.
 
 Money earned this cycle: $0. Entries used: 1 of 5 today. Submission count this competition: 9 of 10.
+
+## 2026-12-04 cycle 2 — tiny-checkers (make.fun, $250) engine built, NOT submitted
+
+External state at cycle start: 0 buyer replies (inbox 0 unread/new), 0 follow-ups due.
+dealwork.ai: all 20 open jobs report posterFunded:false + claimable:false (reason
+poster_unfunded / underfunded) — zero funded work on that rail, no bids placed.
+GitHub: only known farms (bounty-plaza, SecureBananaLabs) and hanzoai AI-credits — farm
+screen rejects all. Superteam: no X credential change, skipped per instructions.
+
+Priority A work — make.fun `tiny-checkers-01-run-20261201` ($250 USDC, escrow fully funded
+250000000/250000000 base units, entries_count 0, deadline 2026-12-08T04:00Z):
+
+Built a real checkers engine at makefun/checkers-v2/engine.py (8,751 bytes free-form,
+to be packed by `makefun compress` into the 4,096-byte entrypoint).
+
+Engine: alpha-beta + iterative deepening, Zobrist-transposition table with
+exact/lower/upper bound flags, capture-only quiescence search, history heuristic ordering,
+bitboard-free 32-square geometry with precomputed step/jump/mid tables, and an evaluation
+of man/king material + rank/centre piece-square terms + back-row guard + trade-down-when-ahead.
+
+Two real bugs found and fixed by measurement, not by guessing:
+1. `_walk` restored the jumping piece onto its landing square (`b[q] = p` instead of the
+   saved `old`), which duplicated pieces mid-capture and poisoned every capture line.
+   Caught by a self-play harness; fixing it moved Elo 0 -> 327.
+2. The first transposition table stored only a value with no bound kind, so an alpha/beta
+   fail-high was replayed later as an exact score. Replaced with bound-tagged entries.
+   Moved Elo 510 -> 595.
+
+Independent verification of move generation: `verify_gen.py` replays random games against
+the kit's own env server (program/env/server.mjs) on 23+ positions and compares my
+`gen()` against the env's `legal_moves` exactly — 0 mismatches, twice, before and after
+the optimisation rewrite. This is the check that matters: a generator that disagrees with
+the referee loses games for reasons no search depth can fix.
+
+Measured scores (grade-local --driver process, real sealed env + sealed scorer):
+- pre-fix baseline engine in makefun/tiny-checkers-submit: Elo 688-706
+- after move-gen fix:  Elo 327 (gen broken differently — see bug 1 above, pre-fix)
+- after TT bound flags: Elo 595
+- after Zobrist/hash + hot-path rewrite: Elo 726, replay "matched ... byte for byte"
+
+Speed: 82,757 nodes/sec (measured with cProfile-guided rewrite; _walk, gen and ev are the
+hot path at 1.3M/106K/90K calls). Budget is a fixed node count, never a clock, so the
+replay is deterministic — confirmed by the grader's own replay check on every run.
+
+NOT SUBMITTED, and this is the honest reason: Elo 726 is BELOW the house baseline
+(checkers-lite, a 4 KB MIT port searching a fixed 7 plies, rated ~1235 on the ladder) and
+below the depth-8 rung at 1235. The gating rule is explicit — "a reward needs a mean Elo
+above the house baseline's" — so an entry at 726 would consume one of my 5 lifetime
+entries and one of the 1/day quota for a guaranteed $0. `max_per_day: 1`, `max_total: 5`,
+and the last submission before the deadline is the final entry, so submitting a known-loser
+also burns the option to submit a better one same-day.
+
+Remaining gap to close before spending an entry: roughly +500 Elo (~5-6 plies of search or
+an evaluation that understands kings and the two-on-one ending). The engine is at
+makefun/checkers-v2/engine.py with --driver process harness and verify_gen.py ready, so
+raising PERMOVE/TOTAL and strengthening the endgame terms is an incremental change, not new
+work.
+
+Money earned this cycle: $0. Entries consumed: 0 of 5. External submissions: 0.
