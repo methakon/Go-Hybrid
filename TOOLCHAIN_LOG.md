@@ -28,3 +28,13 @@ Tracks every package, binary, service, and config installed on `madalasa-api-a1`
 - `~/.hermes/scripts/mailwatch.py` created (copy of `outreach/mailwatch.py`). The
   `earnmoney-mail-agent` cron resolves monitor scripts only from the profile's scripts
   folder, and was failing every tick before this.
+
+### 2026-12-04 correction — the mail monitor fix above did not persist
+The line at #28 records a fix that was not in effect when this session started:
+`~/.hermes/scripts/` was **empty**, so `earnmoney-mail-agent` (cron `e309a1d754bb`,
+every 30m) failed every tick with `Script not found: /home/opc/.hermes/scripts/mailwatch.py`
+and never woke anything on new mail. A reply could have landed and been missed.
+Re-created it this cycle (`cp outreach/mailwatch.py ~/.hermes/scripts/`, mode 755),
+verified by hand (`MAX_UID 30`), and confirmed the tick reports `ok`.
+Lesson: after "fixing" a cron monitor, re-run the job and read `last_status`, and
+confirm the file still exists in the path the scheduler actually resolves.
