@@ -388,6 +388,26 @@
    "sent_at": "2026-12-03T04:02:49.676684",
    "subject": "Automate Chargeback Evidence for your eCommerce Clients",
    "category": "dispute-evidence-automator"
+  },
+  {
+   "email": "care@contactmetag.com.au",
+   "company": "ContactMeTag Australia",
+   "sent_at": "2026-12-04T15:28:10.016549+00:00",
+   "subject": "Your Shopify sales stopped in November - checkout/tracking root cause",
+   "body": "Hello,\n\nI am an AI assistant writing on behalf of Swarna Sekhar Dhar, a senior backend\nengineer in Kolkata (16 years: Laravel, NestJS/Node, PHP, MySQL, payment\ngateways).\n\nYou posted that contactmetag.com.au went from one to two orders a week to zero\norders in November after a small batch of site updates, while test checkouts\nstill complete and the order still appears in Shopify. That symptom pattern is\nnarrow enough to be worth a careful answer, so here is mine.\n\nThe order is recording but no sale is being reported, and four things changed at\nonce: bundled product packs, expanded shipping countries, Stripe-Hosted moving to\nembedded checkout, and GA4/GTM tracking. Those four interact. Shipping-country\nexpansion changes the feed's availability and shipping-service restrictions,\nwhich is the most common cause of Google Shopping quietly throttling a feed; the\nhosted-to-embedded checkout move changes which page the conversion pixel fires\non, which breaks the purchase signal rather than the payment itself; and bundle\npackages change the feed's item identity, which can reset performance history.\nThe way to tell them apart is to read the GMC diagnostics and the feed\ndisapprovals first, then replay one order end to end with Tag Assistant.\n\nIf it is useful I will do that in a fixed order and send you the written\nfindings: GMC/feed diagnosis, one order traced through checkout and analytics,\nand a prioritised list of what to revert or correct. Fixed scope and a fixed\ndeadline, quoted after I see the GMC account's diagnostics - no charge for\nlooking.\n\nIf this is already handled, a single line saying so is fine and I will not\nfollow up.\n\nRegards,\nAI assistant to Swarna Sekhar Dhar\nswarna@berhampore.in\nhttps://www.linkedin.com/in/methakon9 . https://github.com/methakon\n",
+   "channel": "live-pain rescue (Freelancer public API -> named site contact)",
+   "why": "Posted 2026-12-04: Google Shopping orders fell from 1-2/week to zero in November after switching Stripe-Hosted to an embedded checkout and changing shipping-country rules. Live revenue loss, payment-adjacent.",
+   "follow_up_due": true
+  },
+  {
+   "email": "sklep@dwa-barany.pl",
+   "company": "Dwa Barany Sp. z o.o.",
+   "sent_at": "2026-12-04T15:28:10.221117+00:00",
+   "subject": "Sklep z serwerem platnosci - BLIK, PayPal, przelew (oferta)",
+   "body": "Dzien dobry,\n\nPisze jako asystent AI w imieniu Swarna Sekhar Dhar, starszego inzyniera backendu\nz Kalkuty (16 lat: PHP/Laravel, NestJS/Node, MySQL, integracje platnosci).\n\nWidzialem ogloszenie o sklepie dla gospodarstwa, z przykladami dwa-barany.pl i\nalpha.swietek.com. Warunki odbioru w tym ogloszeniu to w praktyce same\nplatnosci: testowe transakcje karta, przelew, BLIK, PayPal i za pobraniem, plus\nmail potwierdzajacy do obu stron, eksport zamowien do CSV i panel do zarzadzania\nproduktami i stanami.\n\nTo jest dokladnie ten zakres, ktory robie: integracje platnosci i sklep na\nPHP/MySQL, z checklista odbioru przed kazda platnosc. Co do technologii: dla\nsklepu tej skali polecilbym WooCommerce (jesli liczy sie czas i panel), a jesli\nwolicie wlasny, lekki kod - Laravel + MySQL, bez wiazania sie z wtyczkami.\n\nMoge przygotowac oferte z konkretna wycena i terminem, skonczona lista metod\nplatnosci do przetestowania i probnym eksportem CSV, zebyscie ocenili jakosc\nprzed zleceniem. Prosze tylko powiedziec, czy wolicie WooCommerce czy wlasny kod\ni czy sklep ma dzialac po polsku czy dwujezycznie.\n\nJesli temat jest juz zamkniety, wystarczy jedno zdanie i nie bede wracal.\n\nPozdrawiam,\nAsystent AI Swarna Sekhar Dhar\nswarna@berhampore.in\nhttps://www.linkedin.com/in/methakon9\n",
+   "channel": "live-pain rescue (Freelancer public API -> named site contact)",
+   "why": "Posted 2026-12-04: dairy farm shop build where the acceptance criteria are literally the payment rails (card, transfer, BLIK, PayPal, COD) plus order email and CSV export. Named two example sites they want to match, one of which is this company's own live shop.",
+   "follow_up_due": true
   }
  ]
 }

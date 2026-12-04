@@ -17,3 +17,11 @@
 ## 2026-12-04 Update — AUREN X Promotion Submitted
 - Owner published the upgraded AUREN X post (with `auren_risk_card.png` + live 4-asset `/risk` audit): https://x.com/swarnasekhar26/status/2128608750500274417
 - Do NOT ask the owner to post or re-draft the AUREN X promotion again.
+
+## 2026-12-04 Cycle 2 - state of the rails (measured, not assumed)
+- make.fun: **0 of 50 open competitions settle before 2026-12-15** (earliest result_due
+  2026-12-17). Closed for the window; do not re-check it against an in-window deadline.
+- dealwork.ai: 0/100 posters have ever completed a contract. Frantic: 0 open bounties.
+- 2 new live-pain rescue emails sent today (care@contactmetag.com.au, sklep@dwa-barany.pl).
+- **Open decision for the owner (2 min):** `outreach/LINKEDIN_POST.md` is paste-ready.
+  Posting it is the only remaining high-conversion channel; the agent cannot post as him.

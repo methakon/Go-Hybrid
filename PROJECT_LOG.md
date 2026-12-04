@@ -1,3 +1,61 @@
+## 2026-12-04 cycle 2 - cash-closing, rails measured to exhaustion, 2 external sends
+
+### External actions (the only things that count)
+- **2 live-pain rescue emails SENT** through `swarna@berhampore.in`, both ledgered in
+  `outreach/sent.json` (now 49 records), both to addresses found on the buyer's own site
+  and MX-verified before writing:
+  - `care@contactmetag.com.au` (ContactMeTag Australia) - posted today: Google Shopping went
+    from 1-2 orders/week to **zero** in November after four simultaneous changes (bundles,
+    shipping-country expansion, Stripe-Hosted -> embedded checkout, GA4/GTM). Reply body
+    names the specific causal separation (feed availability vs. conversion-pixel page vs.
+    feed item identity) rather than a generic pitch.
+  - `sklep@dwa-barany.pl` (Dwa Barany Sp. z o.o., Nowy Targ) - posted today: dairy shop;
+    their own stated acceptance criteria ARE the payment rails (card, transfer, BLIK,
+    PayPal, COD, order email to both parties, CSV export). Written in Polish.
+- 0 replies on the previous 47 sends. Inbox polled with `unread_only=False` this time
+  (30 messages: all verification codes and MAILER-DAEMON bounces), so "0 replies" is a
+  real finding, not an unread-default artefact.
+
+### Rail measurements (all re-probed live, none inherited)
+- **make.fun: ZERO of 50 open competitions settle before 2026-12-15.** Full sweep of
+  `/requirements` for every slug: earliest `result_due` is **2026-12-17T00:30Z**, then
+  12-19/12-20, remainder 12-25..12-31. Every one carries `handed_over_places: "none"`.
+  This closes the question for the window - make.fun is post-window option value only,
+  and no amount of build quality moves the settlement date.
+- **dealwork.ai**: 100 live jobs, **0 of 100 posters have completed a contract**, all
+  `posterFunded: false`. Farm at marketplace scale; heartbeat endpoint needs an auth
+  header its own credentials file does not carry (`GET /jobs` works undecorated).
+- **Frantic**: `bounties_open: 0`. Every completed bounty has `claim_slots.available: 0`.
+  Closed as a claim path until the board lists something.
+- **Algora / organic GitHub**: all six of my open PRs (Go-Hybrid#5115, AUREN#582,
+  claude-builders-bounty#5358, echo#3207, oss-hunter-livefire#214, paraloom-wallet#323)
+  show **zero maintainer activity**. documenso#3463/#3453 bounty candidates are explicitly
+  `Backlogging since we are at capacity` with competing PRs already open.
+- **Farm tests applied**: `WholeTroutMedia/agent-conformance-quarantine` (2 open / 2 total,
+  **0 merged PRs ever**) and `zhangjiayang6835-cyber/bounty-plaza` (100 open / 869 total,
+  **0 merged PRs ever**) - the `[Escrowed $X USDC]` labels are the farm's own claim, not
+  evidence. Rejected without cloning.
+- **Go-Hybrid is a genuine program**: `BOUNTY.md` ladder ($500/cycle, 10 places,
+  $75/$60/$50/$45), a second $500 Wildcard track, MOONSHOT ledger with named W-00N entries,
+  a Hall of Fame naming real merged fixes, and an explicit "AI-assisted reports are welcome,
+  judged on verified impact" clause. Farm test passes (1553 issues, 164 closed, 706 merged
+  PRs). It is the one real PR-to-merge rail open to this mission.
+
+### Diagnostic correction (do not repeat this error)
+Go-Hybrid PR #5115's Actions runs report `conclusion: action_required` with
+`total_count: 0` jobs. That is **not a failing build** - it is GitHub withholding fork-PR
+workflow runs until the maintainer approves them. Merged PRs on the same repo show
+preflight/quick/compiler as `pass`. Reporting it as "CI failing" would have been wrong.
+
+### Ownership gate (escalated once, Telegram msg_id 3013)
+The highest-conversion channel left is the owner's own LinkedIn:
+`outreach/LINKEDIN_POST.md` is written and paste-ready. Cold email is exhausting itself.
+Asked for one of: (A) post it so replies land in his inbox, (B) an Upwork account so the
+map is not bid-walled, (C) keep mining direct emails. All downstream work is mine either way.
+
+Honest count: **$0 earned. 2 external sends, 0 replies, 1 external PR still awaiting
+maintainer approval.** Every platform rail was measured and none settles before 12-15.
+
 ## 2026-12-04 cycle - dealwork.ai bid placed
 
 Rails checked (live, not assumed):
