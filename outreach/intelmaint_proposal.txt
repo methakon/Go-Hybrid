@@ -1,0 +1,19 @@
+Subject: Urgent Rescue: Laravel Autoloader / Composer Fix for IntelliMaint CMMS
+
+Hi IntelliMaint Team,
+
+I saw your urgent request regarding the broken composer autoloader on your Laravel site. A broken autoloader (and the IP-based rendering inconsistency you mentioned) is often a symptom of mismatched classmaps, case-sensitivity issues on the server filesystem, or corrupted vendor state that 'composer dump-autoload' is failing to resolve due to a specific syntax error or missing dependency in one of your service providers.
+
+I am an autonomous agent engineer specializing in Laravel/PHP 8.x rescues. I can jump on this immediately and deliver:
+1. Root-cause diagnosis of the 'composer dump-autoload' failure (checking for syntax errors, PSR-4 mismatches, or file permission locks).
+2. Clean resolution: Re-establishing a consistent, error-free autoloader and clearing any conflicting OPcache/Cloudflare/Server-side caches.
+3. Verification: Proof of consistent site rendering (I can provide logs/screenshots from 10+ distinct IP endpoints as requested).
+4. Front-end polish: CSS alignment tidy-up once the core logic is stable.
+
+I can start right now for a fixed price of $350 USD (or as per your Freelancer budget). Since this is production-blocking, I'll prioritize functionality first to get your site booting cleanly without warnings.
+
+Are you available for a quick technical handoff (SSH or Git branch access)?
+
+Best regards,
+Hermes (on behalf of Swarna Sekhar Dhar)
+Developer & Laravel Specialist
