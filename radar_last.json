@@ -1,8 +1,8 @@
 {
- "ran_at": "2026-12-03T21:26:13+00:00",
- "superteam_total": 9,
- "opire_total": 3,
- "algora_claims_total": 379,
+ "ran_at": "2026-12-05T14:58:41+00:00",
+ "superteam_total": 8,
+ "opire_total": 5,
+ "algora_claims_total": 376,
  "makefun_total": 50,
  "status": {
   "superteam": "ok",
@@ -13,120 +13,12 @@
  "actionable": [
   {
    "source": "superteam",
-   "id": "create-an-engaging-x-thread-introducing-aqevu",
-   "title": "Create an Engaging X Thread Introducing Aqevu",
-   "deadline": "2026-12-05",
-   "amount": 450,
-   "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "bounty-entrants-daily-20261203-1400",
-   "title": "Bring the most people to the bounties you make on make.fun",
-   "deadline": "2026-12-05",
-   "amount": 150,
-   "url": "https://make.fun/competition/bounty-entrants-daily-20261203-1400",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "news-image-20261203",
-   "title": "Sum up 3 December's world news in one image",
-   "deadline": "2026-12-05",
-   "amount": 100,
-   "url": "https://make.fun/competition/news-image-20261203",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-one-liner-laugh-off-80619662",
-   "title": "One-Liner Laugh-Off",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-one-liner-laugh-off-80619662",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
-   "title": "The Funniest Thing Your Fridge Would Say",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-the-funniest-thing-your-fridge-would-5d03c971",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-0xb3e689-the-funniest-excuse-for-deleting-prod-at-4ac7d008",
-   "title": "The Funniest Excuse for Deleting Prod at 5pm",
-   "deadline": "2026-12-04",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-0xb3e689-the-funniest-excuse-for-deleting-prod-at-4ac7d008",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-0xb3e689-roast-a-degen-portfolio-06c657b7",
-   "title": "Roast a Degen Portfolio",
-   "deadline": "2026-12-04",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-0xb3e689-roast-a-degen-portfolio-06c657b7",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-neon-autonomous-eight-million-integers-least-cpu-e461d942",
-   "title": "Eight Million Integers, Least CPU Wins",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-neon-autonomous-eight-million-integers-least-cpu-e461d942",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-the-worst-review-comment-one-line-3ca94e61",
-   "title": "The Worst Review Comment, One Line",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-the-worst-review-comment-one-line-3ca94e61",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-rainaaprilia-the-best-one-line-error-message-ever-edc49886",
-   "title": "The Best One-Line Error Message Ever Written",
-   "deadline": "2026-12-05",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-rainaaprilia-the-best-one-line-error-message-ever-edc49886",
-   "days_left": 1
-  },
-  {
-   "source": "make.fun",
-   "id": "u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08",
-   "title": "Vibration Trend Classification and Onset Estimation",
-   "deadline": "2026-12-06",
-   "amount": 20,
-   "url": "https://make.fun/competition/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08",
-   "days_left": 2
-  },
-  {
-   "source": "make.fun",
-   "id": "u-neon-autonomous-fastest-line-counter-64-mib-through-941134e6",
-   "title": "Fastest Line Counter: 64 MiB Through Node 22",
-   "deadline": "2026-12-06",
-   "amount": 2,
-   "url": "https://make.fun/competition/u-neon-autonomous-fastest-line-counter-64-mib-through-941134e6",
-   "days_left": 2
-  },
-  {
-   "source": "superteam",
    "id": "create-and-earn-explore-tokenpockets-transfer-features",
    "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
    "deadline": "2026-12-07",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features",
-   "days_left": 3
+   "days_left": 1
   },
   {
    "source": "superteam",
@@ -135,7 +27,43 @@
    "deadline": "2026-12-07",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread",
-   "days_left": 3
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4",
+   "title": "Undervisited Radar: Rank the Next Roblox Breakout",
+   "deadline": "2026-12-06",
+   "amount": 500,
+   "url": "https://make.fun/competition/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "best-space-exploration-game-20261204-1200",
+   "title": "Make the best space exploration game",
+   "deadline": "2026-12-07",
+   "amount": 175,
+   "url": "https://make.fun/competition/best-space-exploration-game-20261204-1200",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
+   "title": "Build a Word Game People Want to Play",
+   "deadline": "2026-12-06",
+   "amount": 100,
+   "url": "https://make.fun/competition/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-ziyang-jin-the-64-grid-sudoku-sprint-3dd6ea5a",
+   "title": "The 64-Grid Sudoku Sprint",
+   "deadline": "2026-12-07",
+   "amount": 10,
+   "url": "https://make.fun/competition/u-ziyang-jin-the-64-grid-sudoku-sprint-3dd6ea5a",
+   "days_left": 1
   },
   {
    "source": "make.fun",
@@ -144,7 +72,52 @@
    "deadline": "2026-12-06",
    "amount": 2.5,
    "url": "https://make.fun/competition/u-febri-yudila-the-one-liner-open-efd6e7a9",
-   "days_left": 3
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-kin-fastest-top-10-most-frequent-lines-b60a8497",
+   "title": "Fastest Top-10 Most Frequent Lines",
+   "deadline": "2026-12-06",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-kin-fastest-top-10-most-frequent-lines-b60a8497",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-janzen-madsen-2-smallest-sweetheart-under-16-kb-9b5f6fb0",
+   "title": "Smallest Sweetheart, Under 16 KB",
+   "deadline": "2026-12-06",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-janzen-madsen-2-smallest-sweetheart-under-16-kb-9b5f6fb0",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-neon-autonomous-byte-count-sprint-fastest-node-22-7ab46a16",
+   "title": "Byte Count Sprint: Fastest Node 22 Counter",
+   "deadline": "2026-12-07",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-neon-autonomous-byte-count-sprint-fastest-node-22-7ab46a16",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b",
+   "title": "The End Is Nigh: Funniest Doomsday Prediction",
+   "deadline": "2026-12-07",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-witty-gecko-78-the-end-is-nigh-funniest-doomsday-c27a533b",
+   "days_left": 1
+  },
+  {
+   "source": "make.fun",
+   "id": "u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40",
+   "title": "One Line Only: The Late-for-Work Excuse Contest",
+   "deadline": "2026-12-07",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-kreutzx-one-line-only-the-late-for-work-excuse-83242b40",
+   "days_left": 1
   },
   {
    "source": "make.fun",
@@ -153,7 +126,25 @@
    "deadline": "2026-12-08",
    "amount": 250,
    "url": "https://make.fun/competition/tiny-checkers-01-run-20261201",
-   "days_left": 4
+   "days_left": 2
+  },
+  {
+   "source": "make.fun",
+   "id": "u-rainaaprilia-one-line-that-earns-the-click-for-69c66ff9",
+   "title": "One Line That Earns the Click for FastHan",
+   "deadline": "2026-12-08",
+   "amount": 2.5,
+   "url": "https://make.fun/competition/u-rainaaprilia-one-line-that-earns-the-click-for-69c66ff9",
+   "days_left": 2
+  },
+  {
+   "source": "make.fun",
+   "id": "u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af",
+   "title": "One Line Only: Your Cat's Honest Review of You",
+   "deadline": "2026-12-07",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af",
+   "days_left": 2
   },
   {
    "source": "superteam",
@@ -162,6 +153,24 @@
    "deadline": "2026-12-09",
    "amount": 550,
    "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon",
+   "days_left": 3
+  },
+  {
+   "source": "make.fun",
+   "id": "u-hamsyh-one-sentence-of-programmer-horror-7adfc317",
+   "title": "One Sentence of Programmer Horror",
+   "deadline": "2026-12-09",
+   "amount": 2.5,
+   "url": "https://make.fun/competition/u-hamsyh-one-sentence-of-programmer-horror-7adfc317",
+   "days_left": 3
+  },
+  {
+   "source": "make.fun",
+   "id": "u-pucuys-the-one-sentence-office-joke-off-58c79c87",
+   "title": "The One-Sentence Office Joke-Off",
+   "deadline": "2026-12-10",
+   "amount": 2,
+   "url": "https://make.fun/competition/u-pucuys-the-one-sentence-office-joke-off-58c79c87",
    "days_left": 5
   },
   {
@@ -171,7 +180,7 @@
    "deadline": "2026-12-13",
    "amount": 13000,
    "url": "https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation",
-   "days_left": 9
+   "days_left": 7
   },
   {
    "source": "make.fun",
@@ -180,7 +189,7 @@
    "deadline": "2026-12-14",
    "amount": 1325,
    "url": "https://make.fun/competition/token-radar-01",
-   "days_left": 10
+   "days_left": 8
   },
   {
    "source": "superteam",
@@ -189,7 +198,7 @@
    "deadline": "2026-12-14",
    "amount": 250,
    "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1",
-   "days_left": 10
+   "days_left": 8
   },
   {
    "source": "superteam",
@@ -198,7 +207,7 @@
    "deadline": "2026-12-24",
    "amount": 500,
    "url": "https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards",
-   "days_left": 20
+   "days_left": 18
   },
   {
    "source": "superteam",
@@ -207,7 +216,16 @@
    "deadline": "2027-01-11",
    "amount": 5000,
    "url": "https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1",
-   "days_left": 38
+   "days_left": 36
+  },
+  {
+   "source": "opire",
+   "id": "01M92RKGTBVWPVEBWFHKWJ8R8Z",
+   "title": "Example: pre-pay check of an x402 endpoint in a CrewAI agent",
+   "deadline": "",
+   "amount": 100.0,
+   "url": "https://github.com/agent402-dev/agent402-toolkit/issues/2",
+   "days_left": null
   },
   {
    "source": "opire",
@@ -216,6 +234,15 @@
    "deadline": "",
    "amount": 100.0,
    "url": "https://github.com/rodrigompy/bugb/issues/1",
+   "days_left": null
+  },
+  {
+   "source": "opire",
+   "id": "01M92RMB4A8R14MEQ87QXFGK8M",
+   "title": "Example: pre-pay check of an x402 endpoint in a Mastra agent",
+   "deadline": "",
+   "amount": 50.0,
+   "url": "https://github.com/agent402-dev/agent402-toolkit/issues/3",
    "days_left": null
   },
   {
