@@ -55,8 +55,22 @@ else:
 PYEOF
 }
 
+cleanup_disk() {
+    local pct
+    pct="$(df -P / | awk "NR==2{gsub(/%/,"",\$5); print \$5}")"
+    if [ "${pct:-0}" -ge 82 ]; then
+        find "$WORKDIR/work" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
+        rm -rf "$HOME/.cache/pip" "$HOME/.cache/go-build" "$HOME/.cache/pnpm" 2>/dev/null || true
+        find "$HOME/.hermes/cache" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
+    fi
+    if [ -f "$LOG_FILE" ] && [ "$(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0)" -gt 31457280 ]; then
+        tail -n 20000 "$LOG_FILE" > "${LOG_FILE}.tmp" && mv "${LOG_FILE}.tmp" "$LOG_FILE"
+    fi
+}
+
 cycle=1
 while true; do
+    cleanup_disk
     ts="$(TZ=Asia/Kolkata date '+%d-%m-%Y %H:%M:%S IST')"
     echo "[$ts] === Starting Hermes Autonomous Cycle #$cycle ===" >> "$LOG_FILE"
     "$HERMES_BIN" chat \
