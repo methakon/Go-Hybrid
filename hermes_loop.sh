@@ -56,12 +56,13 @@ PYEOF
 }
 
 cleanup_disk() {
-    local pct
-    pct="$(df -P / | awk "NR==2{gsub(/%/,"",\$5); print \$5}")"
-    if [ "${pct:-0}" -ge 82 ]; then
-        find "$WORKDIR/work" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
+    local pct_root pct_data
+    pct_root="$(df -P / | awk "NR==2{gsub(/%/,"",\$5); print \$5}")"
+    pct_data="$(df -P /mnt/data 2>/dev/null | awk "NR==2{gsub(/%/,"",\$5); print \$5}")"
+    if [ "${pct_root:-0}" -ge 85 ] || [ "${pct_data:-0}" -ge 85 ]; then
+        find "$WORKDIR/work/" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
         rm -rf "$HOME/.cache/pip" "$HOME/.cache/go-build" "$HOME/.cache/pnpm" 2>/dev/null || true
-        find "$HOME/.hermes/cache" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
+        find "$HOME/.hermes/cache/" -mindepth 1 -mmin +360 -exec rm -rf {} + 2>/dev/null || true
     fi
     if [ -f "$LOG_FILE" ] && [ "$(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0)" -gt 31457280 ]; then
         tail -n 20000 "$LOG_FILE" > "${LOG_FILE}.tmp" && mv "${LOG_FILE}.tmp" "$LOG_FILE"
